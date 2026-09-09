@@ -5,24 +5,25 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Supul Pushpakumara | AI Engineer & ML-Ops Architect</title>
-  <meta content="AI Engineer specializing in ML-Ops, Cloud Infrastructure, and Production-Grade AI Systems" name="description">
-  <meta content="AI Engineer, ML-Ops, Kubernetes, Machine Learning, Data Science, Cloud Infrastructure" name="keywords">
+  <title>Supul Pushpakumara — AI Engineer, AI Infrastructure & MLOps</title>
+  <meta content="AI Engineer building production-grade AI systems, infrastructure and platforms — AI gateways, model serving, Kubernetes, MLOps, observability and service identity." name="description">
+  <meta content="AI Engineer, AI Infrastructure, MLOps, Kubernetes, AKS, KServe, Tekton, LLM Gateway, Go, Python, Observability" name="keywords">
+  <meta name="author" content="Supul Pushpakumara">
+  <meta name="theme-color" content="#050508">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Supul Pushpakumara — AI Engineer, AI Infrastructure & MLOps">
+  <meta property="og:description" content="Building production-grade AI systems, infrastructure and platforms that move models from experimentation to reliable production.">
+  <meta property="og:url" content="https://supulkalhara.github.io/">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link href="assets/css/style.css" rel="stylesheet">
 
@@ -30,1017 +31,1094 @@
 
 <body>
 
-  <!-- ======= Header ======= -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5"/><path d="m6 11 6-6 6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15"/><path d="m6 13 6 6 6-6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6 12.7 9l5.3 1.7-5.3 1.7L11 17.8 9.3 12.4 4 10.7 9.3 9z"/><path d="M18.6 3.4v3.2M20.2 5H17"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.6 7.2 8.4 5.9 8.4-5.9"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="2.4"/><path d="M8.2 17.6c0-1.7 1.7-2.9 3.8-2.9s3.8 1.2 3.8 2.9"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11.5v5.5M9.6 14.6 12 17l2.4-2.4"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></symbol>
+  </defs></svg>
+
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <!-- ======= Header / Hero ======= -->
   <header id="header">
+    <div class="hero-field" aria-hidden="true"></div>
+
     <div class="container">
 
-      <h1><a href="index.html">Supul Pushpakumara</a></h1>
-      <h2>AI Engineer & <span>ML-Ops Architect</span></h2>
-      <p class="tagline">Building production-grade AI systems at scale</p>
+      <div class="hero">
 
-      <nav id="navbar" class="navbar">
+        <div class="hero-lead">
+
+          <p class="hero-eyebrow">
+            <span class="signal" aria-hidden="true"></span>
+            IFS R&amp;D International <i>/</i> Colombo, Sri Lanka
+          </p>
+
+          <h1><a href="index.html">Supul Pushpakumara</a></h1>
+
+          <h2>AI Engineer<span>AI Infrastructure</span>MLOps</h2>
+
+          <p class="hero-statement">
+            I build the platforms that move models out of experimentation and into
+            <em>reliable production</em> — gateways, model serving, delivery pipelines,
+            service identity and observability.
+          </p>
+
+          <ul class="hero-impact">
+            <li>
+              <span class="impact-value">92<small>%</small></span>
+              <span class="impact-label">Deployment time cut<i>1 hr → 5 min</i></span>
+            </li>
+            <li>
+              <span class="impact-value">10<small>x</small></span>
+              <span class="impact-label">Code coverage<i>8% → 80%</i></span>
+            </li>
+            <li>
+              <span class="impact-value">A</span>
+              <span class="impact-label">SonarCloud rating<i>security · maintainability</i></span>
+            </li>
+          </ul>
+
+          <p class="tagline">Go · Python · Kubernetes · KServe · Tekton · Azure</p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary nav-link" data-target="#contact">
+              <span>Get in touch</span> <svg class="ic ic-arrow-right" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a href="https://github.com/supulkalhara/cv/raw/main/Supul%20Pushpakumara%20-%20CV%202026.pdf" class="btn btn-ghost">
+              <svg class="ic ic-download" aria-hidden="true"><use href="#i-download"></use></svg> <span>Download CV</span>
+            </a>
+          </div>
+
+        </div>
+
+        <div class="hero-visual">
+          <figure class="topology-frame">
+            <figcaption class="topology-cap">
+              <span>system view</span>
+              <span class="topology-cap-meta">request path</span>
+            </figcaption>
+            <svg class="topology" viewBox="0 0 460 398" role="img" aria-labelledby="topoTitle topoDesc" preserveAspectRatio="xMidYMid meet">
+              <title id="topoTitle">AI platform request path</title>
+              <desc id="topoDesc">A request enters an AI gateway, is routed by a model router to LLM providers and KServe-hosted models, with a service identity plane authenticating calls and a telemetry plane collecting metrics and traces.</desc>
+
+              <defs>
+                <pattern id="topoGrid" width="23" height="23" patternUnits="userSpaceOnUse">
+                  <path d="M23 0H0v23" fill="none" stroke="rgba(255,255,255,.055)" stroke-width="1" />
+                </pattern>
+                <linearGradient id="topoFade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".85" />
+                  <stop offset="1" stop-color="#fff" stop-opacity=".1" />
+                </linearGradient>
+                <mask id="topoMask">
+                  <rect width="460" height="398" fill="url(#topoFade)" />
+                </mask>
+              </defs>
+
+              <g mask="url(#topoMask)">
+                <rect width="460" height="398" fill="url(#topoGrid)" />
+              </g>
+
+              <!-- cluster boundary -->
+              <rect class="topo-boundary" x="6" y="104" width="448" height="288" rx="10" />
+              <text class="topo-micro topo-boundary-label" x="20" y="98">AKS · KUBERNETES</text>
+
+              <!-- edges -->
+              <g class="topo-edges" fill="none">
+                <path class="topo-edge" d="M230 62V132" />
+                <path class="topo-edge" d="M230 186V238" />
+                <path class="topo-edge" d="M230 282v22H80v34" />
+                <path class="topo-edge" d="M230 282v56" />
+                <path class="topo-edge" d="M230 282v22h150v34" />
+                <path class="topo-edge topo-edge-dashed" d="M124 160h22" />
+                <path class="topo-edge topo-edge-dashed" d="M314 160h84v72" />
+                <path class="topo-edge topo-edge-dashed" d="M314 262h24" />
+              </g>
+
+              <!-- animated flow -->
+              <g class="topo-flow" fill="none">
+                <path class="flow" pathLength="100" d="M230 62V132" style="--d:0s" />
+                <path class="flow" pathLength="100" d="M230 186V238" style="--d:.45s" />
+                <path class="flow" pathLength="100" d="M230 282v22H80v34" style="--d:1s" />
+                <path class="flow" pathLength="100" d="M230 282v56" style="--d:1.25s" />
+                <path class="flow" pathLength="100" d="M230 282v22h150v34" style="--d:1.5s" />
+              </g>
+
+              <!-- nodes -->
+              <g class="topo-node topo-node-edge">
+                <rect x="146" y="26" width="168" height="36" rx="5" />
+                <text class="topo-label" x="230" y="48">REQUEST</text>
+              </g>
+
+              <g class="topo-node topo-node-primary">
+                <rect x="146" y="132" width="168" height="54" rx="6" />
+                <text class="topo-label" x="230" y="155">AI GATEWAY</text>
+                <text class="topo-micro" x="230" y="172">GO · HTTP + gRPC</text>
+              </g>
+
+              <g class="topo-node topo-node-primary">
+                <rect x="146" y="238" width="168" height="44" rx="6" />
+                <text class="topo-label" x="230" y="258">MODEL ROUTER</text>
+                <text class="topo-micro" x="230" y="273">PROVIDER ABSTRACTION</text>
+              </g>
+
+              <g class="topo-node">
+                <rect x="20" y="338" width="120" height="42" rx="5" />
+                <text class="topo-label" x="80" y="357">PROVIDER</text>
+                <text class="topo-micro" x="80" y="371">LLM · 01</text>
+              </g>
+              <g class="topo-node">
+                <rect x="170" y="338" width="120" height="42" rx="5" />
+                <text class="topo-label" x="230" y="357">PROVIDER</text>
+                <text class="topo-micro" x="230" y="371">LLM · 02</text>
+              </g>
+              <g class="topo-node">
+                <rect x="320" y="338" width="120" height="42" rx="5" />
+                <text class="topo-label" x="380" y="357">KSERVE</text>
+                <text class="topo-micro" x="380" y="371">MODEL SERVING</text>
+              </g>
+
+              <g class="topo-node topo-node-plane">
+                <rect x="8" y="140" width="116" height="40" rx="5" />
+                <text class="topo-label" x="66" y="158">IDENTITY</text>
+                <text class="topo-micro" x="66" y="172">SA TOKEN</text>
+              </g>
+
+              <g class="topo-node topo-node-plane">
+                <rect x="338" y="232" width="116" height="52" rx="5" />
+                <text class="topo-label" x="396" y="250">TELEMETRY</text>
+                <polyline class="topo-spark" points="352,272 364,264 374,270 386,256 398,266 410,259 422,268 440,262" />
+              </g>
+            </svg>
+          </figure>
+        </div>
+
+      </div>
+
+      <nav id="navbar" class="navbar" aria-label="Primary">
         <ul>
-          <li><a class="nav-link active" href="#header"><i class="bi bi-house-door"></i> Home</a></li>
-          <li><a class="nav-link" href="#about"><i class="bi bi-person"></i> About</a></li>
-          <li><a class="nav-link" href="#experience"><i class="bi bi-briefcase"></i> Experience</a></li>
-          <li><a class="nav-link" href="#skills"><i class="bi bi-gear"></i> Tech Stack</a></li>
-          <li><a class="nav-link" href="#projects"><i class="bi bi-folder"></i> Projects</a></li>
-          <li><a class="nav-link" href="#contact"><i class="bi bi-envelope"></i> Contact</a></li>
+          <li><a class="nav-link active" href="#header" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#experience">Experience</a></li>
+          <li><a class="nav-link" href="#skills">Stack</a></li>
+          <li><a class="nav-link" href="#research">Research</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#background">Background</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
+        <button class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navbar">
+          <svg class="ic ic-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
       </nav>
 
       <div class="social-links">
-        <a href="https://www.linkedin.com/in/supul-pushpakumara-323a38151" class="linkedin" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-        <a href="https://github.com/supulkalhara" class="github" target="_blank" aria-label="GitHub"><i class="bi bi-github"></i></a>
-        <a href="mailto:supul9229kalhara@gmail.com" class="email" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+        <a href="https://www.linkedin.com/in/supul-pushpakumara-323a38151" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-linkedin" aria-hidden="true"><use href="#i-linkedin"></use></svg></a>
+        <a href="https://github.com/supulkalhara" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic ic-github" aria-hidden="true"><use href="#i-github"></use></svg></a>
+        <a href="mailto:supul9229kalhara@gmail.com" aria-label="Email"><svg class="ic ic-mail" aria-hidden="true"><use href="#i-mail"></use></svg></a>
       </div>
 
     </div>
   </header><!-- End Header -->
 
-  <!-- ======= About Section ======= -->
-  <section id="about" class="about">
-
-    <div class="about-me container">
+  <!-- ======= About ======= -->
+  <section id="about" class="about" aria-label="About">
+    <div class="container">
 
       <div class="section-title">
-        <h2>About</h2>
-        <p>Who I Am</p>
+        <h2><span class="section-index">01</span> About</h2>
+        <p>Between the model and production</p>
       </div>
 
-      <div class="row">
-        <div class="col-lg-4" data-aos="fade-right">
-          <img src="https://media.licdn.com/dms/image/v2/D5603AQHlwweJE20wJA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1706863390397?e=1767830400&v=beta&t=boK7umVm1Yqg4btT9BzNh9CCmczowu2S6cd-3Mh_RK8" class="img-fluid profile-img" alt="Supul Pushpakumara" crossorigin="anonymous">
-          
-          <!-- Work Highlights Gallery -->
-          <div class="work-gallery mt-4">
-            <h5 class="gallery-title"><i class="bi bi-images"></i> Recent Work</h5>
-            <div class="gallery-grid">
-              <a href="https://media.licdn.com/dms/image/v2/D4D2DAQF8vSc0W3uqeA/profile-treasury-image-shrink_160_160/profile-treasury-image-shrink_160_160/0/1738346544961?e=1766815200&v=beta&t=d2jHEmOc-pn5gziH15WVEFw_wy046iaJEht-juREyvE" class="gallery-item" target="_blank">
-                <img src="https://media.licdn.com/dms/image/v2/D4D2DAQF8vSc0W3uqeA/profile-treasury-image-shrink_160_160/profile-treasury-image-shrink_160_160/0/1738346544961?e=1766815200&v=beta&t=d2jHEmOc-pn5gziH15WVEFw_wy046iaJEht-juREyvE" alt="Work Sample 1" crossorigin="anonymous">
-              </a>
-              <a href="https://media.licdn.com/dms/image/v2/D4D2DAQEpmbG4D0VyCw/profile-treasury-image-shrink_160_160/profile-treasury-image-shrink_160_160/0/1738346495853?e=1766815200&v=beta&t=bsnR8F1L221AXvAx5k92Gu-_RH32WiYoElXpwDlN-P4" class="gallery-item" target="_blank">
-                <img src="https://media.licdn.com/dms/image/v2/D4D2DAQEpmbG4D0VyCw/profile-treasury-image-shrink_160_160/profile-treasury-image-shrink_160_160/0/1738346495853?e=1766815200&v=beta&t=bsnR8F1L221AXvAx5k92Gu-_RH32WiYoElXpwDlN-P4" alt="Work Sample 2" crossorigin="anonymous">
-              </a>
-              <a href="https://media.licdn.com/dms/image/v2/D4D2DAQHlCOhyad2Afg/profile-treasury-image-shrink_160_160/profile-treasury-image-shrink_160_160/0/1738346739840?e=1766815200&v=beta&t=hlIp7OcwVSq8owQVj9bqp91JTUcJsvn7OmaSHZlJT3w" class="gallery-item" target="_blank">
-                <img src="https://media.licdn.com/dms/image/v2/D4D2DAQHlCOhyad2Afg/profile-treasury-image-shrink_160_160/profile-treasury-image-shrink_160_160/0/1738346739840?e=1766815200&v=beta&t=hlIp7OcwVSq8owQVj9bqp91JTUcJsvn7OmaSHZlJT3w" alt="Work Sample 3" crossorigin="anonymous">
-              </a>
-            </div>
-          </div>
+      <div class="profile">
 
-          <!-- Tech Philosophy Card -->
-          <div class="philosophy-card mt-4">
-            <div class="philosophy-icon"><i class="bi bi-lightbulb-fill"></i></div>
-            <h5>Engineering Philosophy</h5>
-            <p>"Ship fast, but ship right. Production-grade means thinking about scale, security, and maintainability from day one."</p>
-          </div>
-        </div>
-        <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-          <h3>AI Engineer & ML-Ops Specialist</h3>
-          
-          <div class="intro-narrative">
+        <aside class="profile-aside">
+          <figure class="portrait">
+            <img src="assets/img/opt/portrait.jpg" width="720" height="900" alt="Supul Pushpakumara">
+          </figure>
+
+          <dl class="spec-list">
+            <div><dt>Role</dt><dd>Data Scientist — AI/ML Engineering</dd></div>
+            <div><dt>Company</dt><dd>IFS R&amp;D International</dd></div>
+            <div><dt>Since</dt><dd>June 2024</dd></div>
+            <div><dt>Base</dt><dd>Sri Lanka</dd></div>
+            <div><dt>Focus</dt><dd>AI platform · MLOps · Kubernetes</dd></div>
+            <div><dt>Education</dt><dd>BSc Eng (Hons), University of Moratuwa</dd></div>
+          </dl>
+        </aside>
+
+        <div class="profile-body">
+
           <p class="lead-text">
-              I'm an AI Engineer who bridges the gap between research and production. While many can build models, I specialize in making them <strong>reliable, scalable, and production-ready</strong>. My journey has taken me from academic research in document understanding to architecting enterprise-grade AI infrastructure at IFS R&D International.
-            </p>
-            
-            <p class="narrative-text">
-              What drives me is the challenge of taking cutting-edge AI research and transforming it into systems that businesses can depend on 24/7. This means obsessing over details that many overlook: container optimization, CI/CD pipeline efficiency, service authentication, and cost management. I believe that great AI infrastructure is invisible—it just works, scales automatically, and doesn't keep engineers awake at night.
-            </p>
+            My title says Data Scientist. In practice I build and run the infrastructure that AI
+            services depend on: the gateway in front of the models, the pipelines that ship them,
+            the identity that secures them, and the telemetry that proves they work.
+          </p>
 
-            <div class="philosophy-highlight">
-              <i class="bi bi-quote"></i>
-              <blockquote>
-                The best ML-Ops work is the kind that nobody notices because everything runs smoothly. My goal is to build infrastructure that empowers data scientists to focus on what they do best—building models—while the deployment, scaling, and monitoring happen seamlessly in the background.
-              </blockquote>
+          <p>
+            I came into this from the research side — document understanding for a low-resource
+            language — and moved toward the part of the problem that decides whether any of it
+            ever reaches users. Container size, pipeline latency, service authentication, cost
+            per environment: unglamorous details that determine whether a model is a demo or a
+            product.
+          </p>
+
+          <blockquote class="pull-quote">
+            The best infrastructure work is invisible. Data scientists build models; the
+            deployment, scaling and monitoring should just happen underneath them.
+          </blockquote>
+
+          <div class="mindset" id="mindset">
+            <div class="mindset-head">
+              <h3>I don't just build models.<br><em>I build the systems around them.</em></h3>
+              <p class="mindset-sub">Seven constraints I design against. Select one.</p>
+            </div>
+
+            <div class="mindset-body">
+              <div class="mindset-list" role="tablist" aria-label="Engineering principles" aria-orientation="vertical">
+                <button class="mindset-tab is-active" role="tab" id="mtab-1" aria-selected="true" aria-controls="mpanel-1" tabindex="0">
+                  <span class="mindset-num">01</span><span class="mindset-name">Reliability</span>
+                </button>
+                <button class="mindset-tab" role="tab" id="mtab-2" aria-selected="false" aria-controls="mpanel-2" tabindex="-1">
+                  <span class="mindset-num">02</span><span class="mindset-name">Scalability</span>
+                </button>
+                <button class="mindset-tab" role="tab" id="mtab-3" aria-selected="false" aria-controls="mpanel-3" tabindex="-1">
+                  <span class="mindset-num">03</span><span class="mindset-name">Security</span>
+                </button>
+                <button class="mindset-tab" role="tab" id="mtab-4" aria-selected="false" aria-controls="mpanel-4" tabindex="-1">
+                  <span class="mindset-num">04</span><span class="mindset-name">Observability</span>
+                </button>
+                <button class="mindset-tab" role="tab" id="mtab-5" aria-selected="false" aria-controls="mpanel-5" tabindex="-1">
+                  <span class="mindset-num">05</span><span class="mindset-name">Developer&nbsp;Experience</span>
+                </button>
+                <button class="mindset-tab" role="tab" id="mtab-6" aria-selected="false" aria-controls="mpanel-6" tabindex="-1">
+                  <span class="mindset-num">06</span><span class="mindset-name">Cost</span>
+                </button>
+                <button class="mindset-tab" role="tab" id="mtab-7" aria-selected="false" aria-controls="mpanel-7" tabindex="-1">
+                  <span class="mindset-num">07</span><span class="mindset-name">Maintainability</span>
+                </button>
+              </div>
+
+              <div class="mindset-panels">
+                <div class="mindset-stage">
+                <div class="mindset-panel is-active" role="tabpanel" id="mpanel-1" aria-labelledby="mtab-1" tabindex="0">
+                  <p class="mindset-thesis">A model that only works in a notebook is not a system.</p>
+                  <ul>
+                    <li>Reproducible, shared environments instead of per-developer drift</li>
+                    <li>Quality gates that block a broken build before it reaches a cluster</li>
+                    <li>Failover across providers so one bad upstream isn't an outage</li>
+                  </ul>
+                </div>
+                <div class="mindset-panel" role="tabpanel" id="mpanel-2" aria-labelledby="mtab-2" tabindex="0" hidden>
+                  <p class="mindset-thesis">Scale is a property of the platform, not of the model.</p>
+                  <ul>
+                    <li>Kubernetes on AKS with Helm-packaged, repeatable deployments</li>
+                    <li>KEDA-driven autoscaling tied to real demand signals</li>
+                    <li>KServe for model serving; multi-region load balancing in front</li>
+                  </ul>
+                </div>
+                <div class="mindset-panel" role="tabpanel" id="mpanel-3" aria-labelledby="mtab-3" tabindex="0" hidden>
+                  <p class="mindset-thesis">Every call authenticated. No static credentials anywhere.</p>
+                  <ul>
+                    <li>Service-to-service auth on short-lived Kubernetes ServiceAccount tokens</li>
+                    <li>Keycloak, OAuth2, JWT and RBAC for user- and service-facing surfaces</li>
+                    <li>Veracode and SonarCloud wired into the pipeline; distroless runtime images</li>
+                  </ul>
+                </div>
+                <div class="mindset-panel" role="tabpanel" id="mpanel-4" aria-labelledby="mtab-4" tabindex="0" hidden>
+                  <p class="mindset-thesis">You cannot operate what you cannot see.</p>
+                  <ul>
+                    <li>Request-level metrics collected at the gateway, not bolted on later</li>
+                    <li>Prometheus and Grafana for service and infrastructure signals</li>
+                    <li>Structured logging and tracing across service boundaries</li>
+                  </ul>
+                </div>
+                <div class="mindset-panel" role="tabpanel" id="mpanel-5" aria-labelledby="mtab-5" tabindex="0" hidden>
+                  <p class="mindset-thesis">Platform work is measured in other people's velocity.</p>
+                  <ul>
+                    <li>Shared development infrastructure: deploys from ~1 hour to 5 minutes</li>
+                    <li>UV for Python dependency resolution — minutes to seconds in CI</li>
+                    <li>Migration to a Git-based workflow with pull requests and automated checks</li>
+                  </ul>
+                </div>
+                <div class="mindset-panel" role="tabpanel" id="mpanel-6" aria-labelledby="mtab-6" tabindex="0" hidden>
+                  <p class="mindset-thesis">Duplicated infrastructure is a recurring bill and a recurring bug.</p>
+                  <ul>
+                    <li>Replaced per-developer Kubernetes namespaces with one shared model</li>
+                    <li>Multi-stage builds and distroless bases to keep images small</li>
+                    <li>Right-sized environments rather than one cluster per engineer</li>
+                  </ul>
+                </div>
+                <div class="mindset-panel" role="tabpanel" id="mpanel-7" aria-labelledby="mtab-7" tabindex="0" hidden>
+                  <p class="mindset-thesis">Code quality is a culture problem with a technical solution.</p>
+                  <ul>
+                    <li>Code coverage from 8% to 80% through systematic test strategy</li>
+                    <li>'A' ratings on SonarCloud security and maintainability</li>
+                    <li>Documentation and training so adopted tools actually stay adopted</li>
+                  </ul>
+                </div>
+                </div>
+
+                <div class="mindset-meter">
+                  <span class="meter-index" aria-hidden="true">01 / 07</span>
+                  <span class="meter-track" aria-hidden="true">
+                    <i class="is-on"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="row info-grid">
-            <div class="col-lg-6">
-              <ul>
-                <li><i class="bi bi-building"></i> <strong>Company:</strong> <span>IFS R&D International</span></li>
-                <li><i class="bi bi-mortarboard"></i> <strong>Degree:</strong> <span>BSc Engineering (Hons)</span></li>
-                <li><i class="bi bi-geo-alt"></i> <strong>Location:</strong> <span>Sri Lanka</span></li>
-              </ul>
-            </div>
-            <div class="col-lg-6">
-              <ul>
-                <li><i class="bi bi-trophy"></i> <strong>CGPA:</strong> <span>3.85 / 4.2 (First Class)</span></li>
-                <li><i class="bi bi-bank"></i> <strong>University:</strong> <span>University of Moratuwa</span></li>
-                <li><i class="bi bi-diagram-3"></i> <strong>Stream:</strong> <span>Data Science Engineering</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="core-values">
-            <h4><i class="bi bi-heart-fill"></i> What I Value Most</h4>
-            <div class="values-grid">
-              <div class="value-item">
-                <i class="bi bi-speedometer2"></i>
-                <span>Performance at Scale</span>
-              </div>
-              <div class="value-item">
-                <i class="bi bi-shield-check"></i>
-                <span>Security-First Design</span>
-              </div>
-              <div class="value-item">
-                <i class="bi bi-recycle"></i>
-                <span>Continuous Improvement</span>
-              </div>
-              <div class="value-item">
-                <i class="bi bi-people"></i>
-                <span>Knowledge Sharing</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="cta-buttons">
-            <a href="mailto:supul9229kalhara@gmail.com" class="btn-primary-custom"><i class="bi bi-send"></i> <span>Get In Touch</span></a>
-            <a href="https://www.linkedin.com/in/supul-pushpakumara-323a38151" class="btn-secondary-custom" target="_blank"><i class="bi bi-linkedin"></i> <span>LinkedIn Profile</span></a>
-            <a href="https://github.com/supulkalhara/cv/raw/main/Supul%20Pushpakumara%20-%20CV%202026.pdf" class="btn-download-cv" download><i class="bi bi-file-earmark-arrow-down-fill"></i> <span>Download CV</span></a>
-          </div>
         </div>
       </div>
 
     </div>
+  </section><!-- End About -->
 
-    <!-- ======= Key Metrics ======= -->
-    <div class="counts container">
-      <div class="row">
-        <div class="col-lg-3 col-md-6">
-          <div class="count-box">
-            <i class="bi bi-graph-up-arrow"></i>
-            <span class="metric-value">92%</span>
-            <p>Deployment Time Reduction</p>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 mt-5 mt-md-0">
-          <div class="count-box">
-            <i class="bi bi-shield-check"></i>
-            <span class="metric-value">10x</span>
-            <p>Code Coverage Improvement</p>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
-          <div class="count-box">
-            <i class="bi bi-award"></i>
-            <span class="metric-value">A</span>
-            <p>SonarCloud Rating</p>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
-          <div class="count-box">
-            <i class="bi bi-clock-history"></i>
-            <span class="metric-value">1.5+</span>
-            <p>Years at IFS</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </section><!-- End About Section -->
-
-  <!-- ======= Experience Section ======= -->
-  <section id="experience" class="experience">
+  <!-- ======= Experience ======= -->
+  <section id="experience" class="experience" aria-label="Experience">
     <div class="container">
 
       <div class="section-title">
-        <h2>Experience</h2>
-        <p>Professional Journey</p>
+        <h2><span class="section-index">02</span> Experience</h2>
+        <p>What I've actually built</p>
       </div>
 
-      <div class="experience-timeline">
-        
-        <!-- IFS R&D International -->
-        <div class="experience-item featured">
-          <div class="experience-header">
-            <div class="company-info">
-              <h3><i class="bi bi-building-fill-check"></i> IFS R&D International</h3>
-              <span class="position"><i class="bi bi-cpu-fill"></i> Data Scientist</span>
-              <span class="duration">June 2024 - Present</span>
-            </div>
-            <a href="https://www.ifs.com" target="_blank" class="company-link" title="Visit Website">
-              <i class="bi bi-box-arrow-up-right"></i>
+      <article class="role role-current">
+
+        <header class="role-head">
+          <div class="role-id">
+            <h3>IFS R&amp;D International</h3>
+            <p class="role-title">Data Scientist <span>— AI/ML engineering &amp; AI infrastructure</span></p>
+          </div>
+          <div class="role-meta">
+            <span class="role-period"><span class="period-dot" aria-hidden="true"></span>June 2024 — Present</span>
+            <a href="https://www.ifs.com" target="_blank" rel="noopener" class="role-link" aria-label="IFS website">
+              ifs.com <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
             </a>
           </div>
-          
-          <div class="experience-narrative">
+        </header>
+
+        <p class="role-summary">
+          I joined an AI team that needed prototypes to become services. Most of my work since has
+          been the connective tissue: the gateway, the cluster it runs on, the pipeline that ships
+          it, and the quality bar underneath all of it.
+        </p>
+
+        <div class="tracks">
+
+          <article class="track">
+            <div class="track-head">
+              <span class="track-num">01</span>
+              <h4>AI Platform &amp; Infrastructure</h4>
+              <span class="track-impact">92% faster deploys</span>
+            </div>
             <p>
-              At IFS, I've taken on a role that goes far beyond traditional data science. While my title says "Data Scientist," my day-to-day work involves <strong>architecting and building the infrastructure that powers AI services across the organization</strong>. I joined during a critical phase of growth where the AI team needed someone who could bridge the gap between research prototypes and production-ready systems.
+              Every developer previously ran their own Kubernetes namespace with a duplicated copy of
+              the infrastructure — expensive, inconsistent, and slow to stand up. I designed and
+              implemented a shared infrastructure model that took environment deployment from roughly
+              an hour to five minutes and removed a whole class of "works on my machine" failures.
             </p>
-            
+            <ul class="track-stack">
+              <li>Kubernetes</li><li>AKS</li><li>Helm</li><li>Azure</li><li>KEDA</li>
+            </ul>
+          </article>
+
+          <article class="track">
+            <div class="track-head">
+              <span class="track-num">02</span>
+              <h4>AI Gateway &amp; LLM Infrastructure</h4>
+              <span class="track-impact">Go · HTTP + gRPC</span>
+            </div>
             <p>
-              One of my first major initiatives was tackling the <strong>developer environment problem</strong>. Previously, each developer had their own Kubernetes namespace with duplicated infrastructure—inefficient, costly, and a maintenance nightmare. I designed and implemented a shared infrastructure model that reduced deployment time from nearly an hour to just 5 minutes, a 92% improvement that fundamentally changed how the team works.
+              A Go microservice architecture with dual protocol support: gRPC between internal
+              services, REST for external consumers. Behind it, a provider abstraction layer routes
+              requests across multiple LLM providers with failover, and request-level metrics are
+              collected at the gateway rather than retrofitted downstream.
             </p>
+            <ul class="track-stack">
+              <li>Go</li><li>gRPC</li><li>REST</li><li>LLM providers</li><li>Multi-region LB</li>
+            </ul>
+            <details class="track-detail">
+              <summary>Technical detail</summary>
+              <p>
+                The dual-protocol design lets internal callers use efficient binary transport while
+                external integrations stay on plain REST, without maintaining two services. The
+                provider abstraction keeps model choice a routing decision rather than a code change,
+                with automatic failover when an upstream degrades.
+              </p>
+            </details>
+          </article>
 
+          <article class="track">
+            <div class="track-head">
+              <span class="track-num">03</span>
+              <h4>MLOps &amp; Delivery</h4>
+              <span class="track-impact">Zero-disruption migration</span>
+            </div>
             <p>
-              Beyond infrastructure, I've been the driving force behind introducing modern engineering practices to the team. When I arrived, code coverage was at a concerning 8%. Through systematic implementation of testing frameworks, code review processes, and quality gates, I helped elevate this to 80%—earning us 'A' ratings across SonarCloud's security and maintainability metrics. This wasn't just about numbers; it was about building a culture of quality that will pay dividends for years.
+              Model serving on KServe, CI/CD on Tekton, GitOps delivery with ArgoCD. I also led the
+              repository migration off legacy systems onto a modern Git-based workflow with no
+              service disruption — automated synchronisation pipelines that preserved history,
+              branch protection and deployment triggers throughout.
             </p>
-          </div>
-
-          <div class="highlights-section">
-            <h4><i class="bi bi-stars"></i> Key Highlights - What Sets Me Apart</h4>
-            <div class="highlights-grid">
-              <div class="highlight-card">
-                <div class="highlight-icon"><i class="bi bi-piggy-bank-fill"></i></div>
-                <h5>Cost Optimization Leader</h5>
-                <p>Architected shared infrastructure replacing the per-developer namespace approach. This wasn't just about cost savings—it was about creating a consistent, reproducible environment that eliminated "works on my machine" issues. The 92% reduction in deployment time (from 1 hour to 5 minutes) transformed developer productivity across the team.</p>
-              </div>
-              <div class="highlight-card">
-                <div class="highlight-icon"><i class="bi bi-rocket-takeoff-fill"></i></div>
-                <h5>Tool Introduction Pioneer</h5>
-                <p>Successfully championed the adoption of SonarCloud, Veracode, KServe, Tekton, and UV package manager. Each tool required building consensus, creating documentation, and running training sessions. The UV package manager alone reduced Python dependency resolution from minutes to seconds, a game-changer for our CI pipelines.</p>
-              </div>
-              <div class="highlight-card">
-                <div class="highlight-icon"><i class="bi bi-shield-fill-check"></i></div>
-                <h5>Code Quality Champion</h5>
-                <p>Transformed the team's approach to quality by implementing comprehensive testing strategies. We went from 8% to 80% code coverage—a 10x improvement. But more importantly, I established a culture where quality is everyone's responsibility, with automated gates that catch issues before they reach production.</p>
-              </div>
-              <div class="highlight-card">
-                <div class="highlight-icon"><i class="bi bi-diagram-3-fill"></i></div>
-                <h5>Full-Stack ML-Ops Architect</h5>
-                <p>Designed production-grade microservices with dual protocol support (HTTP/gRPC), implementing service authentication using Kubernetes ServiceAccount tokens and multi-region load balancing. This architecture handles millions of inference requests while maintaining sub-100ms latency at the 99th percentile.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="deep-dive-section">
-            <h4><i class="bi bi-zoom-in"></i> Technical Deep Dives</h4>
-            
-            <div class="deep-dive-item">
-              <div class="deep-dive-header">
-                <i class="bi bi-git"></i>
-                <h5>Repository Migration & DevOps Transformation</h5>
-              </div>
+            <ul class="track-stack">
+              <li>KServe</li><li>Tekton</li><li>ArgoCD</li><li>Docker</li><li>Terraform</li>
+            </ul>
+            <details class="track-detail">
+              <summary>Technical detail</summary>
               <p>
-                Led a major repository migration from legacy systems to a modern Git-based workflow with zero service disruption. This wasn't a simple copy operation—it required designing automated synchronization pipelines that maintained history, handled branch protection rules, and integrated with our CI/CD systems. The migration enabled modern practices like pull request workflows, automated code review, and seamless deployment triggers.
+                The migration was not a copy operation. It required synchronisation pipelines that kept
+                both systems consistent during cutover, mapped branch protection rules onto the new
+                host, and rewired CI triggers so that pull-request workflows and automated review
+                landed on day one rather than as a follow-up project.
               </p>
-            </div>
+            </details>
+          </article>
 
-            <div class="deep-dive-item">
-              <div class="deep-dive-header">
-                <i class="bi bi-key-fill"></i>
-                <h5>Zero-Trust Service Authentication</h5>
-              </div>
-              <p>
-                Implemented service-to-service authentication using Kubernetes ServiceAccount tokens, eliminating the need for static credentials. Each service automatically receives short-lived tokens that are validated by the receiving service, implementing a zero-trust architecture where every request is authenticated. This approach significantly reduced our attack surface and simplified credential management.
-              </p>
+          <article class="track">
+            <div class="track-head">
+              <span class="track-num">04</span>
+              <h4>Security &amp; Service Identity</h4>
+              <span class="track-impact">No static credentials</span>
             </div>
+            <p>
+              Service-to-service authentication built on Kubernetes ServiceAccount tokens: each
+              service receives short-lived credentials that the receiving service validates, so
+              every internal request is authenticated and there are no long-lived secrets to rotate,
+              leak or forget.
+            </p>
+            <ul class="track-stack">
+              <li>ServiceAccount tokens</li><li>Keycloak</li><li>OAuth2 / JWT</li><li>RBAC</li><li>Veracode</li>
+            </ul>
+          </article>
 
-            <div class="deep-dive-item">
-              <div class="deep-dive-header">
-                <i class="bi bi-boxes"></i>
-                <h5>Go-Based Microservice Architecture</h5>
-              </div>
-              <p>
-                Designed and built a Go-based microservice architecture supporting both HTTP and gRPC protocols. This dual-protocol approach allows internal services to communicate via efficient gRPC while exposing REST APIs for external consumers. The architecture includes intelligent routing for multiple LLM providers, automatic failover, and request-level metrics collection for observability.
-              </p>
+          <article class="track">
+            <div class="track-head">
+              <span class="track-num">05</span>
+              <h4>Developer Productivity &amp; Quality</h4>
+              <span class="track-impact">8% → 80% coverage</span>
             </div>
-          </div>
+            <p>
+              Code coverage went from 8% to 80% through a systematic testing strategy, review
+              process and automated quality gates, earning 'A' ratings across SonarCloud's security
+              and maintainability metrics. I championed the adoption of SonarCloud, Veracode, KServe,
+              Tekton and the UV package manager — each one needing consensus, documentation and
+              training, not just a config change.
+            </p>
+            <ul class="track-stack">
+              <li>SonarCloud</li><li>Veracode</li><li>UV</li><li>Quality gates</li>
+            </ul>
+          </article>
 
-          <div class="tech-stack-used">
-            <h4><i class="bi bi-tools"></i> Technologies in Daily Use</h4>
-            <div class="stack-tags">
-              <span class="stack-tag"><i class="bi bi-filetype-go"></i> Go</span>
-              <span class="stack-tag"><i class="bi bi-filetype-py"></i> Python</span>
-              <span class="stack-tag"><i class="bi bi-box"></i> Docker</span>
-              <span class="stack-tag"><i class="bi bi-cloud"></i> Kubernetes</span>
-              <span class="stack-tag"><i class="bi bi-arrow-repeat"></i> Tekton</span>
-              <span class="stack-tag"><i class="bi bi-cloud-arrow-up"></i> Azure</span>
-              <span class="stack-tag"><i class="bi bi-diagram-3"></i> KServe</span>
-              <span class="stack-tag"><i class="bi bi-shield"></i> Veracode</span>
-            </div>
-          </div>
         </div>
+      </article>
 
-        <!-- CML Insight -->
-        <div class="experience-item">
-          <div class="experience-header">
-            <div class="company-info">
-              <h3><i class="bi bi-building-fill"></i> CML Insight</h3>
-              <span class="position"><i class="bi bi-braces-asterisk"></i> ML and Software Engineer</span>
-              <span class="duration">Jan 2023 - Oct 2023</span>
-            </div>
-            <a href="https://www.cmlinsight.com" target="_blank" class="company-link" title="Visit Website">
-              <i class="bi bi-box-arrow-up-right"></i>
+      <article class="role role-past">
+        <header class="role-head">
+          <div class="role-id">
+            <h3>CML Insight</h3>
+            <p class="role-title">ML and Software Engineer</p>
+          </div>
+          <div class="role-meta">
+            <span class="role-period">Jan 2023 — Oct 2023</span>
+            <a href="https://www.cmlinsight.com" target="_blank" rel="noopener" class="role-link" aria-label="CML Insight website">
+              cmlinsight.com <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
             </a>
           </div>
-          
-          <div class="experience-narrative">
-            <p>
-              My time at CML Insight was foundational in shaping my understanding of production ML systems. Working on Google Cloud Platform, I gained hands-on experience with cloud-native data processing using Dataflow and Workflow pipelines. This exposure to enterprise-grade data infrastructure taught me the importance of thinking about scale and reliability from the start.
-            </p>
-            <p>
-              I also contributed to frontend development using React.js and Material-UI, which gave me appreciation for the full stack. Understanding how data scientists and analysts interact with ML systems through UIs has made me a better infrastructure engineer—I now build systems with the end user experience in mind.
-            </p>
-          </div>
-          
-          <div class="role-timeline">
-            <div class="role-item">
-              <span class="role-title"><i class="bi bi-clock-fill"></i> Part Time Engineer</span>
-              <span class="role-duration">July - October 2023</span>
-              <p class="role-description">
-                Continued contributing while pursuing my final year of studies. Focused on Google Cloud Platform architecture, building robust dataflow and workflow pipelines that processed terabytes of data daily. Also contributed to the React.js frontend, implementing data visualization components using MUI.
-              </p>
-            </div>
-            <div class="role-item">
-              <span class="role-title"><i class="bi bi-lightbulb-fill"></i> ML Engineering Intern</span>
-              <span class="role-duration">January - June 2023</span>
-              <p class="role-description">
-                Developed Python data flow pipelines using Apache Airflow and Dagster—two of the most popular workflow orchestration tools in the ML ecosystem. This experience taught me the importance of reproducibility, idempotency, and proper error handling in data pipelines. I also gained hands-on experience with various ML libraries and developed an appreciation for clean, well-documented code.
-              </p>
-            </div>
-          </div>
-        </div>
+        </header>
 
-      </div>
+        <p class="role-summary">
+          Where production data infrastructure stopped being a concept. Cloud-native pipelines on
+          GCP, orchestration in Airflow and Dagster, and enough frontend work to understand how
+          people actually consume what the pipeline produces.
+        </p>
+
+        <ol class="stint-list">
+          <li>
+            <div class="stint-head">
+              <span class="stint-role">Part Time Engineer</span>
+              <span class="stint-period">Jul — Oct 2023</span>
+            </div>
+            <p>
+              Google Cloud Platform architecture — Dataflow and Workflow pipelines — alongside final
+              year studies. Also built data visualisation components in the React.js and MUI frontend.
+            </p>
+          </li>
+          <li>
+            <div class="stint-head">
+              <span class="stint-role">ML Engineering Intern</span>
+              <span class="stint-period">Jan — Jun 2023</span>
+            </div>
+            <p>
+              Python data flow pipelines in Apache Airflow and Dagster, which is where reproducibility,
+              idempotency and real error handling stopped being abstractions.
+            </p>
+          </li>
+        </ol>
+
+        <ul class="track-stack">
+          <li>GCP</li><li>Dataflow</li><li>Airflow</li><li>Dagster</li><li>React.js</li><li>MUI</li>
+        </ul>
+      </article>
+
     </div>
-  </section><!-- End Experience Section -->
+  </section><!-- End Experience -->
 
-  <!-- ======= Skills Section ======= -->
-  <section id="skills" class="skills">
+  <!-- ======= Stack ======= -->
+  <section id="skills" class="skills" aria-label="Technical stack">
     <div class="container">
 
       <div class="section-title">
-        <h2>Tech Stack</h2>
-        <p>Technologies & Tools</p>
+        <h2><span class="section-index">03</span> Stack</h2>
+        <p>What I reach for, and why</p>
       </div>
 
-      <div class="skills-intro">
-        <p>
-          My toolkit has evolved through real-world problem solving. Rather than collecting certifications for their own sake, I've focused on mastering technologies that solve actual production challenges. Here's what I work with daily and why each tool matters in the modern AI infrastructure stack.
-        </p>
-      </div>
+      <p class="section-lede">
+        Ordered by how central each layer is to my current work — not by how many logos I can fit
+        on a page. Emphasised entries are daily tools.
+      </p>
 
-      <div class="skills-grid">
-        
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-code-slash"></i>
-            <h4>Languages</h4>
-          </div>
-          <p class="category-desc">Go for high-performance services, Python for ML, and a range of languages for full-stack development.</p>
-          <div class="skill-tags">
-            <span class="skill-tag primary">Go</span>
-            <span class="skill-tag primary">Python</span>
-            <span class="skill-tag">C#</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">Java</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">PHP</span>
-            <span class="skill-tag">HTML/CSS</span>
+      <div class="stack">
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">01</span><h3>AI &amp; ML</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Model serving and LLM integration in production, plus the training-side foundations from research.</p>
+            <ul class="stack-tags">
+              <li class="is-key">LLM providers</li><li class="is-key">Model serving</li><li class="is-key">PyTorch</li>
+              <li class="is-key">Transformers</li><li>TensorFlow</li><li>Scikit-learn</li><li>Pandas</li><li>NumPy</li>
+            </ul>
           </div>
         </div>
 
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-cloud-fill"></i>
-            <h4>Cloud & Kubernetes</h4>
-          </div>
-          <p class="category-desc">Building scalable infrastructure on Azure and GCP with Kubernetes as the orchestration layer.</p>
-          <div class="skill-tags">
-            <span class="skill-tag primary">AKS</span>
-            <span class="skill-tag primary">Helm</span>
-            <span class="skill-tag primary">GCS</span>
-            <span class="skill-tag">KEDA</span>
-            <span class="skill-tag">Azure</span>
-            <span class="skill-tag">GCP</span>
-            <span class="skill-tag">ACR</span>
-            <span class="skill-tag">Key Vault</span>
-            <span class="skill-tag">Heroku</span>
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">02</span><h3>Infrastructure</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Kubernetes is the substrate. Everything else is packaging, scaling and placement.</p>
+            <ul class="stack-tags">
+              <li class="is-key">Kubernetes</li><li class="is-key">AKS</li><li class="is-key">Helm</li><li class="is-key">Docker</li>
+              <li>KEDA</li><li>Terraform</li><li>k9s</li><li>Multi-stage builds</li><li>Distroless images</li>
+            </ul>
           </div>
         </div>
 
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-gear-wide-connected"></i>
-            <h4>CI/CD & MLOps</h4>
-          </div>
-          <p class="category-desc">Automating everything from code commit to production deployment with GitOps principles.</p>
-          <div class="skill-tags">
-            <span class="skill-tag primary">Tekton</span>
-            <span class="skill-tag primary">ArgoCD</span>
-            <span class="skill-tag primary">Apache Airflow</span>
-            <span class="skill-tag primary">Dagster</span>
-            <span class="skill-tag">Bitbucket Pipelines</span>
-            <span class="skill-tag">KServe</span>
-            <span class="skill-tag">Kubeflow</span>
-            <span class="skill-tag">Terraform</span>
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">03</span><h3>MLOps &amp; CI/CD</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Commit to cluster, automated. GitOps where it fits, pipelines where it doesn't.</p>
+            <ul class="stack-tags">
+              <li class="is-key">KServe</li><li class="is-key">Tekton</li><li class="is-key">ArgoCD</li>
+              <li>Kubeflow</li><li>Apache Airflow</li><li>Dagster</li><li>Bitbucket Pipelines</li><li>UV</li>
+            </ul>
           </div>
         </div>
 
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-box-seam-fill"></i>
-            <h4>Containerization</h4>
-          </div>
-          <p class="category-desc">Crafting minimal, secure container images using multi-stage builds and distroless base images.</p>
-          <div class="skill-tags">
-            <span class="skill-tag primary">Docker</span>
-            <span class="skill-tag primary">k9s</span>
-            <span class="skill-tag">Multi-stage Builds</span>
-            <span class="skill-tag">Distroless Images</span>
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">04</span><h3>Backend &amp; Protocols</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Go for infrastructure services, Python for anything model-adjacent.</p>
+            <ul class="stack-tags">
+              <li class="is-key">Go</li><li class="is-key">Python</li><li class="is-key">gRPC</li><li class="is-key">REST</li>
+              <li>FastAPI</li><li>Flask</li><li>Go (net/http)</li><li>Node.js</li><li>Express</li><li>Service mesh</li>
+            </ul>
           </div>
         </div>
 
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-shield-lock-fill"></i>
-            <h4>Security & Quality</h4>
-          </div>
-          <p class="category-desc">Security isn't an afterthought—it's baked into every pipeline and service from day one.</p>
-          <div class="skill-tags">
-            <span class="skill-tag primary">SonarCloud</span>
-            <span class="skill-tag primary">Veracode</span>
-            <span class="skill-tag primary">Keycloak</span>
-            <span class="skill-tag">OAuth2</span>
-            <span class="skill-tag">JWT</span>
-            <span class="skill-tag">RBAC</span>
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">05</span><h3>Cloud</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Azure day to day; GCP from the data-engineering side.</p>
+            <ul class="stack-tags">
+              <li class="is-key">Azure</li><li class="is-key">GCP</li><li>ACR</li><li>Key Vault</li><li>GCS</li><li>Heroku</li>
+            </ul>
           </div>
         </div>
 
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-broadcast-pin"></i>
-            <h4>APIs & Protocols</h4>
-          </div>
-          <p class="category-desc">Building efficient service communication with gRPC for internal and REST for external APIs.</p>
-          <div class="skill-tags">
-            <span class="skill-tag primary">gRPC</span>
-            <span class="skill-tag primary">REST</span>
-            <span class="skill-tag">HTTP/HTTPS</span>
-            <span class="skill-tag">Service Mesh</span>
-            <span class="skill-tag">XML</span>
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">06</span><h3>Observability</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Metrics at the gateway, traces across boundaries, logs you can actually query.</p>
+            <ul class="stack-tags">
+              <li class="is-key">Prometheus</li><li class="is-key">Grafana</li><li>Tracing</li><li>Structured logging</li>
+            </ul>
           </div>
         </div>
 
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-activity"></i>
-            <h4>Observability</h4>
-          </div>
-          <p class="category-desc">You can't improve what you can't measure. Full visibility into every service and request.</p>
-          <div class="skill-tags">
-            <span class="skill-tag">Prometheus</span>
-            <span class="skill-tag">Grafana</span>
-            <span class="skill-tag">Logging</span>
-            <span class="skill-tag">Tracing</span>
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">07</span><h3>Security &amp; Quality</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Identity for services, scanning in the pipeline, gates before merge.</p>
+            <ul class="stack-tags">
+              <li class="is-key">Keycloak</li><li class="is-key">OAuth2</li><li class="is-key">JWT</li><li class="is-key">RBAC</li>
+              <li>SonarCloud</li><li>Veracode</li>
+            </ul>
           </div>
         </div>
 
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-cpu-fill"></i>
-            <h4>ML & AI</h4>
-          </div>
-          <p class="category-desc">From model training to production serving, covering the full ML lifecycle.</p>
-          <div class="skill-tags">
-            <span class="skill-tag primary">PyTorch</span>
-            <span class="skill-tag primary">Transformers</span>
-            <span class="skill-tag primary">TensorFlow</span>
-            <span class="skill-tag">Scikit-learn</span>
-            <span class="skill-tag">Pandas</span>
-            <span class="skill-tag">NumPy</span>
-            <span class="skill-tag">LLM Providers</span>
-            <span class="skill-tag">Model Serving</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-layers-fill"></i>
-            <h4>Frontend Frameworks</h4>
-          </div>
-          <p class="category-desc">Building responsive user interfaces and interactive dashboards for data visualization.</p>
-          <div class="skill-tags">
-            <span class="skill-tag primary">React.js</span>
-            <span class="skill-tag">MUI</span>
-            <span class="skill-tag">Streamlit</span>
-            <span class="skill-tag">jQuery</span>
-            <span class="skill-tag">Bootstrap</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-server"></i>
-            <h4>Backend Frameworks</h4>
-          </div>
-          <p class="category-desc">Server-side development with modern frameworks for APIs and web applications.</p>
-          <div class="skill-tags">
-            <span class="skill-tag primary">FastAPI</span>
-            <span class="skill-tag primary">Flask</span>
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">Express</span>
-            <span class="skill-tag">Go (net/http)</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-database-fill"></i>
-            <h4>Databases</h4>
-          </div>
-          <p class="category-desc">Working with both SQL and NoSQL databases for various application needs.</p>
-          <div class="skill-tags">
-            <span class="skill-tag primary">PostgreSQL</span>
-            <span class="skill-tag">MySQL</span>
-            <span class="skill-tag">MongoDB</span>
-            <span class="skill-tag">Firebase</span>
-            <span class="skill-tag">Firestore</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-bar-chart-fill"></i>
-            <h4>Data Visualization</h4>
-          </div>
-          <p class="category-desc">Creating insightful visualizations and interactive dashboards for data-driven decisions.</p>
-          <div class="skill-tags">
-            <span class="skill-tag primary">PowerBI</span>
-            <span class="skill-tag primary">Plotly</span>
-            <span class="skill-tag">Tableau</span>
-            <span class="skill-tag">Streamlit</span>
-            <span class="skill-tag">ArcGIS</span>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <div class="category-header">
-            <i class="bi bi-tools"></i>
-            <h4>Dev Tools & Collaboration</h4>
-          </div>
-          <p class="category-desc">Version control, project management, and collaboration tools for team productivity.</p>
-          <div class="skill-tags">
-            <span class="skill-tag primary">Git</span>
-            <span class="skill-tag primary">GitHub</span>
-            <span class="skill-tag">BitBucket</span>
-            <span class="skill-tag">Jira</span>
-            <span class="skill-tag">Confluence</span>
-            <span class="skill-tag">ClickUp</span>
-            <span class="skill-tag">Android Studio</span>
+        <div class="stack-row stack-row-quiet">
+          <div class="stack-key"><span class="stack-num">08</span><h3>Data, Interfaces &amp; Tooling</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Supporting skills from earlier full-stack and analytics work.</p>
+            <ul class="stack-tags">
+              <li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Firebase</li><li>Firestore</li>
+              <li>React.js</li><li>MUI</li><li>Streamlit</li><li>Bootstrap</li>
+              <li>PowerBI</li><li>Plotly</li><li>Tableau</li><li>ArcGIS</li>
+              <li>C#</li><li>Java</li><li>JavaScript</li><li>SQL</li><li>PHP</li>
+              <li>Git</li><li>GitHub</li><li>BitBucket</li><li>Jira</li><li>Confluence</li>
+            </ul>
           </div>
         </div>
 
       </div>
 
     </div>
-  </section><!-- End Skills Section -->
+  </section><!-- End Stack -->
 
-  <!-- ======= Projects Section ======= -->
-  <section id="projects" class="projects">
+  <!-- ======= Research ======= -->
+  <section id="research" class="research" aria-label="Research">
     <div class="container">
 
       <div class="section-title">
-        <h2>Research & Projects</h2>
-        <p>Notable Work</p>
+        <h2><span class="section-index">04</span> Research</h2>
+        <p>AI for a language the field skipped</p>
       </div>
 
-      <div class="projects-intro">
-        <p>
-          Beyond my professional work, I'm passionate about research and building projects that push boundaries. My research focuses on bringing AI capabilities to underserved languages, while my side projects explore practical applications of emerging technologies.
-        </p>
-      </div>
+      <div class="paper">
 
-      <div class="projects-grid">
+        <div class="paper-lead">
+          <p class="paper-kicker">Published research · Research Square</p>
+          <h3>SinFUND &amp; SinOCR</h3>
+          <p class="paper-sub">
+            Benchmarks for Sinhala handwritten OCR and template-free form understanding
+          </p>
 
-        <div class="project-card featured-project">
-          <div class="project-badge"><i class="bi bi-journal-richtext"></i> Research Paper</div>
-          <h3><i class="bi bi-file-earmark-richtext-fill"></i> SinFUND & SinOCR</h3>
-          <p class="project-subtitle">Benchmarks for Sinhala Handwritten OCR and Template-Free Form Understanding</p>
-          <div class="project-narrative">
-            <p>
-              This research addresses a critical gap in AI accessibility: the lack of quality datasets for low-resource languages. Sinhala, spoken by over 20 million people, had virtually no public benchmarks for document understanding tasks. We created two datasets that will enable researchers worldwide to develop and evaluate OCR and form understanding systems for Sinhala.
-            </p>
-            <p>
-              <strong>SinFUND</strong> is the first fully annotated dataset of 100 diverse Sinhala forms with bounding boxes, text transcriptions, and semantic labels. <strong>SinOCR</strong> contains 100,000 images covering handwritten texts across 200 different Sinhala fonts, enabling robust training of recognition models.
-            </p>
+          <p class="paper-body">
+            Sinhala is spoken by more than 20 million people and had effectively no public
+            benchmarks for document understanding. Without data there is no evaluation, and without
+            evaluation there is no progress — so the contribution here is the dataset itself.
+          </p>
+
+          <div class="paper-facts">
+            <div>
+              <span class="fact-value">100</span>
+              <span class="fact-label">annotated forms<i>SinFUND — bounding boxes, transcriptions, semantic labels</i></span>
+            </div>
+            <div>
+              <span class="fact-value">100k</span>
+              <span class="fact-label">handwriting images<i>SinOCR — recognition training set</i></span>
+            </div>
+            <div>
+              <span class="fact-value">200</span>
+              <span class="fact-label">Sinhala fonts<i>typographic coverage across the corpus</i></span>
+            </div>
           </div>
-          <div class="project-tech">
-            <span><i class="bi bi-eye-fill"></i> OCR</span>
-            <span><i class="bi bi-tags-fill"></i> Token Classification</span>
-            <span><i class="bi bi-file-text-fill"></i> Document Understanding</span>
-            <span><i class="bi bi-lightning-fill"></i> PyTorch</span>
-            <span><i class="bi bi-robot"></i> Transformers</span>
+
+          <ul class="paper-tags">
+            <li>OCR</li><li>Token classification</li><li>Document understanding</li>
+            <li>PyTorch</li><li>Transformers</li>
+          </ul>
+
+          <div class="paper-meta">
+            <span><svg class="ic ic-badge" aria-hidden="true"><use href="#i-badge"></use></svg> Supervisor: Dr. Thanuja Ambegoda</span>
+            <span><svg class="ic ic-calendar" aria-hidden="true"><use href="#i-calendar"></use></svg> July 2023 — January 2024</span>
           </div>
-          <div class="project-meta">
-            <span><i class="bi bi-person-badge-fill"></i> Supervisor: Dr. Thanuja Ambegoda</span>
-            <span><i class="bi bi-calendar3"></i> July 2023 - Jan 2024</span>
-          </div>
-          <a href="https://www.researchsquare.com/article/rs-6976719/v1" class="project-link" target="_blank">
-            <i class="bi bi-file-earmark-text-fill"></i> View Research Paper <i class="bi bi-arrow-right"></i>
+
+          <a href="https://www.researchsquare.com/article/rs-6976719/v1" class="btn btn-primary" target="_blank" rel="noopener">
+            <span>Read the paper</span> <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
           </a>
         </div>
 
-        <div class="project-card">
-          <h3><i class="bi bi-cloud-sun-fill"></i> Safe TakeOff</h3>
-          <p class="project-subtitle">Weather Forecasting and Aircraft Decision Making</p>
-          <div class="project-narrative">
-            <p>
-              Built a comprehensive web application that helps aviation professionals make informed takeoff and landing decisions. The system uses time series analysis to forecast weather conditions and presents insights through an intuitive dashboard. The project demonstrated how ML can be applied to safety-critical decision making.
-          </p>
-          </div>
-          <div class="project-tech">
-            <span>React</span>
-            <span>Flask</span>
-            <span>TensorFlow</span>
-            <span>PowerBI</span>
-            <span>MongoDB</span>
-          </div>
-        </div>
+        <div class="paper-visuals">
+          <figure class="plate plate-doc">
+            <img src="assets/img/opt/sinfund-annotation.png" width="371" height="542" loading="lazy" decoding="async"
+                 alt="A Sinhala form from the SinFUND dataset with coloured bounding boxes drawn around each field and its transcription">
+            <figcaption><span>01</span> Annotated form — entity boxes and transcriptions</figcaption>
+          </figure>
 
-        <div class="project-card">
-          <h3><i class="bi bi-people-fill"></i> Customer Churn Prediction</h3>
-          <p class="project-subtitle">Interactive Dashboard for Business Analytics</p>
-          <div class="project-narrative">
+          <div class="plate-note">
+            <h4>What is in the data</h4>
             <p>
-              Developed an end-to-end solution for predicting customer churn, from data preprocessing to a polished Streamlit dashboard. The project compared multiple ML algorithms and provided business-friendly visualizations that helped non-technical stakeholders understand and act on predictions.
-          </p>
-          </div>
-          <div class="project-tech">
-            <span>Python</span>
-            <span>Streamlit</span>
-            <span>Plotly</span>
-            <span>Pandas</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <h3><i class="bi bi-exclamation-triangle-fill"></i> ChallengerX Incubator</h3>
-          <p class="project-subtitle">Disaster Risk Analysis & Asset Management</p>
-          <div class="project-narrative">
+              Every field is boxed, transcribed and given a semantic label, so a model can be
+              evaluated on document <em>structure</em> as well as on text recognition.
+            </p>
             <p>
-              An incubator project developed in collaboration with IFS and Hatch, focused on using ML to improve disaster response. The system analyzes risk factors, predicts resource needs, and helps coordinate asset distribution using geospatial analysis through ArcGIS integration.
-          </p>
-          </div>
-          <div class="project-tech">
-            <span>React</span>
-            <span>ArcGIS</span>
-            <span>FastAPI</span>
-            <span>Firebase</span>
-            <span>ML</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <h3><i class="bi bi-person-badge-fill"></i> HR Management System</h3>
-          <p class="project-subtitle">Full-Stack Employee Management Solution</p>
-          <div class="project-narrative">
-            <p>
-              Complete HR management system with database backend. Features include employee leave applications with supervisor approval workflows, HR manager controls, and admin dashboards with report generation. Implemented SQL triggers and procedures with Azure deployment.
+              Both datasets were annotated end to end — including the tooling and the
+              box-merging workflow used to produce them.
             </p>
           </div>
-          <div class="project-tech">
-            <span>React</span>
-            <span>Node.js</span>
-            <span>Express</span>
-            <span>MySQL</span>
-            <span>Azure</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <h3><i class="bi bi-truck"></i> Supplier Management System</h3>
-          <p class="project-subtitle">Enterprise Supplier Database Application</p>
-          <div class="project-narrative">
-            <p>
-              Web application for managing supplier relationships with full CRUD operations. Supply managers can add, view, edit, and delete suppliers. Role-based access control for administrators and managers. Deployed on Heroku.
-            </p>
-          </div>
-          <div class="project-tech">
-            <span>React</span>
-            <span>Node.js</span>
-            <span>Express</span>
-            <span>MySQL</span>
-            <span>Heroku</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <h3><i class="bi bi-capsule"></i> E-Pharmacy</h3>
-          <p class="project-subtitle">Online Pharmacy Platform</p>
-          <div class="project-narrative">
-            <p>
-              Online pharmacy application where customers can upload prescriptions and order medicine. Admin dashboard for order management and prescription-based medicine dispensing. Built with Firebase backend.
-            </p>
-          </div>
-          <div class="project-tech">
-            <span>React</span>
-            <span>Firebase</span>
-            <span>Firestore</span>
-            <span>JavaScript</span>
-          </div>
-          <a href="https://epharmacy-dst.web.app/" class="project-link-small" target="_blank">
-            <i class="bi bi-link-45deg"></i> Live Demo
-          </a>
-        </div>
-
-        <div class="project-card">
-          <h3><i class="bi bi-mortarboard-fill"></i> E-nstitute</h3>
-          <p class="project-subtitle">Tutor Discovery Platform</p>
-          <div class="project-narrative">
-            <p>
-              Platform connecting students with private tutors across Sri Lanka. Teachers and students register and search based on location and subject. Features rating and review system, group management, and location-based search. Built from scratch without frameworks.
-            </p>
-          </div>
-          <div class="project-tech">
-            <span>PHP</span>
-            <span>HTML/CSS</span>
-            <span>JavaScript</span>
-            <span>MySQL</span>
-          </div>
+          <figure class="plate plate-tool">
+            <img src="assets/img/opt/sinfund-tool.jpg" width="1000" height="476" loading="lazy" decoding="async"
+                 alt="The annotation tool used to label the dataset, showing a scanned form beside a list of content-text entries with type and named-entity-label controls">
+            <figcaption><span>02</span> Annotation pipeline — labelling and box merging</figcaption>
+          </figure>
         </div>
 
       </div>
 
     </div>
-  </section><!-- End Projects Section -->
+  </section><!-- End Research -->
 
-  <!-- ======= Education & Certifications Section ======= -->
-  <section id="education" class="education">
-    <div class="container">
-
-      <div class="row">
-        <div class="col-lg-6">
-          <div class="section-title">
-            <h2>Education</h2>
-            <p>Academic Background</p>
-          </div>
-
-          <div class="education-item">
-            <div class="education-icon"><i class="bi bi-mortarboard-fill"></i></div>
-            <div class="education-content">
-              <h4>BSc Engineering (Hons)</h4>
-              <h5>Computer Science & Engineering</h5>
-              <span class="institution">University of Moratuwa</span>
-              <span class="duration"><i class="bi bi-calendar3"></i> 2019 - 2024</span>
-              <p class="education-narrative">
-                Graduated with First Class Honours from Sri Lanka's premier engineering university. My specialization in Data Science Engineering provided a strong foundation in both theoretical computer science and practical machine learning. The rigorous curriculum, combined with industry internships, prepared me for the challenges of building production AI systems.
-              </p>
-              <ul>
-                <li><i class="bi bi-award-fill"></i> CGPA: 3.85 / 4.2 (First Class Honours)</li>
-                <li><i class="bi bi-graph-up"></i> Stream: Data Science Engineering</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="education-item">
-            <div class="education-icon"><i class="bi bi-book-fill"></i></div>
-            <div class="education-content">
-              <h4>GCE Advanced Level</h4>
-              <h5>Physical Science</h5>
-              <span class="institution">Royal College, Colombo 07</span>
-              <span class="duration"><i class="bi bi-calendar3"></i> 2015 - 2018</span>
-              <ul>
-                <li><i class="bi bi-check-circle-fill"></i> Mathematics: A | Chemistry: A | Physics: B</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6">
-          <div class="section-title">
-            <h2>Certifications</h2>
-            <p>Professional Development</p>
-          </div>
-
-          <p class="cert-intro">
-            I believe in continuous learning. These certifications represent structured learning paths that complemented my hands-on experience, providing theoretical foundations for the technologies I use daily.
-          </p>
-
-          <div class="certifications-grid">
-            <a href="http://bitly.ws/vnqE" class="cert-card" target="_blank">
-              <i class="bi bi-patch-check-fill"></i>
-              <span>Machine Learning Specialization</span>
-              <small>Coursera</small>
-            </a>
-            <a href="https://www.coursera.org/specializations/deep-learning" class="cert-card" target="_blank">
-              <i class="bi bi-patch-check-fill"></i>
-              <span>Deep Learning Specialization</span>
-              <small>Coursera</small>
-            </a>
-            <a href="https://bit.ly/38XvBPW" class="cert-card" target="_blank">
-              <i class="bi bi-award-fill"></i>
-              <span>Google Hash Code 2021</span>
-              <small>Google</small>
-            </a>
-            <a href="https://bit.ly/3MT47d5" class="cert-card" target="_blank">
-              <i class="bi bi-database-fill-check"></i>
-              <span>SQL</span>
-              <small>Coursera</small>
-            </a>
-            <a href="https://bit.ly/3FosTPH" class="cert-card" target="_blank">
-              <i class="bi bi-git"></i>
-              <span>Git and GitHub</span>
-              <small>Google | Coursera</small>
-            </a>
-            <a href="https://bit.ly/3w7UEb2" class="cert-card" target="_blank">
-              <i class="bi bi-code-slash"></i>
-              <span>C Programming</span>
-              <small>Coursera</small>
-            </a>
-            <a href="https://bit.ly/3MUPSU3" class="cert-card" target="_blank">
-              <i class="bi bi-filetype-js"></i>
-              <span>JavaScript, jQuery, JSON</span>
-              <small>Coursera</small>
-            </a>
-          </div>
-
-          <!-- Extracurricular Section -->
-          <div class="extracurricular-section mt-4">
-            <h4><i class="bi bi-people-fill"></i> Leadership & Community</h4>
-            <div class="extracurricular-grid">
-              <div class="extra-card">
-                <div class="extra-icon"><i class="bi bi-award-fill"></i></div>
-                <div class="extra-content">
-                  <h5>Rotaract Club of Alumni - UoM</h5>
-                  <span class="extra-role">Sergeant at Arms (2023)</span>
-                  <p>Responsible for maintaining order, security, and protocol within the club.</p>
-                </div>
-              </div>
-              <div class="extra-card">
-                <div class="extra-icon"><i class="bi bi-star-fill"></i></div>
-                <div class="extra-content">
-                  <h5>Rotaract Club of UoM</h5>
-                  <span class="extra-role">Senior Director (2022-2023)</span>
-                  <p>Advisor to the director board and executive committee member.</p>
-                </div>
-              </div>
-              <div class="extra-card">
-                <div class="extra-icon"><i class="bi bi-tree-fill"></i></div>
-                <div class="extra-content">
-                  <h5>Environmental Services</h5>
-                  <span class="extra-role">Director (2021-2022)</span>
-                  <p>Led award-winning projects: Zooxanthellae (Coral Restoration) & Grove Green (Mangrove Restoration).</p>
-                </div>
-              </div>
-              <div class="extra-card">
-                <div class="extra-icon"><i class="bi bi-building-fill"></i></div>
-                <div class="extra-content">
-                  <h5>OREPA</h5>
-                  <span class="extra-role">Member, Student Chapter (2020-Present)</span>
-                  <p>Old Royalists Engineering Professionals Association.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section><!-- End Education Section -->
-
-  <!-- ======= Contact Section ======= -->
-  <section id="contact" class="contact">
+  <!-- ======= Projects ======= -->
+  <section id="projects" class="projects" aria-label="Projects">
     <div class="container">
 
       <div class="section-title">
-        <h2>Contact</h2>
-        <p>Get In Touch</p>
+        <h2><span class="section-index">05</span> Projects</h2>
+        <p>Selected work outside the job</p>
       </div>
 
-      <div class="contact-intro">
-        <p>
-          I'm always interested in discussing AI infrastructure, ML-Ops best practices, or potential collaborations. Whether you have a challenging technical problem or just want to chat about the future of AI systems, feel free to reach out.
-        </p>
+      <div class="case-list">
+
+        <article class="case case-wide">
+          <div class="case-head">
+            <p class="case-kicker">Applied ML · Aviation safety</p>
+            <h3>Safe TakeOff</h3>
+            <p class="case-sub">Weather forecasting for takeoff and landing decisions</p>
+            <ul class="case-stack">
+              <li>React</li><li>Flask</li><li>TensorFlow</li><li>PowerBI</li><li>MongoDB</li>
+            </ul>
+          </div>
+          <div class="case-body">
+            <dl class="case-fields">
+              <div>
+                <dt>Problem</dt>
+                <dd>Aviation crews make go/no-go calls against weather that is forecast, not observed. The forecast needs to arrive as a decision, not as a table.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Time series models over historical weather data, surfaced through a web application that turns the forecast into a readable takeoff and landing assessment.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>A working end-to-end system — model, API and dashboard — applying ML to a safety-critical decision rather than a reporting one.</dd>
+              </div>
+            </dl>
+
+          </div>
+        </article>
+
+        <article class="case case-split">
+          <figure class="case-shot">
+            <img src="assets/img/opt/churn-dashboard.jpg" width="1000" height="645" loading="lazy" decoding="async"
+                 alt="The customer churn prediction dashboard showing accuracy for three models, churn totals and rate, and categorical breakdown charts">
+          </figure>
+          <div class="case-body">
+            <p class="case-kicker">Applied ML · Business analytics</p>
+            <h3>Customer Churn Prediction</h3>
+            <p class="case-sub">A model comparison non-technical stakeholders can act on</p>
+
+            <dl class="case-fields">
+              <div>
+                <dt>Problem</dt>
+                <dd>Churn models tend to end their life as a notebook cell. The people who decide on retention spend never see them.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>End-to-end: preprocessing, several algorithms trained and compared side by side, then a Streamlit dashboard exposing accuracy, cohort breakdowns and per-customer prediction.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>Business users can compare models and read the drivers of churn without touching the code.</dd>
+              </div>
+            </dl>
+
+            <ul class="case-stack">
+              <li>Python</li><li>Streamlit</li><li>Plotly</li><li>Pandas</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="case case-wide">
+          <div class="case-head">
+            <p class="case-kicker">Incubator · IFS × Hatch</p>
+            <h3>ChallengerX</h3>
+            <p class="case-sub">Disaster risk analysis and asset management</p>
+            <ul class="case-stack">
+              <li>React</li><li>FastAPI</li><li>ArcGIS</li><li>Firebase</li><li>ML</li>
+            </ul>
+          </div>
+          <div class="case-body">
+            <dl class="case-fields">
+              <div>
+                <dt>Problem</dt>
+                <dd>Disaster response fails on coordination: knowing which assets are needed, where, and before the event rather than after it.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>ML over risk factors to predict resource need, combined with geospatial analysis through ArcGIS to place and route assets, behind a React front end and a FastAPI service.</dd>
+              </div>
+              <div>
+                <dt>Contribution</dt>
+                <dd>Built as an incubator project in collaboration with IFS and Hatch.</dd>
+              </div>
+            </dl>
+
+          </div>
+        </article>
+
       </div>
 
-      <div class="row contact-grid">
-
-        <div class="col-md-6 col-lg-3">
-          <div class="contact-card">
-            <i class="bi bi-envelope-fill"></i>
-            <h4>Email</h4>
-            <a href="mailto:supul9229kalhara@gmail.com">supul9229kalhara@gmail.com</a>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-          <div class="contact-card">
-            <i class="bi bi-telephone-fill"></i>
-            <h4>Phone</h4>
-            <a href="tel:+94715180267">+94 71 518 0267</a>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-          <div class="contact-card">
-            <i class="bi bi-linkedin"></i>
-            <h4>LinkedIn</h4>
-            <a href="https://www.linkedin.com/in/supul-pushpakumara-323a38151" target="_blank">Connect with me</a>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-          <div class="contact-card">
-            <i class="bi bi-github"></i>
-            <h4>GitHub</h4>
-            <a href="https://github.com/supulkalhara" target="_blank">View my code</a>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="references-section">
-        <h3><i class="bi bi-people-fill"></i> References</h3>
-        <p class="ref-intro">
-          These professionals have worked closely with me and can speak to my technical abilities, work ethic, and collaborative approach.
-        </p>
-        <div class="row">
-          <div class="col-md-4">
-            <div class="reference-card">
-              <h5>Jayson Castro</h5>
-              <p class="ref-title">Senior Lead Machine Learning Engineer</p>
-              <p class="ref-company">IFS R&D International</p>
-              <a href="mailto:jayson.castro@ifs.com"><i class="bi bi-envelope"></i> jayson.castro@ifs.com</a>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="reference-card">
-              <h5>Crishmi Costa</h5>
-              <p class="ref-title">Senior Manager, AI Program Delivery</p>
-              <p class="ref-company">IFS AI - BU Investment</p>
-              <a href="mailto:crishmi.costa@ifs.com"><i class="bi bi-envelope"></i> crishmi.costa@ifs.com</a>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="reference-card">
-              <h5>Dr. Thanuja Ambegoda</h5>
-              <p class="ref-title">Senior Lecturer, CSE</p>
-              <p class="ref-company">University of Moratuwa</p>
-              <a href="mailto:thanuja@cse.mrt.ac.lk"><i class="bi bi-envelope"></i> thanuja@cse.mrt.ac.lk</a>
-            </div>
-          </div>
-        </div>
+      <div class="archive">
+        <h3 class="archive-title">Earlier work</h3>
+        <ol class="archive-list">
+          <li>
+            <span class="archive-name">HR Management System</span>
+            <span class="archive-desc">Leave applications with supervisor approval workflows, HR controls and admin reporting. SQL triggers and procedures, deployed on Azure.</span>
+            <span class="archive-stack">React · Node.js · Express · MySQL · Azure</span>
+          </li>
+          <li>
+            <span class="archive-name">Supplier Management System</span>
+            <span class="archive-desc">Supplier database with full CRUD and role-based access separating administrators from supply managers.</span>
+            <span class="archive-stack">React · Node.js · Express · MySQL · Heroku</span>
+          </li>
+          <li>
+            <span class="archive-name">
+              E-Pharmacy
+              <a href="https://epharmacy-dst.web.app/" target="_blank" rel="noopener" aria-label="E-Pharmacy live demo">live <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+            </span>
+            <span class="archive-desc">Prescription upload and medicine ordering, with an admin dashboard for order management and dispensing.</span>
+            <span class="archive-stack">React · Firebase · Firestore</span>
+          </li>
+          <li>
+            <span class="archive-name">E-nstitute</span>
+            <span class="archive-desc">Tutor discovery across Sri Lanka with location and subject search, ratings and group management. Built without a framework.</span>
+            <span class="archive-stack">PHP · JavaScript · MySQL</span>
+          </li>
+        </ol>
       </div>
 
     </div>
-  </section><!-- End Contact Section -->
+  </section><!-- End Projects -->
 
-  <!-- ======= AI Chatbot ======= -->
+  <!-- ======= Background ======= -->
+  <section id="background" class="background" aria-label="Background">
+    <div class="container">
+
+      <div class="section-title">
+        <h2><span class="section-index">06</span> Background</h2>
+        <p>Education, certification and community</p>
+      </div>
+
+      <div class="bg-grid">
+
+        <div class="bg-col">
+          <h3 class="bg-heading">Education</h3>
+
+          <div class="edu" id="education">
+            <article class="edu-item">
+              <div class="edu-when">2019 — 2024</div>
+              <div class="edu-what">
+                <h4>BSc Engineering (Hons), Computer Science &amp; Engineering</h4>
+                <p class="edu-org">University of Moratuwa</p>
+                <p class="edu-note">
+                  First Class Honours, Data Science Engineering stream — the theoretical grounding
+                  behind the production work, and where the SinFUND research started.
+                </p>
+                <ul class="edu-facts">
+                  <li><span>CGPA</span> 3.85 / 4.2</li>
+                  <li><span>Class</span> First Class Honours</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="edu-item">
+              <div class="edu-when">2015 — 2018</div>
+              <div class="edu-what">
+                <h4>GCE Advanced Level — Physical Science</h4>
+                <p class="edu-org">Royal College, Colombo 07</p>
+                <ul class="edu-facts">
+                  <li><span>Maths</span> A</li>
+                  <li><span>Chemistry</span> A</li>
+                  <li><span>Physics</span> B</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="bg-heading">Leadership &amp; community</h3>
+          <ul class="community">
+            <li>
+              <div class="comm-head"><span class="comm-org">Rotaract Club of Alumni — UoM</span><span class="comm-year">2023</span></div>
+              <p class="comm-role">Sergeant at Arms</p>
+              <p>Order, security and protocol within the club.</p>
+            </li>
+            <li>
+              <div class="comm-head"><span class="comm-org">Rotaract Club of UoM</span><span class="comm-year">2022 — 2023</span></div>
+              <p class="comm-role">Senior Director</p>
+              <p>Advisor to the director board and executive committee member.</p>
+            </li>
+            <li>
+              <div class="comm-head"><span class="comm-org">Environmental Services</span><span class="comm-year">2021 — 2022</span></div>
+              <p class="comm-role">Director</p>
+              <p>Led award-winning projects: Zooxanthellae (coral restoration) and Grove Green (mangrove restoration).</p>
+            </li>
+            <li>
+              <div class="comm-head"><span class="comm-org">OREPA Student Chapter</span><span class="comm-year">2020 — Present</span></div>
+              <p class="comm-role">Member</p>
+              <p>Old Royalists Engineering Professionals Association.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-col">
+          <h3 class="bg-heading">Certifications</h3>
+          <p class="bg-note">
+            Structured learning that filled in theory behind tools already in daily use.
+          </p>
+          <ul class="certs">
+            <li><a href="http://bitly.ws/vnqE" target="_blank" rel="noopener"><span class="cert-name">Machine Learning Specialization</span><span class="cert-org">Coursera</span></a></li>
+            <li><a href="https://www.coursera.org/specializations/deep-learning" target="_blank" rel="noopener"><span class="cert-name">Deep Learning Specialization</span><span class="cert-org">Coursera</span></a></li>
+            <li><a href="https://bit.ly/38XvBPW" target="_blank" rel="noopener"><span class="cert-name">Google Hash Code 2021</span><span class="cert-org">Google</span></a></li>
+            <li><a href="https://bit.ly/3MT47d5" target="_blank" rel="noopener"><span class="cert-name">SQL</span><span class="cert-org">Coursera</span></a></li>
+            <li><a href="https://bit.ly/3FosTPH" target="_blank" rel="noopener"><span class="cert-name">Git and GitHub</span><span class="cert-org">Google · Coursera</span></a></li>
+            <li><a href="https://bit.ly/3w7UEb2" target="_blank" rel="noopener"><span class="cert-name">C Programming</span><span class="cert-org">Coursera</span></a></li>
+            <li><a href="https://bit.ly/3MUPSU3" target="_blank" rel="noopener"><span class="cert-name">JavaScript, jQuery &amp; JSON</span><span class="cert-org">Coursera</span></a></li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section><!-- End Background -->
+
+  <!-- ======= Contact ======= -->
+  <section id="contact" class="contact" aria-label="Contact">
+    <div class="container">
+
+      <div class="section-title">
+        <h2><span class="section-index">07</span> Contact</h2>
+        <p>Let's build something worth shipping</p>
+      </div>
+
+      <div class="cta">
+        <p class="cta-line">
+          If you're putting models into production — or trying to — the interesting part is
+          usually the infrastructure. <em>I'd like to hear about it.</em>
+        </p>
+
+        <div class="cta-links">
+          <a class="cta-link" href="mailto:supul9229kalhara@gmail.com">
+            <span class="cta-key">Email</span>
+            <span class="cta-val">supul9229kalhara@gmail.com</span>
+            <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
+          <a class="cta-link" href="https://www.linkedin.com/in/supul-pushpakumara-323a38151" target="_blank" rel="noopener">
+            <span class="cta-key">LinkedIn</span>
+            <span class="cta-val">supul-pushpakumara</span>
+            <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
+          <a class="cta-link" href="https://github.com/supulkalhara" target="_blank" rel="noopener">
+            <span class="cta-key">GitHub</span>
+            <span class="cta-val">supulkalhara</span>
+            <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
+          <a class="cta-link" href="https://github.com/supulkalhara/cv/raw/main/Supul%20Pushpakumara%20-%20CV%202026.pdf">
+            <span class="cta-key">CV</span>
+            <span class="cta-val">PDF · 2026</span>
+            <svg class="ic ic-arrow-down" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+          </a>
+          <a class="cta-link" href="tel:+94715180267">
+            <span class="cta-key">Phone</span>
+            <span class="cta-val">+94 71 518 0267</span>
+            <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="refs">
+        <h3 class="refs-title">References</h3>
+        <ul class="refs-list">
+          <li>
+            <p class="ref-name">Jayson Castro</p>
+            <p class="ref-role">Senior Lead Machine Learning Engineer</p>
+            <p class="ref-org">IFS R&amp;D International</p>
+            <a href="mailto:jayson.castro@ifs.com">jayson.castro@ifs.com</a>
+          </li>
+          <li>
+            <p class="ref-name">Crishmi Costa</p>
+            <p class="ref-role">Senior Manager, AI Program Delivery</p>
+            <p class="ref-org">IFS AI — BU Investment</p>
+            <a href="mailto:crishmi.costa@ifs.com">crishmi.costa@ifs.com</a>
+          </li>
+          <li>
+            <p class="ref-name">Dr. Thanuja Ambegoda</p>
+            <p class="ref-role">Senior Lecturer, CSE</p>
+            <p class="ref-org">University of Moratuwa</p>
+            <a href="mailto:thanuja@cse.mrt.ac.lk">thanuja@cse.mrt.ac.lk</a>
+          </li>
+        </ul>
+      </div>
+
+      <p class="colophon">
+        Built by hand — no framework, no build step. <span>© 2026 Supul Pushpakumara</span>
+      </p>
+
+    </div>
+  </section><!-- End Contact -->
+
+  <!-- ======= Ask Supul's AI ======= -->
   <div id="chatbot" class="chatbot-container">
-    <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open AI Assistant">
-      <i class="bi bi-robot"></i>
-      <span class="chatbot-pulse"></span>
+    <button class="chatbot-toggle" id="chatbotToggle" type="button" aria-label="Ask Supul's AI" aria-expanded="false" aria-controls="chatbotWindow">
+      <span class="chatbot-toggle-mark" aria-hidden="true">
+        <svg class="ic ic-sparkle ic-when-closed"><use href="#i-sparkle"></use></svg>
+        <svg class="ic ic-x ic-when-open"><use href="#i-x"></use></svg>
+      </span>
+      <span class="chatbot-toggle-label">Ask Supul's AI</span>
+      <span class="chatbot-pulse" aria-hidden="true"></span>
     </button>
-    
-    <div class="chatbot-window" id="chatbotWindow">
+
+    <div class="chatbot-window" id="chatbotWindow" role="dialog" aria-label="Ask Supul's AI" aria-modal="false">
       <div class="chatbot-header">
-        <div class="chatbot-avatar">
-          <i class="bi bi-cpu-fill"></i>
+        <div class="chatbot-avatar" aria-hidden="true">
+          <svg class="ic ic-sparkle" aria-hidden="true"><use href="#i-sparkle"></use></svg>
         </div>
         <div class="chatbot-info">
-          <h5>Supul's AI Assistant</h5>
-          <span class="chatbot-status"><i class="bi bi-circle-fill"></i> Online</span>
+          <h5>Ask Supul's AI</h5>
+          <span class="chatbot-status"><svg class="ic ic-dot" aria-hidden="true"><use href="#i-dot"></use></svg> Answers from this site's content</span>
         </div>
-        <button class="chatbot-close" id="chatbotClose" aria-label="Close chat">
-          <i class="bi bi-x-lg"></i>
+        <button class="chatbot-close" id="chatbotClose" type="button" aria-label="Close">
+          <svg class="ic ic-x" aria-hidden="true"><use href="#i-x"></use></svg>
         </button>
       </div>
-      
-      <div class="chatbot-messages" id="chatbotMessages">
+
+      <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite">
         <div class="chat-message bot">
-          <div class="message-avatar"><i class="bi bi-robot"></i></div>
+          <div class="message-avatar" aria-hidden="true"><svg class="ic ic-sparkle" aria-hidden="true"><use href="#i-sparkle"></use></svg></div>
           <div class="message-content">
-            <p>Hi! 👋 I'm Supul's AI assistant. I can answer questions about his experience, skills, projects, and more. What would you like to know?</p>
+            <p>Ask me about Supul's work — the AI platform, the infrastructure behind it, the research, or how to get in touch.</p>
             <div class="quick-actions">
-              <button class="quick-btn" data-question="What are Supul's main skills?">Skills</button>
-              <button class="quick-btn" data-question="Tell me about Supul's experience at IFS">Experience</button>
-              <button class="quick-btn" data-question="What projects has Supul worked on?">Projects</button>
-              <button class="quick-btn" data-question="What is Supul's educational background?">Education</button>
+              <button class="quick-btn" type="button" data-question="What has Supul built?">What has Supul built?</button>
+              <button class="quick-btn" type="button" data-question="What's his experience with Kubernetes?">Experience with Kubernetes?</button>
+              <button class="quick-btn" type="button" data-question="Tell me about his AI platform work">AI platform work</button>
+              <button class="quick-btn" type="button" data-question="Show me his research">His research</button>
             </div>
           </div>
         </div>
       </div>
-      
+
       <div class="chatbot-input">
-        <input type="text" id="chatInput" placeholder="Ask me anything about Supul..." autocomplete="off">
-        <button id="chatSend" aria-label="Send message">
-          <i class="bi bi-send-fill"></i>
+        <input type="text" id="chatInput" placeholder="Ask about the AI gateway, MLOps, research…" autocomplete="off" aria-label="Ask a question">
+        <button id="chatSend" type="button" aria-label="Send">
+          <svg class="ic ic-arrow-up" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
   <script src="assets/js/main.js"></script>
-  
-  <!-- Chatbot JS -->
-  <script src="assets/js/chatbot.js"></script>
+  <script src="assets/js/chatbot.js" defer></script>
 
 </body>
 

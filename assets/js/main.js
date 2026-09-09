@@ -1,252 +1,314 @@
 /**
-* Template Name: Personal - v4.9.1
-* Template URL: https://bootstrapmade.com/personal-free-resume-bootstrap-template/
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-(function() {
+ * Supul Pushpakumara — portfolio behaviour
+ *
+ * Keeps the original section model: the hero collapses into a fixed bar and one
+ * section is revealed at a time. Adds staggered in-section reveals, an accessible
+ * mindset tablist, and mobile-nav state handling.
+ */
+(function () {
   "use strict";
 
-  /**
-   * Easy selector helper function
-   */
-  const select = (el, all = false) => {
-    el = el.trim()
-    if (all) {
-      return [...document.querySelectorAll(el)]
+  var COLLAPSE_MS = 320;
+
+  var select = function (el, all) {
+    return all ? Array.prototype.slice.call(document.querySelectorAll(el))
+               : document.querySelector(el);
+  };
+
+  var header = select('#header');
+  var navbar = select('#navbar');
+  var navToggle = select('.mobile-nav-toggle');
+  var navLinks = select('#navbar .nav-link', true);
+  var sections = select('main section, body > section', true);
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ------------------------------------------------------------------
+   * Reveal-on-scroll inside the open section
+   * ---------------------------------------------------------------- */
+  var REVEAL_SELECTOR = [
+    '.lead-text', '.profile-body > p', '.pull-quote', '.mindset',
+    '.role-head', '.role-summary', '.track', '.stint-list', '.role-past > .track-stack',
+    '.section-lede', '.stack-row',
+    '.paper-kicker', '.paper-lead h3', '.paper-sub', '.paper-body',
+    '.paper-facts', '.paper-tags', '.paper-meta', '.plate',
+    '.case', '.archive',
+    '.bg-col > *',
+    '.cta-line', '.cta-link', '.refs', '.colophon'
+  ].join(',');
+
+  sections.forEach(function (section) {
+    var items = section.querySelectorAll(REVEAL_SELECTOR);
+    var group = null;
+    var index = 0;
+
+    Array.prototype.forEach.call(items, function (item) {
+      item.classList.add('reveal');
+      // restart the stagger at each new parent so long lists don't pile up delay
+      if (item.parentNode !== group) {
+        group = item.parentNode;
+        index = 0;
+      }
+      item.style.setProperty('--i', Math.min(index++, 6));
+    });
+  });
+
+  /* A rAF-throttled rect check rather than IntersectionObserver: only one
+   * section is on screen at a time, so the cost is negligible, and it behaves
+   * identically in every rendering context. */
+  var pending = [];
+  var ticking = false;
+
+  function checkReveals() {
+    ticking = false;
+    var fold = window.innerHeight * 0.92;
+    var still = [];
+
+    // Nothing can scroll into view past the end of the document, so anything
+    // still pending at the bottom is revealed outright.
+    var atBottom = window.innerHeight + window.scrollY >=
+                   document.documentElement.scrollHeight - 2;
+
+    for (var i = 0; i < pending.length; i++) {
+      if (atBottom || pending[i].getBoundingClientRect().top < fold) {
+        pending[i].classList.add('is-in');
+      } else {
+        still.push(pending[i]);
+      }
+    }
+
+    pending = still;
+  }
+
+  function requestCheck() {
+    if (ticking || !pending.length) return;
+    ticking = true;
+    window.requestAnimationFrame(checkReveals);
+  }
+
+  window.addEventListener('scroll', requestCheck, { passive: true });
+  window.addEventListener('resize', requestCheck);
+
+  function playReveals(section) {
+    var items = Array.prototype.slice.call(section.querySelectorAll('.reveal'));
+
+    if (prefersReduced.matches) {
+      items.forEach(function (item) { item.classList.add('is-in'); });
+      pending = [];
+      return;
+    }
+
+    items.forEach(function (item) { item.classList.remove('is-in'); });
+    pending = items;
+    checkReveals();
+  }
+
+  function resetReveals() {
+    pending = [];
+  }
+
+  /* ------------------------------------------------------------------
+   * Section switching
+   * ---------------------------------------------------------------- */
+  function setActiveLink(hash) {
+    navLinks.forEach(function (link) {
+      var isActive = link.getAttribute('href') === hash;
+      link.classList.toggle('active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function hideAllSections() {
+    sections.forEach(function (section) {
+      section.classList.remove('section-show');
+      resetReveals();
+    });
+  }
+
+  function showSection(section) {
+    hideAllSections();
+    section.classList.add('section-show');
+    playReveals(section);
+  }
+
+  function goHome() {
+    header.classList.remove('header-top');
+    hideAllSections();
+    setActiveLink('#header');
+    currentHash = '#header';
+  }
+
+  var currentHash = '#header';
+
+  function openSection(hash) {
+    var section = document.querySelector(hash);
+    if (!section) return;
+
+    currentHash = hash;
+    setActiveLink(hash);
+
+    if (hash === '#header') {
+      goHome();
+      window.scrollTo({ top: 0, behavior: prefersReduced.matches ? 'auto' : 'smooth' });
+      return;
+    }
+
+    if (!header.classList.contains('header-top')) {
+      header.classList.add('header-top');
+      window.setTimeout(function () { showSection(section); }, COLLAPSE_MS);
     } else {
-      return document.querySelector(el)
+      showSection(section);
     }
+
+    window.scrollTo({ top: 0, behavior: prefersReduced.matches ? 'auto' : 'smooth' });
   }
 
-  /**
-   * Easy event listener function
-   */
-  const on = (type, el, listener, all = false) => {
-    let selectEl = select(el, all)
-
-    if (selectEl) {
-      if (all) {
-        selectEl.forEach(e => e.addEventListener(type, listener))
-      } else {
-        selectEl.addEventListener(type, listener)
-      }
-    }
+  /* ------------------------------------------------------------------
+   * Mobile navigation
+   * ---------------------------------------------------------------- */
+  function setToggleIcon(open) {
+    var use = navToggle && navToggle.querySelector('use');
+    if (use) use.setAttribute('href', open ? '#i-x' : '#i-menu');
   }
 
-  /**
-   * Scrolls to an element with header offset
-   */
-  const scrollto = (el) => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    })
+  function closeMobileNav() {
+    if (!navbar || !navbar.classList.contains('navbar-mobile')) return;
+    navbar.classList.remove('navbar-mobile');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open menu');
+    setToggleIcon(false);
   }
 
-  /**
-   * Mobile nav toggle
-   */
-  on('click', '.mobile-nav-toggle', function(e) {
-    select('#navbar').classList.toggle('navbar-mobile')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
-  })
+  if (navToggle) {
+    navToggle.addEventListener('click', function () {
+      var open = navbar.classList.toggle('navbar-mobile');
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      setToggleIcon(open);
+    });
+  }
 
-  /**
-   * Scrool with ofset on links with a class name .scrollto
-   */
-  on('click', '#navbar .nav-link', function(e) {
-    let section = select(this.hash)
-    if (section) {
-      e.preventDefault()
-
-      let navbar = select('#navbar')
-      let header = select('#header')
-      let sections = select('section', true)
-      let navlinks = select('#navbar .nav-link', true)
-
-      navlinks.forEach((item) => {
-        item.classList.remove('active')
-      })
-
-      this.classList.add('active')
-
-      if (navbar.classList.contains('navbar-mobile')) {
-        navbar.classList.remove('navbar-mobile')
-        let navbarToggle = select('.mobile-nav-toggle')
-        navbarToggle.classList.toggle('bi-list')
-        navbarToggle.classList.toggle('bi-x')
-      }
-
-      if (this.hash == '#header') {
-        header.classList.remove('header-top')
-        sections.forEach((item) => {
-          item.classList.remove('section-show')
-        })
-        return;
-      }
-
-      if (!header.classList.contains('header-top')) {
-        header.classList.add('header-top')
-        setTimeout(function() {
-          sections.forEach((item) => {
-            item.classList.remove('section-show')
-          })
-          section.classList.add('section-show')
-
-        }, 350);
-      } else {
-        sections.forEach((item) => {
-          item.classList.remove('section-show')
-        })
-        section.classList.add('section-show')
-      }
-
-      scrollto(this.hash)
-    }
-  }, true)
-
-  /**
-   * Activate/show sections on load with hash links
-   */
-  window.addEventListener('load', () => {
-    if (window.location.hash) {
-      let initial_nav = select(window.location.hash)
-
-      if (initial_nav) {
-        let header = select('#header')
-        let navlinks = select('#navbar .nav-link', true)
-
-        header.classList.add('header-top')
-
-        navlinks.forEach((item) => {
-          if (item.getAttribute('href') == window.location.hash) {
-            item.classList.add('active')
-          } else {
-            item.classList.remove('active')
-          }
-        })
-
-        setTimeout(function() {
-          initial_nav.classList.add('section-show')
-        }, 350);
-
-        scrollto(window.location.hash)
-      }
-    }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMobileNav();
   });
 
-  /**
-   * Skills animation
-   */
-  let skilsContent = select('.skills-content');
-  if (skilsContent) {
-    new Waypoint({
-      element: skilsContent,
-      offset: '80%',
-      handler: function(direction) {
-        let progress = select('.progress .progress-bar', true);
-        progress.forEach((el) => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%'
-        });
-      }
-    })
+  if (navbar) {
+    navbar.addEventListener('click', function (e) {
+      if (e.target === navbar) closeMobileNav();
+    });
   }
 
-  /**
-   * Testimonials slider
-   */
-  new Swiper('.testimonials-slider', {
-    speed: 600,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false
-    },
-    slidesPerView: 'auto',
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    },
-    breakpoints: {
-      320: {
-        slidesPerView: 1,
-        spaceBetween: 20
-      },
+  /* ------------------------------------------------------------------
+   * Link wiring — nav plus any in-page CTA marked .nav-link
+   * ---------------------------------------------------------------- */
+  select('.nav-link', true).forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var hash = this.hash;
+      if (!hash || !document.querySelector(hash)) return;
 
-      1200: {
-        slidesPerView: 3,
-        spaceBetween: 20
+      e.preventDefault();
+      closeMobileNav();
+
+      // one history entry per section, so browser back/forward walks the site
+      if (history.pushState && hash !== currentHash) {
+        history.pushState(null, '', hash);
       }
-    }
+
+      openSection(hash);
+    });
   });
 
-  /**
-   * Porfolio isotope and filter
-   */
-  window.addEventListener('load', () => {
-    let portfolioContainer = select('.portfolio-container');
-    if (portfolioContainer) {
-      let portfolioIsotope = new Isotope(portfolioContainer, {
-        itemSelector: '.portfolio-item',
-        layoutMode: 'fitRows'
+  /* Keep the view in step with the address bar — back/forward, or an edited hash */
+  function syncFromLocation() {
+    var hash = window.location.hash || '#header';
+    if (hash === currentHash) return;
+    if (hash !== '#header' && !document.querySelector(hash)) return;
+    closeMobileNav();
+    openSection(hash);
+  }
+
+  window.addEventListener('popstate', syncFromLocation);
+  window.addEventListener('hashchange', syncFromLocation);
+
+  /* Deep link on load */
+  window.addEventListener('load', function () {
+    var hash = window.location.hash;
+    if (!hash || hash === '#header') return;
+
+    var section = document.querySelector(hash);
+    if (!section) return;
+
+    header.classList.add('header-top');
+    currentHash = hash;
+    setActiveLink(hash);
+    window.setTimeout(function () { showSection(section); }, COLLAPSE_MS);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+
+  /* ------------------------------------------------------------------
+   * Engineering mindset — accessible tablist
+   * ---------------------------------------------------------------- */
+  (function mindset() {
+    var root = select('#mindset');
+    if (!root) return;
+
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.mindset-tab'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('.mindset-panel'));
+    var segments = Array.prototype.slice.call(root.querySelectorAll('.meter-track i'));
+    var meterIndex = root.querySelector('.meter-index');
+    if (!tabs.length) return;
+
+    function activate(index, focusTab) {
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.classList.toggle('is-active', on);
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
       });
 
-      let portfolioFilters = select('#portfolio-flters li', true);
+      panels.forEach(function (panel, i) {
+        var on = i === index;
+        panel.hidden = !on;
+        panel.classList.toggle('is-active', on);
+      });
 
-      on('click', '#portfolio-flters li', function(e) {
-        e.preventDefault();
-        portfolioFilters.forEach(function(el) {
-          el.classList.remove('filter-active');
-        });
-        this.classList.add('filter-active');
+      segments.forEach(function (segment, i) {
+        segment.classList.toggle('is-on', i <= index);
+      });
 
-        portfolioIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-      }, true);
+      if (meterIndex) {
+        meterIndex.textContent = ('0' + (index + 1)).slice(-2) + ' / 07';
+      }
+
+      if (focusTab) tabs[index].focus();
     }
 
-  });
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { activate(i, false); });
 
-  /**
-   * Initiate portfolio lightbox 
-   */
-  const portfolioLightbox = GLightbox({
-    selector: '.portfolio-lightbox'
-  });
+      tab.addEventListener('keydown', function (e) {
+        var horizontal = window.matchMedia('(max-width: 760px)').matches;
+        var next = horizontal ? 'ArrowRight' : 'ArrowDown';
+        var prev = horizontal ? 'ArrowLeft' : 'ArrowUp';
 
-  /**
-   * Initiate portfolio details lightbox 
-   */
-  const portfolioDetailsLightbox = GLightbox({
-    selector: '.portfolio-details-lightbox',
-    width: '90%',
-    height: '90vh'
-  });
+        if (e.key === next) {
+          e.preventDefault();
+          activate((i + 1) % tabs.length, true);
+        } else if (e.key === prev) {
+          e.preventDefault();
+          activate((i - 1 + tabs.length) % tabs.length, true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          activate(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          activate(tabs.length - 1, true);
+        }
+      });
+    });
+  })();
 
-  /**
-   * Portfolio details slider
-   */
-  new Swiper('.portfolio-details-slider', {
-    speed: 400,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    }
-  });
-
-  /**
-   * Initiate Pure Counter 
-   */
-  new PureCounter();
-
-})()
+})();
