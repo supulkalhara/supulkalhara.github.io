@@ -1,7 +1,7 @@
 /**
  * Ask Supul's AI
  *
- * A local, rule-based assistant. No network calls — every answer is derived from
+ * A local, rule-based assistant. No network calls, every answer is derived from
  * the same content published on this page. Intents are scored rather than matched
  * in a fixed if-chain, so a question like "what projects has he worked on?" is not
  * captured by the word "work".
@@ -12,21 +12,27 @@
 
   var kb = {
     name: 'Supul Pushpakumara',
-    positioning: 'AI Engineer working across AI infrastructure and MLOps',
+    positioning: 'AI platform engineer working across LLMOps, sovereign AI and Kubernetes',
     company: 'IFS R&D International',
-    role: 'Data Scientist',
+    role: 'Senior Data Scientist',
     since: 'June 2024',
     location: 'Sri Lanka',
     email: 'supul9229kalhara@gmail.com',
     phone: '+94 71 518 0267',
-    linkedin: 'https://www.linkedin.com/in/supul-pushpakumara-323a38151',
+    linkedin: 'https://www.linkedin.com/in/supul-pushpakumara',
     github: 'https://github.com/supulkalhara',
+    medium: 'https://medium.com/@supul9229kalhara',
     cv: 'https://github.com/supulkalhara/cv/raw/main/Supul%20Pushpakumara%20-%20CV%202026.pdf',
-    paper: 'https://www.researchsquare.com/article/rs-6976719/v1'
+    paper: 'https://www.researchsquare.com/article/rs-6976719/v1',
+    aether: 'https://github.com/supulkalhara/aether',
+    lidlens: 'https://github.com/supulkalhara/lidlens.ai',
+    litellmPr: 'https://github.com/BerriAI/litellm/pull/29689',
+    postAgent: 'https://medium.com/@supul9229kalhara/i-built-an-agent-security-gateway-here-are-the-three-threat-models-its-actually-for-39fb6d6c52a6',
+    postFinance: 'https://medium.com/@supul9229kalhara/i-built-a-privacy-first-ai-finance-dashboard-that-reads-my-bank-statements-so-i-dont-have-to-2441eb987833'
   };
 
   /* ------------------------------------------------------------------
-   * Intents — first match wins on ties, so specific topics are declared
+   * Intents. First match wins on ties, so specific topics are declared
    * before the general ones.
    * ---------------------------------------------------------------- */
   var intents = [
@@ -34,238 +40,308 @@
       id: 'greeting',
       re: [/^\s*(hi|hello|hey|yo|greetings|howdy)\b/],
       answer: function () {
-        return 'Hello. I answer questions about Supul — an **' + kb.positioning +
-          '** at ' + kb.company + '.\n\nTry: *what has he built*, *his Kubernetes experience*, ' +
-          '*the AI platform work*, or *his research*.';
+        return 'Hello. I answer questions about Supul, an **' + kb.positioning +
+          '** at ' + kb.company + '.\n\nTry: *the AI gateway work*, *sovereign and self-hosted AI*, ' +
+          '*LLM observability*, or *what he has built*.';
       }
     },
 
     {
       id: 'contact',
-      re: [/contact|email|e-mail|reach|hire him|get in touch|phone|linkedin|github|cv|resume|available/],
+      re: [/contact|email|e-mail|reach out|get in touch|phone|linkedin|\bcv\b|resume|available|relocat/],
       answer: function () {
         return 'How to reach Supul:\n\n' +
-          '**Email** — ' + kb.email + '\n' +
-          '**LinkedIn** — [supul-pushpakumara](' + kb.linkedin + ')\n' +
-          '**GitHub** — [supulkalhara](' + kb.github + ')\n' +
-          '**CV** — [PDF, 2026](' + kb.cv + ')\n' +
-          '**Phone** — ' + kb.phone + '\n\n' +
-          'He is most interested in conversations about putting models into production.';
+          '**Email** ' + kb.email + '\n' +
+          '**LinkedIn** [supul-pushpakumara](' + kb.linkedin + ')\n' +
+          '**GitHub** [supulkalhara](' + kb.github + ')\n' +
+          '**Writing** [Medium](' + kb.medium + ')\n' +
+          '**CV** [PDF, 2026](' + kb.cv + ')\n' +
+          '**Phone** ' + kb.phone + '\n\n' +
+          'He is based in ' + kb.location + ' and open to relocation.';
       }
     },
 
     {
-      id: 'research',
-      re: [/research|paper|publi|sinfund|sinocr|sinhala|\bocr\b|dataset|benchmark|academic|thesis/],
+      id: 'sovereign',
+      re: [/sovereign|air.?gap|self.?host|on.?prem|data residency|gpu|vllm|qwen|gpt-oss|open.?weight|in.?tenant|egress/],
       answer: function () {
-        return '**SinFUND & SinOCR** — benchmarks for Sinhala handwritten OCR and template-free ' +
-          'form understanding, supervised by Dr. Thanuja Ambegoda (July 2023 – January 2024).\n\n' +
-          'Sinhala is spoken by over 20 million people and had effectively no public benchmarks for ' +
-          'document understanding. The contribution is the data itself:\n\n' +
-          '• **SinFUND** — 100 annotated Sinhala forms with bounding boxes, transcriptions and semantic labels\n' +
-          '• **SinOCR** — 100,000 handwriting images spanning 200 Sinhala fonts\n\n' +
-          'Built with PyTorch and Transformers, covering OCR, token classification and document ' +
-          'understanding.\n\n[Read the paper](' + kb.paper + ')';
+        return 'Sovereign and self-hosted AI is a large part of the current role:\n\n' +
+          '**The deployment path** is region-scoped and air-gapped-capable, with inference, ' +
+          'embeddings and telemetry all resolving inside the tenant and zero public-cloud egress. ' +
+          'That is what unblocks customers with data-residency constraints.\n\n' +
+          '**The serving side** runs GPU node pools on AKS hosting open-weight models such as ' +
+          'Qwen3 and gpt-oss behind the internal gateway, so there is no hard dependency on ' +
+          'external LLM APIs. vLLM is in pilot as the serving engine, for continuous batching and ' +
+          'PagedAttention.\n\n' +
+          '**The planning input** was a cross-region Azure AI divergence analysis covering ' +
+          'geo-scoped services and staggered model rollouts, which produced the regional ' +
+          'compatibility matrix now used for sovereign deployment planning.';
       }
     },
 
     {
-      id: 'platform',
-      re: [/ai platform|platform|gateway|llm|infrastructure|infra|mlops|ml-ops|architect|microservice|routing|serving/],
+      id: 'gateway',
+      re: [/gateway|litellm|routing|router|provider|failover|apisix|bifrost|apim|promoter|intelligent/],
       answer: function () {
-        return 'Supul\'s AI platform work at ' + kb.company + ' breaks into five tracks:\n\n' +
-          '**1. AI platform & infrastructure** — replaced per-developer Kubernetes namespaces with a ' +
-          'shared infrastructure model. Environment deploys went from about an hour to five minutes ' +
-          '(a 92% reduction).\n\n' +
-          '**2. AI gateway & LLM infrastructure** — a Go microservice with dual protocol support ' +
-          '(gRPC internally, REST externally) and a provider abstraction layer that routes across ' +
-          'multiple LLM providers with failover, collecting request-level metrics at the gateway.\n\n' +
-          '**3. MLOps & delivery** — model serving on KServe, CI/CD on Tekton, GitOps with ArgoCD, ' +
-          'plus a zero-disruption repository migration onto a Git-based workflow.\n\n' +
-          '**4. Security & service identity** — service-to-service auth on short-lived Kubernetes ' +
-          'ServiceAccount tokens, so there are no static credentials to rotate or leak.\n\n' +
-          '**5. Developer productivity** — code coverage from 8% to 80%, \'A\' ratings on SonarCloud.';
-      }
-    },
-
-    {
-      id: 'kubernetes',
-      re: [/kubernetes|k8s|\baks\b|cluster|docker|container|helm|keda|devops|deploy|kserve|tekton|argocd|terraform/],
-      answer: function () {
-        return 'Kubernetes is the substrate for most of his work:\n\n' +
-          '**Clusters** — AKS on Azure, packaged with Helm, autoscaled with KEDA\n' +
-          '**Model serving** — KServe\n' +
-          '**Delivery** — Tekton pipelines, ArgoCD for GitOps, Terraform for infrastructure as code\n' +
-          '**Images** — Docker with multi-stage builds and distroless bases\n' +
-          '**Identity** — service-to-service authentication using Kubernetes ServiceAccount tokens\n\n' +
-          'The headline result: a shared infrastructure model that cut environment deployment from ' +
-          'roughly an hour to five minutes.';
-      }
-    },
-
-    {
-      id: 'golang',
-      re: [/\bgo\b|golang|grpc|protocol|\brest\b|\bapi\b/],
-      answer: function () {
-        return 'Go is his primary language for infrastructure services. At ' + kb.company + ' he:\n\n' +
-          '• Designed a Go microservice architecture with **dual protocol support** — gRPC between ' +
-          'internal services, REST for external consumers, from one codebase\n' +
-          '• Built a provider abstraction layer so model choice is a routing decision rather than a ' +
-          'code change, with automatic failover\n' +
-          '• Put multi-region load balancing and request-level metrics in front of it\n\n' +
-          'Python remains the language for anything model-adjacent.';
-      }
-    },
-
-    {
-      id: 'security',
-      re: [/security|secure|auth|zero.?trust|keycloak|oauth|\bjwt\b|rbac|credential|token|veracode/],
-      answer: function () {
-        return 'Security is designed in rather than added:\n\n' +
-          '**Service identity** — service-to-service authentication on short-lived Kubernetes ' +
-          'ServiceAccount tokens. Each service receives a token the receiver validates, so every ' +
-          'internal request is authenticated and there are no long-lived secrets.\n\n' +
-          '**User-facing** — Keycloak, OAuth2, JWT and RBAC.\n\n' +
-          '**Pipeline** — Veracode and SonarCloud wired into CI, distroless runtime images to keep ' +
-          'the attack surface small.';
+        return 'The AI gateway is the centre of his work:\n\n' +
+          'He benchmarked four gateways, LiteLLM, Bifrost, APISIX and Azure APIM, on performance, ' +
+          'cost, observability and operability, then productionised **LiteLLM across eight or more ' +
+          'LLM providers** with intelligent routing, automatic failover and per-team cost tracking.\n\n' +
+          'Production traffic moved off direct Azure OpenAI endpoints onto the internal gateway ' +
+          'with **zero downtime**, using Kubernetes ServiceAccount JWT auth through a Go authz ' +
+          'adapter, Helm-gated External Secrets and a declarative routing ConfigMap.\n\n' +
+          'On top of that sits an **adaptive workload promoter**: a state machine that shifts ' +
+          'repeat request shapes from commercial API models onto self-hosted GPU models for bulk ' +
+          'OCR, rerank and batch inference. He redesigned its routing signal from quality-scored ' +
+          'to throughput-based, because with fixed GPU capacity queue depth, not output quality, ' +
+          'is what binds cost and latency SLAs.';
       }
     },
 
     {
       id: 'observability',
-      re: [/observab|monitor|prometheus|grafana|tracing|logging|telemetry|metric.?s\b/],
+      re: [/observab|monitor|langfuse|opentelemetry|otel|telemetry|tracing|prometheus|grafana|finops|cost track|mttd|elastic/],
       answer: function () {
-        return 'Observability is collected at the gateway, not retrofitted downstream:\n\n' +
-          '• Request-level metrics emitted by the AI gateway itself\n' +
-          '• Prometheus and Grafana for service and infrastructure signals\n' +
-          '• Structured logging and tracing across service boundaries\n\n' +
-          'His framing: you cannot operate what you cannot see.';
+        return 'LLM observability, built on the GenAI semantic conventions:\n\n' +
+          '• **OpenTelemetry** instrumentation with gen_ai spans carrying token and cost attributes\n' +
+          '• A single **OTel Collector** pipeline fanning out to Prometheus, Elasticsearch and Langfuse\n' +
+          '• **Langfuse** in production for request-level prompt and response tracing, session views, ' +
+          'and cost attribution per team, model and product\n' +
+          '• **Prometheus and Grafana** SLA dashboards covering p50, p95 and p99 latency, throughput ' +
+          'and error rates, adopted by four or more product teams\n' +
+          '• Billing metrics streamed through **Redpanda Kafka**\n\n' +
+          'Distributed tracing cut mean time to detect from roughly two hours to under fifteen minutes.';
+      }
+    },
+
+    {
+      id: 'serving',
+      re: [/kserve|seldon|model serving|cold start|inference|autoscal|predictive|serving/],
+      answer: function () {
+        return 'Model serving:\n\n' +
+          'He migrated **more than ten ML services from Seldon to KServe**, cutting cold start from ' +
+          'about 45 seconds to about 12 seconds, adding GPU autoscaling and standardising inference ' +
+          'contracts platform-wide.\n\n' +
+          'The services behind them are Python microservices with versioned API contracts and ' +
+          'distroless images, roughly 75% smaller, deploying to AKS with zero downtime at p95 ' +
+          'inference under 200 ms.';
+      }
+    },
+
+    {
+      id: 'agentic',
+      re: [/agent|langgraph|\bmcp\b|multi.?agent|aether|tool poison|confused deputy|guardrail|llm guard/],
+      answer: function () {
+        return '**AetherWall** is his open-source security gateway for agent-to-agent and ' +
+          'agent-to-MCP traffic. Agents calling other agents is an unguarded east-west network: no ' +
+          'identity, no payload inspection, no policy.\n\n' +
+          'It is built against three specific threat models rather than general anxiety: **tool ' +
+          'poisoning**, where instructions hide in an MCP tool description the model reads and the ' +
+          'reviewer does not; the **confused deputy** in its multi-agent form; and **topology ' +
+          'itself**, where agents coordinate covertly through channels no per-agent guardrail sees.\n\n' +
+          'Four stages: policy pre-check on declarative allow-lists, stateless verification through ' +
+          'LLM Guard, a LangGraph validation council that structurally separates reviewers from the ' +
+          'primary agent, then policy-based routing through APISIX and LiteLLM with a Qdrant audit ' +
+          'memory and an OpenTelemetry span per decision.\n\n' +
+          '[Repository](' + kb.aether + ') · [Write-up on Medium](' + kb.postAgent + ')';
+      }
+    },
+
+    {
+      id: 'writing',
+      re: [/writ(e|es|ing|ten)|article|blog|medium|wrote|post|publish|author/],
+      answer: function () {
+        return 'Supul writes on agentic AI security and LLM gateway architecture:\n\n' +
+          '**[I Built an Agent Security Gateway. Here Are the Three Threat Models It\'s Actually ' +
+          'For.](' + kb.postAgent + ')**\nMay 2026. Tool poisoning, the multi-agent confused deputy, ' +
+          'and topology as the attack surface, each mapped to a stage of the AetherWall pipeline.\n\n' +
+          '**[I Built a Privacy-First AI Finance Dashboard That Reads My Bank Statements So I Don\'t ' +
+          'Have To](' + kb.postFinance + ')**\nMarch 2026. How Ollama, Groq, ChromaDB, Prefect and ' +
+          'Next.js came together without a byte of raw financial data leaving the machine.\n\n' +
+          'He also has an open pull request adding ECS structured logging to LiteLLM: ' +
+          '[PR #29689](' + kb.litellmPr + ').';
+      }
+    },
+
+    {
+      id: 'privacy',
+      re: [/lidlens|privacy|finance|bank|statement|pdf|prefect|chromadb|ollama|groq/],
+      answer: function () {
+        return '**LidLens.ai** is a privacy-first AI finance platform. Every personal finance app ' +
+          'wants your bank login, and none of them support Sri Lankan banks anyway, where statements ' +
+          'arrive as password-protected PDFs with a different password scheme per card.\n\n' +
+          'It is a five-stage Prefect flow triggered by a directory watcher: decrypt the PDF, extract ' +
+          'locally with Ollama at temperature zero for determinism, anonymise through LLM Guard, ' +
+          'refine and categorise on Groq, then index into ChromaDB so past categorisations teach new ' +
+          'ones by few-shot retrieval. No raw financial data leaves the device.\n\n' +
+          'It ships two ways from one codebase: an all-in-one container for a laptop, and a ' +
+          'Kubernetes sidecar deployment with zero-trust NetworkPolicy and Crossplane-managed ' +
+          'infrastructure.\n\n' +
+          '[Repository](' + kb.lidlens + ') · [Write-up on Medium](' + kb.postFinance + ')';
+      }
+    },
+
+    {
+      id: 'research',
+      re: [/research|paper|sinfund|sinocr|sinhala|\bocr\b|dataset|benchmark|academic|thesis|multilingual/],
+      answer: function () {
+        return '**SinFUND & SinOCR**, benchmarks for Sinhala handwritten OCR and template-free form ' +
+          'understanding, supervised by Dr. Thanuja Ambegoda between July 2023 and January 2024.\n\n' +
+          'Sinhala is spoken by over 20 million people and had effectively no public benchmarks for ' +
+          'document understanding, so the contribution is the data itself:\n\n' +
+          '• **SinFUND**, 100 annotated Sinhala forms with bounding boxes, transcriptions and semantic labels\n' +
+          '• **SinOCR**, 100,000 handwriting images spanning 200 Sinhala fonts\n\n' +
+          'State-of-the-art results came from language-independent document understanding with ' +
+          'multilingual language models, covering OCR, token classification and relation extraction ' +
+          'in PyTorch and Transformers.\n\n[Read the paper](' + kb.paper + ')';
+      }
+    },
+
+    {
+      id: 'kubernetes',
+      re: [/kubernetes|k8s|\baks\b|cluster|docker|container|helm|keda|devops|deploy|tekton|argocd|terraform|crossplane|iac/],
+      answer: function () {
+        return 'Kubernetes is the substrate for everything:\n\n' +
+          '**Clusters** AKS on Azure with GPU node pools, packaged with Helm, autoscaled with KEDA\n' +
+          '**Serving** KServe with GPU autoscaling\n' +
+          '**Delivery** Tekton, ArgoCD for GitOps, Terraform and Crossplane for infrastructure as code\n' +
+          '**Images** Docker with multi-stage builds and distroless bases, roughly 75% smaller\n' +
+          '**Identity** Kubernetes ServiceAccount JWT auth and zero-trust NetworkPolicy\n\n' +
+          'He rebuilt the AI business unit dev environment IaC, taking provisioning from about an ' +
+          'hour to under ten minutes and returning roughly 100 engineering hours a month, and cut ' +
+          'monthly cluster cost about 30%.';
       }
     },
 
     {
       id: 'projects',
-      re: [/project|built|build|side.?project|case stud|portfolio|app\b|application/],
+      re: [/project|built|build|side.?project|case stud|portfolio|open source|github|repo/],
       answer: function () {
-        return 'Selected work outside the day job:\n\n' +
-          '**Safe TakeOff** — time series weather forecasting turned into a takeoff and landing ' +
-          'assessment for aviation crews. React, Flask, TensorFlow, PowerBI, MongoDB.\n\n' +
-          '**Customer Churn Prediction** — end-to-end pipeline with several algorithms compared side ' +
-          'by side, exposed through a Streamlit dashboard business users can actually read.\n\n' +
-          '**ChallengerX** — disaster risk analysis and asset management, an incubator project with ' +
-          'IFS and Hatch, combining ML predictions with ArcGIS geospatial analysis.\n\n' +
-          'Earlier full-stack work includes an HR management system, a supplier management system, ' +
-          'E-Pharmacy and E-nstitute.\n\n' +
-          'His research on **SinFUND & SinOCR** is the strongest single piece — ask about it.';
+        return 'What Supul has built outside the day job:\n\n' +
+          '**AetherWall**, an open-source security gateway for agent-to-agent and agent-to-MCP ' +
+          'traffic. FastAPI, LangGraph, LiteLLM, LLM Guard, Qdrant, APISIX and MCP.\n\n' +
+          '**LidLens.ai**, a privacy-first AI finance platform. Five-stage Prefect pipeline with ' +
+          'local Ollama extraction, LLM Guard anonymisation, Groq refinement and ChromaDB RAG.\n\n' +
+          '**PACMAN**, a personal AI operating system with zero runtime dependencies where Markdown ' +
+          'is the source of truth.\n\n' +
+          '**Trading Intelligence**, multi-agent signal research that grades its own past calls and ' +
+          'keeps live trading blocked in code until the scorecard proves an edge.\n\n' +
+          'Plus an upstream contribution adding ECS structured logging to LiteLLM, and earlier ' +
+          'applied ML work including Safe TakeOff, Customer Churn Prediction and ChallengerX.';
       }
     },
 
     {
       id: 'experience',
-      re: [/experience|\bifs\b|\bcml\b|career|job|employ|work(ed|ing)? (at|for)|current role|history/],
+      re: [/experience|\bifs\b|\bcml\b|career|job|employ|work(ed|ing)? (at|for)|current role|history|mentor|leadership/],
       answer: function () {
-        return '**' + kb.company + '** — ' + kb.role + ', ' + kb.since + ' to present.\n' +
-          'The title says Data Scientist; the work is AI/ML engineering and AI infrastructure. ' +
-          'Highlights: 92% reduction in deployment time, code coverage from 8% to 80% with \'A\' ' +
-          'SonarCloud ratings, a Go-based AI gateway with HTTP and gRPC, zero-trust service ' +
-          'authentication, and adoption of SonarCloud, Veracode, KServe, Tekton and UV.\n\n' +
-          '**CML Insight** — ML and Software Engineer, January to October 2023.\n' +
-          'Google Cloud Platform architecture with Dataflow and Workflow pipelines, Python data ' +
-          'pipelines in Apache Airflow and Dagster, plus React.js and MUI frontend work.\n\n' +
-          'Ask about *the AI platform work* for the detail.';
+        return '**' + kb.company + '**, ' + kb.role + ', ' + kb.since + ' to present.\n' +
+          'He owns the AI gateway and MLOps layer behind more than ten AI services on AKS. Five ' +
+          'tracks: sovereign and self-hosted AI, the gateway and intelligent routing, LLM ' +
+          'observability and FinOps, model serving on KServe, and platform and developer ' +
+          'experience. He also mentors four junior engineers and drives cross-team MLOps standards ' +
+          'across the AI business unit.\n\n' +
+          '**CML Insight**, ML and Software Engineer, January to October 2023.\n' +
+          'GCP ML data pipelines on Airflow, led the migration from Airflow to Dagster, ran Kubeflow ' +
+          'and Kubernetes ML workflows across three or more models, and built full-stack features in ' +
+          'React.js, Python, Go, Keycloak SSO and PostgreSQL.\n\n' +
+          'Ask about *the gateway*, *sovereign AI* or *observability* for the detail.';
       }
     },
 
     {
       id: 'education',
-      re: [/education|universit|degree|stud(y|ied)|school|academic|cgpa|\bgpa\b|moratuwa|graduat/],
+      re: [/education|universit|degree|stud(y|ied)|school|academic|cgpa|\bgpa\b|moratuwa|graduat|royal college/],
       answer: function () {
-        return '**BSc Engineering (Hons), Computer Science & Engineering**\n' +
-          'University of Moratuwa, 2019 – 2024\n' +
-          'CGPA 3.85 / 4.2 — First Class Honours, Data Science Engineering stream.\n\n' +
-          '**GCE Advanced Level — Physical Science**\n' +
-          'Royal College, Colombo 07, 2015 – 2018. Mathematics A, Chemistry A, Physics B.';
+        return '**BSc Engineering (Hons), Computer Science**\n' +
+          'University of Moratuwa, 2020 to 2024\n' +
+          'CGPA 3.85 / 4.2, First Class Honours, Data Science and ML Engineering stream.\n\n' +
+          '**GCE Advanced Level, Physical Science**\n' +
+          'Royal College, Colombo 07. Z-score 2.03 in Mathematics, Physics and Chemistry, and the ' +
+          '2018 Class Prize.';
       }
     },
 
     {
       id: 'certifications',
-      re: [/certif|course|coursera|training|specialization/],
+      re: [/certif|course|coursera|training|specialization|nvidia|cuda/],
       answer: function () {
         return 'Certifications:\n\n' +
-          '• Machine Learning Specialization — Coursera\n' +
-          '• Deep Learning Specialization — Coursera\n' +
-          '• Google Hash Code 2021\n' +
-          '• SQL — Coursera\n' +
-          '• Git and GitHub — Google / Coursera\n' +
-          '• C Programming — Coursera\n' +
-          '• JavaScript, jQuery & JSON — Coursera';
+          '• Accelerated Computing in CUDA C/C++, NVIDIA\n' +
+          '• Machine Learning Specialization, Coursera with Andrew Ng\n' +
+          '• Deep Learning Specialization, Coursera with Andrew Ng\n' +
+          '• Google Hash Code 2021';
       }
     },
 
     {
       id: 'skills',
-      re: [/skill|stack|tech|tool|expertise|proficient|language|know how|good at/],
+      re: [/skill|stack|tech|tool|expertise|proficient|language|know how|good at|python|golang/],
       answer: function () {
         return 'Ordered by how central each layer is to his current work:\n\n' +
-          '**AI & ML** — LLM providers, model serving, PyTorch, Transformers, TensorFlow\n' +
-          '**Infrastructure** — Kubernetes, AKS, Helm, Docker, KEDA, Terraform\n' +
-          '**MLOps & CI/CD** — KServe, Tekton, ArgoCD, Kubeflow, Airflow, Dagster, UV\n' +
-          '**Backend & protocols** — Go, Python, gRPC, REST, FastAPI, Flask\n' +
-          '**Cloud** — Azure, GCP\n' +
-          '**Observability** — Prometheus, Grafana, tracing, structured logging\n' +
-          '**Security** — Keycloak, OAuth2, JWT, RBAC, SonarCloud, Veracode\n\n' +
-          'Supporting: PostgreSQL, MySQL, MongoDB, Firebase, React.js, Streamlit, PowerBI, Plotly.';
+          '**LLM platform** LiteLLM, vLLM, intelligent routing, Azure OpenAI, self-hosted open weights, APISIX, Groq, Ollama\n' +
+          '**Observability** OpenTelemetry, Langfuse, Prometheus, Grafana, Elasticsearch, Redpanda\n' +
+          '**Sovereign AI** air-gapped topologies, in-tenant inference, data residency, zero-trust NetworkPolicy\n' +
+          '**Serving and ML** KServe, GPU autoscaling, PyTorch, Transformers, Seldon, NLP, OCR\n' +
+          '**Agentic and RAG** LangGraph, MCP, Qdrant, ChromaDB, LLM Guard, FAISS, LangChain\n' +
+          '**Infrastructure** Kubernetes, AKS, Helm, Docker, Terraform, Crossplane\n' +
+          '**CI/CD** Tekton, ArgoCD, Prefect, Airflow, Dagster, Kubeflow, MLflow\n' +
+          '**Languages** Python and FastAPI primarily, Go for small services such as the authz adapter';
       }
     },
 
     {
       id: 'impact',
-      re: [/achieve|accomplish|impact|result|number|metric|outcome|proud/],
+      re: [/achieve|accomplish|impact|result|number|metric|outcome|proud|saving|cost/],
       answer: function () {
         return 'The numbers he can point at:\n\n' +
-          '**92%** — deployment time reduction, roughly one hour down to five minutes, from a shared ' +
-          'infrastructure model replacing per-developer namespaces\n' +
-          '**10x** — code coverage improvement, 8% to 80%\n' +
-          '**A** — SonarCloud rating for both security and maintainability\n\n' +
-          'Each one is a developer-productivity result as much as a technical one.';
+          '**8+** LLM providers behind one gateway with routing and failover\n' +
+          '**~30%** off the monthly AKS cluster bill\n' +
+          '**~85%** faster incident detection, roughly two hours down to under fifteen minutes\n' +
+          '**~70%** faster cold start on the Seldon to KServe migration, about 45s to about 12s\n' +
+          '**~85%** faster environment provisioning, about an hour to under ten minutes, worth ' +
+          'roughly 100 engineering hours a month\n' +
+          '**~60%** faster Docker builds after moving ten or more repositories to uv\n\n' +
+          'Most of them are platform results, which is to say other people\'s velocity and other ' +
+          'people\'s bills.';
       }
     },
 
     {
       id: 'strengths',
-      re: [/why|hire|strength|unique|different|stand out|best|fit\b/],
+      re: [/\bwhy\b|hire|recruit|interview/, /strength|unique|different|stand out|best|good fit|should we|worth/],
       answer: function () {
         return 'What separates him from a pure MLOps engineer, or a pure researcher:\n\n' +
-          '**1.** He has shipped both ends — published research on low-resource language document ' +
+          '**1.** He has shipped both ends: published research on low-resource language document ' +
           'understanding, and the production infrastructure that serves models.\n\n' +
-          '**2.** His wins are platform wins: 92% faster deploys, 10x coverage. Those are other ' +
-          'people\'s velocity, not just his own.\n\n' +
-          '**3.** He introduces tools and makes them stick — SonarCloud, Veracode, KServe, Tekton ' +
-          'and UV each needed consensus, documentation and training, not just a config change.\n\n' +
-          '**4.** Security and observability are design inputs for him, not follow-up tickets.';
+          '**2.** He works on the expensive problems. Self-hosted GPU serving, sovereign deployment ' +
+          'and routing economics are where AI platform costs are actually decided.\n\n' +
+          '**3.** He builds the observability before it is asked for, which is why mean time to ' +
+          'detect is measured in minutes rather than hours.\n\n' +
+          '**4.** He writes and open-sources the thinking, not just the code.';
       }
     },
 
     {
       id: 'mindset',
-      re: [/philosoph|mindset|approach|principle|believe|opinion|how does he think|reliab|scalab|maintainab|cost/],
+      re: [/philosoph|mindset|approach|principle|believe|opinion|how does he think|reliab|maintainab/],
       answer: function () {
         return 'His framing: *I don\'t just build models. I build the systems around them.*\n\n' +
-          'Seven constraints he designs against — reliability, scalability, security, observability, ' +
-          'developer experience, cost and maintainability.\n\n' +
-          'The underlying view is that good infrastructure is invisible: data scientists build models, ' +
-          'and deployment, scaling and monitoring should just happen underneath them.';
+          'Seven constraints he designs against: sovereignty, cost, observability, routing, ' +
+          'security, reliability and developer experience.\n\n' +
+          'The underlying view is that a model is not a system. The system is the routing, the ' +
+          'identity, the serving capacity, the cost attribution, and the traces that let you answer ' +
+          'why it did that.';
       }
     },
 
     {
       id: 'location',
-      re: [/where|location|based|live|country|remote|relocat|timezone/],
+      re: [/where|location|based|live|country|remote|timezone/],
       answer: function () {
         return 'Supul is based in **' + kb.location + '**, working at ' + kb.company +
-          ', a global enterprise software company. He graduated from the University of Moratuwa, ' +
-          'Sri Lanka\'s leading engineering university.';
+          ', and is open to relocation. He graduated from the University of Moratuwa, Sri Lanka\'s ' +
+          'leading engineering university.';
       }
     },
 
@@ -274,12 +350,13 @@
       re: [/who is|who's|about supul|introduce|tell me about him|summar|overview|bio/],
       answer: function () {
         return '**' + kb.name + '** is an **' + kb.positioning + '**, at ' + kb.company +
-          ' since ' + kb.since + '.\n\n' +
-          'He builds the platforms that move models out of experimentation and into production — ' +
-          'the AI gateway in front of the models, the Kubernetes infrastructure underneath, the ' +
-          'delivery pipelines, the service identity and the telemetry.\n\n' +
-          'Before that: published research on Sinhala document understanding, and a First Class ' +
-          'Honours degree from the University of Moratuwa.';
+          ' since ' + kb.since + ', with 3+ years building production LLM and ML infrastructure at ' +
+          'enterprise scale.\n\n' +
+          'He owns the AI gateway and MLOps layer behind more than ten AI services on AKS: ' +
+          'multi-provider LLM routing, sovereign and air-gapped deployment, self-hosted GPU serving, ' +
+          'and LLM observability on OpenTelemetry and Langfuse.\n\n' +
+          'He created AetherWall and LidLens.ai, co-authored the SinFUND and SinOCR Sinhala ' +
+          'benchmarks, and graduated with First Class Honours from the University of Moratuwa.';
       }
     }
   ];
@@ -302,13 +379,13 @@
 
     if (best) return best.answer();
 
-    return 'I can answer from what\'s published on this page:\n\n' +
-      '• **What he has built** — the AI platform, gateway and infrastructure\n' +
-      '• **Kubernetes and MLOps** — AKS, KServe, Tekton, ArgoCD\n' +
-      '• **Research** — SinFUND & SinOCR, Sinhala document understanding\n' +
-      '• **Projects, education and certifications**\n' +
-      '• **How to get in touch**\n\n' +
-      'Try "tell me about his AI platform work" or "show me his research".';
+    return 'I can answer from what is published on this page:\n\n' +
+      '• **The AI gateway** routing, failover and cost tracking across 8+ providers\n' +
+      '• **Sovereign AI** air-gapped topologies and self-hosted GPU serving\n' +
+      '• **Observability** OpenTelemetry, Langfuse, and how MTTD got to 15 minutes\n' +
+      '• **Projects and writing** AetherWall, LidLens.ai, and the Medium articles\n' +
+      '• **Research, education and how to get in touch**\n\n' +
+      'Try "tell me about the AI gateway work" or "what is his experience with sovereign AI".';
   }
 
   /* ------------------------------------------------------------------
@@ -459,7 +536,8 @@
       var btn = e.target.closest ? e.target.closest('.quick-btn') : null;
       if (!btn) return;
       ask(btn.getAttribute('data-question'));
-      btn.closest('.quick-actions').remove();
+      var actions = btn.closest('.quick-actions');
+      if (actions) actions.remove();
     });
   }
 

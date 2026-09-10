@@ -1,5 +1,5 @@
 /**
- * Supul Pushpakumara — portfolio behaviour
+ * Supul Pushpakumara , portfolio behaviour
  *
  * Keeps the original section model: the hero collapses into a fixed bar and one
  * section is revealed at a time. Adds staggered in-section reveals, an accessible
@@ -31,7 +31,7 @@
     '.section-lede', '.stack-row',
     '.paper-kicker', '.paper-lead h3', '.paper-sub', '.paper-body',
     '.paper-facts', '.paper-tags', '.paper-meta', '.plate',
-    '.case', '.archive',
+    '.writing', '.oss', '.case', '.archive',
     '.bg-col > *',
     '.cta-line', '.cta-link', '.refs', '.colophon'
   ].join(',');
@@ -202,7 +202,7 @@
   }
 
   /* ------------------------------------------------------------------
-   * Link wiring — nav plus any in-page CTA marked .nav-link
+   * Link wiring , nav plus any in-page CTA marked .nav-link
    * ---------------------------------------------------------------- */
   select('.nav-link', true).forEach(function (link) {
     link.addEventListener('click', function (e) {
@@ -221,7 +221,7 @@
     });
   });
 
-  /* Keep the view in step with the address bar — back/forward, or an edited hash */
+  /* Keep the view in step with the address bar , back/forward, or an edited hash */
   function syncFromLocation() {
     var hash = window.location.hash || '#header';
     if (hash === currentHash) return;
@@ -249,7 +249,7 @@
   });
 
   /* ------------------------------------------------------------------
-   * Engineering mindset — accessible tablist
+   * Engineering mindset , accessible tablist
    * ---------------------------------------------------------------- */
   (function mindset() {
     var root = select('#mindset');
