@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Research notes, Supul Pushpakumara</title>
+  <meta content="Write-ups of Supul Pushpakumara's studies: agent security threat models, auditing an LLM privacy layer, profiling always-on speech capture, label leakage in trading model validation, bank SMS reconciliation, and supervising personal agents." name="description">
+  <meta name="author" content="Supul Pushpakumara">
+  <meta name="theme-color" content="#050508">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Research notes, Supul Pushpakumara">
+  <meta property="og:description" content="Each note states the question, what I did, what I measured and what did not work.">
+  <meta property="og:url" content="https://supulkalhara.github.io/research.html">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body class="notes-page">
+
+  <a class="skip-link" href="#notes">Skip to content</a>
+
+  <header class="notes-top">
+    <div class="container">
+      <a href="index.html">Supul Pushpakumara</a>
+      <nav aria-label="Site">
+        <a href="index.html#research">Research</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="notes" class="notes">
+
+    <div class="notes-head">
+      <p class="note-kicker">Research notes</p>
+      <h1>Questions I tested, and what held up</h1>
+      <p>
+        Longer write-ups of the studies listed on my <a href="index.html#research">research page</a>.
+        Each note states the question, what I did, what I measured and what did not work.
+        The numbers come from each project's own benchmarks, logs and tests.
+      </p>
+      <p class="notes-paper">
+        Paper: <a href="https://www.researchsquare.com/article/rs-6976719/v1" target="_blank" rel="noopener">SinFUND &amp; SinOCR</a>,
+        benchmarks for Sinhala handwritten OCR and form understanding (preprint, under review).
+      </p>
+    </div>
+
+    <ol class="notes-toc" aria-label="Notes">
+      <li><a href="#agent-threat-models"><span>01</span>Threat models for agent-to-tool traffic</a></li>
+      <li><a href="#privacy-llm-extraction"><span>02</span>Auditing a privacy layer for cloud LLM extraction</a></li>
+      <li><a href="#speech-capture-profiling"><span>03</span>Always-on speech capture on a laptop: where the CPU goes</a></li>
+      <li><a href="#trading-validation"><span>04</span>When a +1.1R edge is a label leak</a></li>
+      <li><a href="#sms-ledger"><span>05</span>Bank SMS as a verifiable ledger</a></li>
+      <li><a href="#agent-supervision"><span>06</span>Supervising personal agents, and a reasoning-model failure</a></li>
+    </ol>
+
+    <!-- 01 -->
+    <article class="note" id="agent-threat-models">
+      <p class="note-kicker">01 · Open source · 2026 · Agent security</p>
+      <h2>Threat models for agent-to-tool traffic</h2>
+      <p class="note-question">Which attacks actually matter when agents call tools and other agents, and where in a gateway should each one be stopped?</p>
+
+      <h3>Why it matters</h3>
+      <p>
+        Most public discussion of agent security is about governance: who owns an agent and who holds
+        the kill switch. The attacks described in 2026 research and incident reports look different.
+        They arrive through tool descriptions, through messages one agent sends another, and through
+        the shape of the agent graph itself.
+      </p>
+
+      <h3>What I did</h3>
+      <p>
+        I read the recent literature (OWASP's MCP tool-poisoning entry, the Cloud Security Alliance note
+        on confused-deputy attacks, and arXiv work on multi-agent security) and reduced it to three threat
+        models: <strong>tool poisoning</strong>, the <strong>multi-agent confused deputy</strong>, and
+        <strong>topology as the attack surface</strong>. I then built AgentOps, a self-hosted governance
+        gateway, and mapped each threat onto a stage of its pipeline.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Stage</th><th>What it does</th><th>Main threat</th></tr></thead>
+          <tbody>
+            <tr><td>0 · Policy gate</td><td>Known agent, kill switch, credentials, destination and tool allow-lists, rate and spend limits</td><td>Tool poisoning</td></tr>
+            <tr><td>1 · Verification</td><td>LLM Guard scan for prompt injection, PII and secrets</td><td>Injection, data leakage</td></tr>
+            <tr><td>2 · Council</td><td>Separate risk and context reviewers judge the request against policy</td><td>Confused deputy</td></tr>
+            <tr><td>3 · Human approval</td><td>Escalated requests are held until a person decides</td><td>High-impact actions</td></tr>
+            <tr><td>4 · Routing and audit</td><td>Policy routing through APISIX and LiteLLM; every decision stored in Qdrant</td><td>Topology</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>What I found</h3>
+      <ul>
+        <li>Content scanning (stage 1) is necessary but is the weakest defence. It is also what most products sell, because it is the easiest to demonstrate. It does nothing against a poisoned tool description that reads as ordinary text, or a low-privilege agent politely asking a high-privilege one for something.</li>
+        <li>A reviewer only helps if it does not share the primary agent's input channel. Otherwise the confused-deputy boundary just moves one step deeper.</li>
+        <li>Per-agent guardrails do not add up to a system defence. Declared routes and an audit trail of which channel asked for what are what let an incident be reconstructed.</li>
+      </ul>
+
+      <h3>Where it stands</h3>
+      <p>
+        The gateway is open source, with 124 tests running in CI (ruff, mypy, pytest). Tools are allowed
+        by name today; pinning tool descriptions by hash, which tool poisoning really calls for, is the next
+        step. The council scores requests with rules rather than a model, and rate limits, spend and
+        approvals are held in memory on a single node. MCP transport is on the roadmap.
+      </p>
+
+      <div class="note-links">
+        <a href="https://github.com/supulkalhara/agent-ops" target="_blank" rel="noopener">Code ↗</a>
+        <a href="https://medium.com/@supul9229kalhara/i-built-an-agent-security-gateway-here-are-the-three-threat-models-its-actually-for-39fb6d6c52a6" target="_blank" rel="noopener">Essay on the three threat models ↗</a>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="note" id="privacy-llm-extraction">
+      <p class="note-kicker">02 · Open source · 2026 · Privacy</p>
+      <h2>Auditing a privacy layer for cloud LLM extraction</h2>
+      <p class="note-question">Can a cloud LLM extract transactions from bank statements without seeing personal data, and does the code actually guarantee it?</p>
+
+      <h3>Why it matters</h3>
+      <p>
+        Sri Lankan banks send card statements as password-protected PDFs, and no finance app reads them.
+        A large hosted model extracts transactions quickly and well, but every statement is full of card
+        numbers, names and account details.
+      </p>
+
+      <h3>What I did</h3>
+      <p>
+        LidLens.ai unlocks each PDF locally, splits it into page chunks and sends each chunk to a model on
+        Groq for structured extraction, falling back to a local Ollama model if the API call fails. Around
+        every call sits an LLM Guard layer that replaces card numbers, names, emails, phone numbers and IBANs
+        with reversible tokens before the prompt leaves, and restores them in memory afterwards. A Prefect
+        flow runs five tasks (unlock, extract, validate, convert, index) with per-task timings and retries.
+      </p>
+      <p>
+        Then I audited my own claim that raw data never leaves the machine, against the code rather than the design.
+      </p>
+
+      <h3>What I found</h3>
+      <ul>
+        <li>The anonymisation layer is <strong>off in the shipped configuration</strong> (<code>pii_guard.enabled: false</code>).</li>
+        <li>It <strong>fails open</strong>. If LLM Guard is not installed, the pipeline logs a warning and carries on; if a scan throws an error, the original text is sent.</li>
+        <li>Unlocked PDFs are written to a local folder, so decrypted statements sit on disk.</li>
+        <li>Extracted transactions are indexed into ChromaDB for category learning, but extraction does not read that index back yet.</li>
+      </ul>
+      <p>
+        So the accurate answer today is that the design keeps personal data away from the cloud model only
+        when the guard is switched on and stays healthy. A privacy control that fails open is a convenience,
+        not a guarantee.
+      </p>
+
+      <h3>Next</h3>
+      <p>
+        Make the guard fail closed and on by default, decrypt in memory only, and add a test that inspects
+        every outbound request for unmasked card numbers and names.
+      </p>
+
+      <div class="note-links">
+        <a href="https://github.com/supulkalhara/lidlens.ai" target="_blank" rel="noopener">Code ↗</a>
+        <a href="https://medium.com/@supul9229kalhara/i-built-a-privacy-first-ai-finance-dashboard-that-reads-my-bank-statements-so-i-dont-have-to-2441eb987833" target="_blank" rel="noopener">Design essay, March 2026 ↗</a>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="note" id="speech-capture-profiling">
+      <p class="note-kicker">03 · Personal · November 2026 · Systems performance</p>
+      <h2>Always-on speech capture on a laptop: where the CPU goes</h2>
+      <p class="note-question">How cheap can always-on speech capture be on a laptop, and what is actually spending the CPU?</p>
+
+      <h3>Why it matters</h3>
+      <p>
+        I wanted a private record of my own spoken English, captured through the day and transcribed
+        locally, to practise with. Anything that is always on has to cost almost nothing, or it gets
+        switched off.
+      </p>
+
+      <h3>What I did</h3>
+      <p>
+        I forked <a href="https://github.com/nexmoe/DayBee" target="_blank" rel="noopener">DayBee</a>, an
+        open-source desktop recorder written in Go, for personal use, and measured it before changing
+        anything: packaged app, window hidden, isolated data directory, quiet room, MacBook Pro M4. CPU is
+        cumulative CPU time over the measurement window rather than <code>ps</code>'s decaying percentage,
+        and per-thread CPU time and macOS <code>sample</code> showed which code was responsible.
+      </p>
+      <p>
+        The fork keeps only capture and Silero voice-activity detection always on, and moves everything
+        heavy into batches. A voiceprint keeps only my own speech, a Whisper language-ID model keeps only
+        English, and whisper.cpp (base.en, CPU only) transcribes when the Mac is on power and idle.
+      </p>
+
+      <h3>What I found</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Build</th><th>CPU</th><th>Memory footprint</th><th>Energy impact</th></tr></thead>
+          <tbody>
+            <tr><td>Original defaults</td><td class="num">24.8%</td><td class="num">96 MB</td><td class="num">30.9</td></tr>
+            <tr><td>Echo cancellation off only</td><td class="num">4.8%</td><td class="num">47 MB</td><td class="num">29.5</td></tr>
+            <tr><td>Fork, final</td><td class="num">2.5%</td><td class="num">34 MB</td><td class="num">4.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Apple's voice-processing graph for echo cancellation cost about 20% CPU on its own, through a real-time audio thread. A single-speaker recorder does not need it.</li>
+        <li>The rest came from a 32 ms capture period (raised to 128 ms), a once-a-second microphone-activity scan, a waveform ticker running with no window open, and WebKit loaded for a hidden window.</li>
+        <li>My target was under 1% CPU and 50 MB. Memory met it; CPU did not. The remaining 2.5% is the 48 to 16 kHz resampler (about 1.0%), voice-activity detection running even on silence (about 1.3%) and the main thread (about 0.3%).</li>
+        <li>Transcribing 32 s of audio takes 3 to 8 s in a batch, peaks at about 312 MB, and the models are unloaded afterwards.</li>
+        <li>On test speech, English was kept and Hindi and Tamil were dropped. A different speaker speaking Hindi got 3.1 of 9.6 s past the voiceprint, and language ID removed it. Sinhala is unmeasured, because no Sinhala test voice was available.</li>
+      </ul>
+
+      <h3>Next</h3>
+      <p>
+        An energy gate that skips voice-activity detection on silence, and a 3:1 polyphase decimator in place
+        of the general resampler. Both change the capture contract, so each needs its own tests.
+      </p>
+
+      <div class="note-links">
+        <span>Private fork, not redistributed</span>
+        <a href="https://github.com/nexmoe/DayBee" target="_blank" rel="noopener">Upstream project ↗</a>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="note" id="trading-validation">
+      <p class="note-kicker">04 · Personal · 2026 · Evaluation methodology</p>
+      <h2>When a +1.1R edge is a label leak</h2>
+      <p class="note-question">With about a thousand trades, how do you tell whether a change to a trading model is real?</p>
+
+      <h3>Why it matters</h3>
+      <p>
+        I built a research system in which a multi-agent LLM analysis writes trade suggestions for crypto and
+        Colombo Stock Exchange symbols, and every suggestion is then scored against what actually happened.
+        It runs on paper and testnet, and live trading is blocked in code until the scorecard shows at least
+        30 resolved trades with positive expectancy. That made evaluation, not prediction, the hard problem.
+        Results below are in R: profit measured in units of the risk taken on a trade.
+      </p>
+
+      <h3>What I did</h3>
+      <p>I replaced walk-forward testing with methods from the financial machine-learning literature, implemented in numpy:</p>
+      <ul>
+        <li><strong>Combinatorial purged cross-validation</strong>, which turns one price history into many out-of-sample paths, with purging and an embargo so that training never sees bars from a trade that is still open in the test block.</li>
+        <li><strong>The deflated Sharpe ratio</strong>, which corrects a result for the number of configurations tried.</li>
+        <li><strong>Triple-barrier labels</strong> (target, stop or time, whichever comes first) and a <strong>meta-labelling</strong> model that decides whether to take a signal.</li>
+      </ul>
+
+      <h3>What I found</h3>
+      <ul>
+        <li>A scorer change that walk-forward testing called "inconsistent" (2 of 4 windows positive, mean +0.012R) was plainly noise under cross-validation: 53% of 15 paths positive, with a 90% interval from −0.18R to +0.21R. Four windows had simply been too few samples to decide anything.</li>
+        <li>The meta-labelling filter first reported a <strong>+1.10R</strong> out-of-sample lift, win rate rising from 34.8% to 75.7%, all 5 folds positive. It was a leak. A feature read the trade's <em>final</em> stop price, and the agent moves its stop to breakeven at 1R, which happened on 44% of 400 measured testnet trades. A stop at breakeven all but names the label.</li>
+        <li>Reading the initial stop instead, the lift was <strong>+0.000R</strong> on 1,137 trades. The filter is off by default, and three tests guard the leak, including one that perturbs every post-entry field and checks that no feature changes.</li>
+      </ul>
+
+      <h3>Where it stands</h3>
+      <p>
+        The system has 1,039 tests. On the current trades the baseline expectancy is −0.058R, so there is no
+        edge to protect yet, and live trading stays closed. The useful result is the method: it now rejects
+        changes that would have looked like progress.
+      </p>
+
+      <div class="note-links">
+        <span>Code private, available on request</span>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="note" id="sms-ledger">
+      <p class="note-kicker">05 · Personal · 2026 · Data quality</p>
+      <h2>Bank SMS as a verifiable ledger</h2>
+      <p class="note-question">Bank alerts are duplicated, reversed and sometimes missing. Can they still give an exact picture of spending?</p>
+
+      <h3>Why it matters</h3>
+      <p>
+        Banks in Sri Lanka send an SMS for every card and account transaction, but offer no export. Parsing the
+        alerts naively overcounts: holds that are later released look like charges, and some alerts arrive twice.
+      </p>
+
+      <h3>What I did</h3>
+      <p>
+        Most alerts also print the balance after the transaction. Walking one account's messages in order,
+        that field works as a checksum.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What the balance did</th><th>Meaning</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Fell by the stated amount</td><td>The charge happened</td><td>Count it</td></tr>
+            <tr><td>Did not move</td><td>Duplicate alert</td><td>Ignore it</td></tr>
+            <tr><td>Rose</td><td>Hold released or refund</td><td>Cancel the matching charge</td></tr>
+            <tr><td>Moved by another amount</td><td>A transaction with no SMS</td><td>Flag it for review</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Card payments and transfers between my own accounts are tagged so that spending is not counted twice.
+        Merchant categories come from four stages, each used only when the one before fails: rules learned
+        from my own answers, about 150 Sri Lankan merchant patterns, heuristics, and finally a local Qwen
+        model through Ollama. The model sees only a normalised merchant name and a coarse amount band, never
+        account numbers, balances or the raw message, and the code refuses to call any address other than
+        localhost. Anything scored below 0.80 becomes a question for me, and my answer becomes a rule.
+      </p>
+
+      <h3>What I found</h3>
+      <ul>
+        <li>One ride-hailing trip produced six alerts: three holds and three releases. Naive parsing counts three charges; the balance shows the trip had cost nothing until it settled.</li>
+        <li>A duplicated food-delivery alert carried the same balance twice, so it was caught as a duplicate.</li>
+        <li>For a US-dollar subscription, the change in balance gives the real cost including the bank's conversion markup, which a spot exchange rate gets wrong.</li>
+        <li>Unexplained balance movements surface transactions the bank never sent an alert for, such as card instalments.</li>
+      </ul>
+
+      <h3>Where it stands</h3>
+      <p>
+        Runs entirely on my Mac, with the server bound to 127.0.0.1 and 73 tests. It depends on the bank
+        printing the balance, and cash withdrawals count when the cash is taken, because the messages cannot
+        show where it went.
+      </p>
+
+      <div class="note-links">
+        <span>Code private, available on request</span>
+      </div>
+    </article>
+
+    <!-- 06 -->
+    <article class="note" id="agent-supervision">
+      <p class="note-kicker">06 · Personal · 2026 · Agent systems</p>
+      <h2>Supervising personal agents, and a reasoning-model failure</h2>
+      <p class="note-question">What does it take to run several personal agents unattended, and what fails first?</p>
+
+      <h3>Why it matters</h3>
+      <p>
+        I run a few long-lived agents of my own, including one that drafts replies for a public social feed.
+        Starting them is easy. Knowing what they did, recovering when they fail and keeping a person in the
+        loop is not.
+      </p>
+
+      <h3>What I did</h3>
+      <ul>
+        <li><strong>PACMAN</strong>, a personal agent whose memory is plain Markdown files: the source of truth, readable and editable by a person, with a SQLite FTS5 index as a disposable cache that can be rebuilt at any time. I chose BM25 keyword search over embeddings: under about 10,000 records it costs nothing per query, works offline and is precise enough, and semantic search can be added later as an extra index without migrating any data. It has no third-party runtime dependencies.</li>
+        <li><strong>Junior</strong>, a supervisor in Go that starts agents from manifests, keeps keys in the macOS Keychain, draws a live map of each run from its trace spans, switches model providers per role, falls back to another provider on failure, and holds actions for human approval.</li>
+      </ul>
+
+      <h3>What I found</h3>
+      <p>Running PACMAN under Junior for its acceptance test (10 November 2026):</p>
+      <ul>
+        <li>7 of 8 checks passed. A process killed mid-run was marked failed and the next scheduled run succeeded. With a broken API key the run fell back to another provider, and the fallback showed on the map. The idle supervisor used 0.7% CPU, and the dashboard's first paint took 906 ms.</li>
+        <li>The open check exposed a real failure. With a reasoning model (gpt-oss-20b) and a 500-token limit, the model spent the whole budget reasoning and returned an empty answer. The client used the model's reasoning text as the reply instead, and that draft was approved and posted.</li>
+        <li>The approval did not catch it, because the approval view did not show what would actually be posted.</li>
+      </ul>
+
+      <h3>What changed</h3>
+      <p>
+        The agent never uses reasoning text as a reply, strips unfinished think blocks, never files a draft
+        cut off by the token limit, and runs gpt-oss with low reasoning effort. The approval row now shows
+        the first 140 characters of exactly what will be posted. The lesson: a person in the loop is only as
+        good as what that person is shown.
+      </p>
+
+      <div class="note-links">
+        <span>Code private, available on request</span>
+      </div>
+    </article>
+
+    <p class="notes-foot"><a href="index.html#research">← Back to research</a></p>
+
+  </main>
+
+</body>
+
+</html>

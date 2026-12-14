@@ -534,7 +534,7 @@
       <p class="section-lede">
         I follow new models, serving engines and agent tooling closely, and test the promising ones
         against a baseline before anything reaches production. Each entry is a question, a method
-        and what I found.
+        and what I found. <a href="research.html">Longer write-ups are in the research notes.</a>
       </p>
       <div class="stack research-block">
 
@@ -567,22 +567,52 @@
           <div class="stack-val">
             <p class="stack-note">Which attacks matter when agents call tools and other agents? I mapped three, tool poisoning, the multi-agent confused deputy and topology attacks, onto the stages of a governance gateway, built it as AgentOps and wrote up the analysis.</p>
             <ul class="stack-tags"><li class="is-key">Open source</li><li>2026</li><li>AgentOps</li><li>Medium essay</li></ul>
+            <a class="note-link" href="research.html#agent-threat-models">Read the note →</a>
           </div>
         </div>
 
         <div class="stack-row">
-          <div class="stack-key"><span class="stack-num">05</span><h3>Privacy-preserving LLM extraction</h3></div>
+          <div class="stack-key"><span class="stack-num">05</span><h3>Auditing an LLM privacy layer</h3></div>
           <div class="stack-val">
-            <p class="stack-note">Can a cloud LLM read bank statements without seeing personal data? LidLens.ai anonymises every prompt and response with LLM Guard before Groq sees it, and falls back to a local Ollama model when the API fails.</p>
+            <p class="stack-note">Can a cloud LLM read bank statements without seeing personal data? LidLens.ai sends page chunks to Groq through an LLM Guard anonymisation layer, with a local Ollama fallback. Auditing my own code showed the layer is off by default and fails open, so the guarantee holds only when it is switched on.</p>
             <ul class="stack-tags"><li class="is-key">Open source</li><li>2025 to 2026</li><li>LidLens.ai</li><li>LLM Guard</li></ul>
+            <a class="note-link" href="research.html#privacy-llm-extraction">Read the note →</a>
           </div>
         </div>
 
         <div class="stack-row">
           <div class="stack-key"><span class="stack-num">06</span><h3>On-device speech pipeline profiling</h3></div>
           <div class="stack-val">
-            <p class="stack-note">How cheap can always-on speech capture be on a laptop? Profiling a Go recorder running Silero VAD and whisper.cpp cut steady-state CPU from 24.8% to 2.5% on a MacBook Pro M4.</p>
+            <p class="stack-note">How cheap can always-on speech capture be on a laptop? Profiling a private fork of the DayBee recorder, with Silero VAD always on and whisper.cpp in batches, cut steady-state CPU from 24.8% to 2.5% on a MacBook Pro M4, short of my 1% target.</p>
             <ul class="stack-tags"><li class="is-key">Personal</li><li>2026</li><li>whisper.cpp</li><li>Silero VAD</li></ul>
+            <a class="note-link" href="research.html#speech-capture-profiling">Read the note →</a>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">07</span><h3>Validating models with too few trades</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">With about a thousand trades, is a model change real? I replaced walk-forward tests with purged combinatorial cross-validation and a deflated Sharpe ratio. A meta-labelling filter that first showed a +1.10R lift turned out to be a label leak; once fixed, it added nothing.</p>
+            <ul class="stack-tags"><li class="is-key">Personal</li><li>2026</li><li>CPCV</li><li>Meta-labelling</li></ul>
+            <a class="note-link" href="research.html#trading-validation">Read the note →</a>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">08</span><h3>Bank SMS as a verifiable ledger</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Bank alerts are duplicated, reversed and sometimes missing. Using the balance each alert prints as a checksum separates real charges from duplicates and released holds, and flags transactions the bank never reported. A local model sees only merchant names.</p>
+            <ul class="stack-tags"><li class="is-key">Personal</li><li>2026</li><li>Ollama</li><li>Data quality</li></ul>
+            <a class="note-link" href="research.html#sms-ledger">Read the note →</a>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">09</span><h3>Supervising personal agents</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">What fails first when agents run unattended? A Go supervisor with trace maps, provider fallback and human approval passed 7 of 8 acceptance checks. The eighth exposed a reasoning model whose empty answer was replaced by its own reasoning text and posted, because the approval view hid the final text.</p>
+            <ul class="stack-tags"><li class="is-key">Personal</li><li>2026</li><li>Go</li><li>Human-in-the-loop</li></ul>
+            <a class="note-link" href="research.html#agent-supervision">Read the note →</a>
           </div>
         </div>
 
