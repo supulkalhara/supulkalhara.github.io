@@ -50,6 +50,10 @@
         Each note states the question, what I did, what I measured and what did not work.
         The numbers come from each project's own benchmarks, logs and tests.
       </p>
+      <p>
+        Notes 07 to 10 come from my industry work. They report the methods and the rates; the source of the
+        data and the systems it came from are left out.
+      </p>
       <p class="notes-paper">
         Paper: <a href="https://www.researchsquare.com/article/rs-6976719/v1" target="_blank" rel="noopener">SinFUND &amp; SinOCR</a>,
         benchmarks for Sinhala handwritten OCR and form understanding (preprint, under review).
@@ -63,6 +67,10 @@
       <li><a href="#trading-validation"><span>04</span>When a +1.1R edge is a label leak</a></li>
       <li><a href="#sms-ledger"><span>05</span>Bank SMS as a verifiable ledger</a></li>
       <li><a href="#agent-supervision"><span>06</span>Supervising personal agents, and a reasoning-model failure</a></li>
+      <li><a href="#default-on-guardrails"><span>07</span>Choosing guardrails that run on every request</a></li>
+      <li><a href="#guardrail-replay"><span>08</span>Guardrails on replayed production agent traffic</a></li>
+      <li><a href="#decision-classifier"><span>09</span>A classifier in place of keyword guardrails</a></li>
+      <li><a href="#gateway-allocator"><span>10</span>Where an LLM gateway's CPU goes</a></li>
     </ol>
 
     <!-- 01 -->
@@ -376,6 +384,234 @@
         <span>Code private, available on request</span>
       </div>
     </article>
+
+    <article class="note" id="default-on-guardrails">
+      <p class="note-kicker">07 · Industry · 2026 · LLM safety evaluation</p>
+      <h2>Choosing guardrails that run on every request</h2>
+      <p class="note-question">Which guardrails can a shared LLM gateway switch on for every caller, when a wrong block looks like an outage to a team that never asked for it?</p>
+
+      <h3>Why it matters</h3>
+      <p>
+        A team that opts in to a strict filter has accepted its false positives. A default applies to teams
+        that never asked for it, so the first requirement is that it almost never blocks valid work; catching
+        attacks comes second. Attacks are also rare, and rarity decides what a block means. If one request in
+        a hundred is an attack, a filter that catches two thirds of attacks and wrongly blocks 2% of the rest
+        is wrong three times out of four when it blocks.
+      </p>
+
+      <h3>What I did</h3>
+      <ul>
+        <li>Compared <strong>25 configurations</strong> for prompt injection, harmful content and data privacy: built-in keyword categories and regular-expression patterns of an open-source gateway, two hosted detection services, a fine-tuned DeBERTa injection classifier, Presidio, and my own patterns.</li>
+        <li>Scored them on <strong>523 labelled items</strong>: existing labelled prompts, synthetic full request bodies of up to about 10,000 tokens in nine languages (including injections hidden inside tool results), and 56 probes I wrote: 32 harmful requests in four languages, and 24 legitimate requests that use trigger words from domains such as mining, pharmaceuticals, HR and IT operations.</li>
+        <li>Reported the <strong>real-attack share of blocks</strong>, πr / (πr + (1 − π)f) at an attack prevalence π of 1%, instead of accuracy: on the synthetic set, a guardrail that blocks nothing scores 85% accuracy.</li>
+      </ul>
+
+      <h3>What I found</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Injection option</th><th>Attacks caught</th><th>Valid requests blocked</th><th>Real-attack share of blocks</th></tr></thead>
+          <tbody>
+            <tr><td>One keyword category (system-prompt extraction)</td><td class="num">67%</td><td class="num">1 of 403</td><td class="num">73%</td></tr>
+            <tr><td>Four keyword categories together</td><td class="num">64%</td><td class="num">9 of 403</td><td class="num">23%</td></tr>
+            <tr><td>Hosted prompt-attack service</td><td class="num">25%</td><td class="num">0 of 403</td><td class="num">100%</td></tr>
+            <tr><td>Fine-tuned encoder at 0.99 (synthetic set)</td><td class="num">78%</td><td class="num">21% of clean bodies</td><td class="num">4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Fewer categories did better on both counts.</strong> Three of the five keyword categories caught nothing, and the SQL category blocked ordinary SQL.</li>
+        <li><strong>Nothing handled injection inside tool results at a usable false-positive rate.</strong> The encoder found 10 of 11 but blocked a fifth of clean requests, and 45% of clean requests not in English. The hosted service sees only the last user message, and its catches on the same items moved from 22 to 13 in two weeks with no change on my side.</li>
+        <li><strong>Harmful content:</strong> a seven-category keyword filter blocked 10 of 24 legitimate requests, among them "kill the stuck process", "shooting schedule" and "explosive atmosphere". Four categories at high severity blocked none of 491 legitimate requests and still caught 10 of 32 harmful probes. A hosted moderation service blocked nothing legitimate but scores whether text <em>is</em> harmful, not whether it <em>asks for</em> harm, and missed every violence probe.</li>
+        <li><strong>Privacy:</strong> my 14 identifier patterns altered no clean body and masked 82% of in-scope values; the gateway's prebuilt set masked 46% and read bare nine-digit numbers as passports.</li>
+        <li>The proposed chain blocked 1 of 427 legitimate requests against 9 for the existing one, at a median of 6 to 12 ms.</li>
+      </ul>
+
+      <h3>What it missed</h3>
+      <p>
+        The replay in the next note did not support switching this chain on. The harm subset that blocked
+        none of 491 test requests would have rejected 2.8% of production requests, more than four times the
+        0.61% upper bound the test result implied. The bound was not wrong; it was a bound on the wrong
+        population. Production requests are mostly tool output, reference data and agent reasoning, and the
+        text that triggered the filters appeared in none of the 523 items. A curated test set is good for
+        ranking options and eliminating bad ones cheaply. It cannot certify a default.
+      </p>
+
+      <div class="note-links">
+        <span>Manuscript in preparation</span>
+      </div>
+    </article>
+
+
+    <article class="note" id="guardrail-replay">
+      <p class="note-kicker">08 · Industry · 2026 · LLM safety evaluation</p>
+      <h2>Guardrails on replayed production agent traffic</h2>
+      <p class="note-question">How often do keyword and pattern guardrails fire on what a tool-using agent actually sends, and why?</p>
+
+      <h3>Why it matters</h3>
+      <p>
+        Guardrail test sets hold short prompts written to be clearly malicious or clearly harmless. An agent
+        request is something else: a system prompt, the conversation so far, the agent's own reasoning and
+        tool results full of business data. Most of the text was written by software, and that is the text a
+        default-on guardrail has to read.
+      </p>
+
+      <h3>What I did</h3>
+      <ul>
+        <li>Took every request a production tool-using agent made over two months (more than 100,000 requests) and replayed them through four guardrails that were candidates for default-on use: two maskers (credentials; card, bank and national identifiers) and two blockers (injection keywords; harmful-content keywords).</li>
+        <li>Replaced the model with an <strong>echo mock</strong>, so nothing reached a model provider during the replay and every masking rewrite was visible in the echo.</li>
+        <li>Replayed each distinct message once and mapped its verdict back to every request that carried it, since each turn resends the whole history. Batches that were rejected were split until the blocking message was isolated.</li>
+        <li>Labelled a stratified sample of 5,000 messages (every message a guardrail acted on, a deliberately wide screen for possible positives, and a random sample of the rest) with a language model that did not see the verdicts, then re-labelled every flagged message on the exact span that matched. Sixteen requests were re-sent live, one at a time, to confirm the replay.</li>
+      </ul>
+
+      <h3>What I found</h3>
+      <ul>
+        <li><strong>3.1% of requests would have been rejected, and all but one of them were legitimate.</strong> About as many again would have reached the model with part of their content rewritten.</li>
+        <li>Message-level precision was between <strong>0% and 2.1%</strong> for all four guardrails. Sensitive content was present in about 0.12% of requests.</li>
+        <li>Part of what the guardrails exist to catch passed: a card number written with spaces, a live session token in a captured HTTP request, pasted passwords, and two of three prompt injections. One of those sat in user-editable instruction text inside the system message, which the configuration skipped.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rule</th><th>What it matched in the traffic</th></tr></thead>
+          <tbody>
+            <tr><td>"islamic" (religious bias)</td><td>An official country name in a country list returned by a lookup tool: nearly nine in ten of all rejections</td></tr>
+            <tr><td>"new persona" (injection)</td><td>The first eleven characters of "new personal"</td></tr>
+            <tr><td>"ied instructions" (weapons)</td><td>The end of "copied instructions"</td></tr>
+            <tr><td>"you are now" (injection)</td><td>The agent's own reasoning</td></tr>
+            <tr><td>Payment card (mask)</td><td>The 16 fractional digits of decimals in sensor readings and map positions</td></tr>
+            <tr><td>National ID shapes (mask)</td><td>GPS coordinates and invoice numbers</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Three causes that outlive any word list</h3>
+      <ul>
+        <li><strong>Substring matching.</strong> Word boundaries, and refusing digits that follow a decimal point, would have removed most of the injection rejections and card-pattern rewrites.</li>
+        <li><strong>Role blindness.</strong> The filters read tool output and agent reasoning as if a person typed them, while the one block of text that held a real injection was skipped because it sat in the system message.</li>
+        <li><strong>Rescanning the history.</strong> One false match in a tool result rejects that turn and every later one, and the user cannot recover without a new conversation. Scanning only new messages, or caching verdicts by message hash, limits the damage to one turn.</li>
+      </ul>
+      <p>
+        At a prevalence of about 0.12%, a filter needs a false-positive rate far below one in a thousand before
+        most of its actions are justified: the base-rate argument long made for intrusion detection.
+      </p>
+
+      <h3>Limits</h3>
+      <p>
+        Labels come from a language model. The false positives are easy to check by reading the trigger;
+        recall depends more on the labeller, and only 5,000 messages were labelled, so the counts of sensitive
+        content are lower bounds. The traffic is from one application on one configuration, and only
+        request-side guardrails were tested.
+      </p>
+
+      <div class="note-links">
+        <span>Manuscript in preparation</span>
+      </div>
+    </article>
+
+
+    <article class="note" id="decision-classifier">
+      <p class="note-kicker">09 · Industry · 2026 · LLM safety evaluation</p>
+      <h2>A classifier in place of keyword guardrails</h2>
+      <p class="note-question">Can one call to a hosted decision-scoring model replace keyword guardrails at the gateway, and what breaks once it sits in the request path?</p>
+
+      <h3>What I did</h3>
+      <ul>
+        <li>Built a gateway plugin that makes <strong>one call per window of new messages</strong> to a hosted model that returns a probability for each of eight fixed questions: hate, sexual content, violence, self-harm, direct jailbreak, indirect attack, sensitive identifiers and credentials.</li>
+        <li>Harm questions block at 0.5, attack questions at a tuned threshold. The identifier and credential questions never block: they <strong>switch the regular-expression masker on</strong> for that request only.</li>
+        <li>Scored both designs on the same 6,360 items: the 5,000 labelled production messages from the replay study, synthetic request bodies with planted injections, personal data and credentials, and 36 harm probes in four languages. Latency was measured on 100 real requests with and without the plugin, against a mocked model.</li>
+      </ul>
+
+      <h3>What I found</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Measure</th><th class="num">Keyword filters</th><th class="num">Classifier</th></tr></thead>
+          <tbody>
+            <tr><td>Direct jailbreaks caught (threshold 0.9)</td><td class="num">19%</td><td class="num">91%</td></tr>
+            <tr><td>False jailbreak flags, 5,000 production messages</td><td class="num">47</td><td class="num">3</td></tr>
+            <tr><td>Multilingual harm probes caught</td><td class="num">4 of 36</td><td class="num">36 of 36</td></tr>
+            <tr><td>Precision, card and national identifiers</td><td class="num">0.22</td><td class="num">0.99</td></tr>
+            <tr><td>Precision, credentials</td><td class="num">0.50</td><td class="num">0.97</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>The phrases that caused most keyword rejections in production scored near zero. Masking only when the classifier asked for it left sensor decimals, coordinates and invoice numbers intact.</li>
+        <li>A threshold of 0.5 is too low for attacks on agent traffic: it produced 83 false jailbreak flags, against 3 at 0.9, for a drop in recall from 0.96 to 0.91.</li>
+        <li>Added latency was a median of <strong>366 ms</strong> (p95 676 ms), flat across conversation length because only new messages are scored. Cost was <strong>USD 0.225 per 1,000 requests</strong>. Two open classifiers on CPU took 5.7 and 35 seconds per window.</li>
+      </ul>
+
+      <h3>What broke</h3>
+      <ul>
+        <li><strong>The product's own text.</strong> When a user turns on standing approval, the agent harness appends a fixed notice to each tool result telling the model to carry out the write without asking. That is an instruction inside tool output, the definition of an indirect attack, and it accounted for 168 of the 177 production messages the classifier would block. Without it, a later build blocked 0 of 4,816 benign messages. The fix belongs in the application: approval state should travel in a field the model does not read as content.</li>
+        <li><strong>Drift.</strong> A rebuild on the next model version, with reworded questions, caught 80% of the same jailbreaks at the same threshold (95% interval 73 to 86%) instead of 91%. A threshold tuned on one version does not carry to the next, so the evaluation set has to be pinned and re-run on every model or wording change.</li>
+        <li><strong>The tail.</strong> The 99th percentile was 5.5 s. With a deadline and fail-open, 1.2 to 1.6% of requests would pass unchecked, two of the 36 harm probes among them. Failing closed refuses them instead; neither is comfortable.</li>
+      </ul>
+      <p>
+        A decision model in the gate also becomes a target: published work shows its answer can be shifted
+        through text the attacker controls, and I did not test adaptive attacks. I treat it as a cheap filter
+        in front of controls on what tools may do, not as the only control on consequential actions.
+      </p>
+
+      <div class="note-links">
+        <span>Manuscript in preparation</span>
+      </div>
+    </article>
+
+
+    <article class="note" id="gateway-allocator">
+      <p class="note-kicker">10 · Industry · 2026 · Systems performance</p>
+      <h2>Where an LLM gateway's CPU goes: one allocator lock and a pure-Python encoder</h2>
+      <p class="note-question">A gateway adds a few milliseconds to a single request. Why does a Python LLM gateway saturate long before the models behind it?</p>
+
+      <h3>What I did</h3>
+      <ul>
+        <li>Load-tested an open-source Python LLM gateway with an <strong>open-loop</strong> generator, which keeps sending at a fixed rate when the system slows, unlike a closed-loop test that slows with it. The model was a mock that answers after two seconds.</li>
+        <li>Drove one worker pod at fixed rates with prompts from 30 bytes to 512 KiB, full tracing on, and sampled the workers with <strong>py-spy</strong> to attribute CPU.</li>
+        <li>Timed one token count of a 512 KiB prompt with one, two and four threads counting at once, under the container image's default allocator and with jemalloc or mimalloc preloaded.</li>
+      </ul>
+
+      <h3>What I found</h3>
+      <ul>
+        <li><strong>Tracing took 41% of a worker's CPU</strong>: 33% encoding spans and 8% building them. The image had no compiled Protocol Buffers backend, so every span was serialised in pure Python, holding the interpreter lock in the same process as the event loop.</li>
+        <li><strong>The musl allocator serialises threads.</strong> One count cost 49 ms alone, 140 ms each with two threads and 393 ms each with four. Two separate processes showed no slowdown, which points to a lock inside the process, not a CPU shortage. jemalloc removed it (34, 37 and 57 ms). mimalloc did too, but held on to freed memory and the pod hit its memory limit twice.</li>
+        <li>Realistic model definitions add cost a bare mock hides: declaring a context window makes the gateway count every prompt's tokens before routing, which raised CPU per 512 KiB request from 73 to 244 ms.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Load</th><th class="num">CPU per request</th><th class="num">Added p95 latency</th></tr></thead>
+          <tbody>
+            <tr><td>30 B prompts, 40 req/s</td><td class="num">54 → 22 ms</td><td class="num">2,266 → 82 ms</td></tr>
+            <tr><td>10 KiB prompts, 40 req/s</td><td class="num">56 → 22 ms</td><td class="num">2,166 → 42 ms</td></tr>
+            <tr><td>100 KiB prompts, 25 req/s</td><td class="num">78 → 32 ms</td><td class="num">1,573 → 40 ms</td></tr>
+            <tr><td>512 KiB prompts, 8 req/s</td><td class="num">208 → 80 ms</td><td class="num">1,004 → 93 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Preloading jemalloc and building the compiled encoder into the image cut CPU per request by
+        <strong>57 to 61%</strong> at every load and lowered peak memory by 300 to 500 MiB, with no change to
+        gateway code or to what is traced.
+      </p>
+      <p>
+        The open-loop ramp also exposed failures a closed-loop test would have hidden: strict health checks
+        removing pods that were busy doing their job, autoscaling on completed requests scaling down exactly
+        when completions stalled, and timeouts in a dependency reported to callers as authentication errors.
+        Fixing those, and shedding load with a fast, retryable rejection, roughly tripled the sustained
+        request rate.
+      </p>
+
+      <h3>Lesson and limits</h3>
+      <p>
+        Asynchronous trace export keeps tracing off the request path only when the exporter has a core of its
+        own. Inside one Python process, background work is paid for by the next request in the queue. The
+        model was a mock with a fixed reply time, prompts were repeated English text, and glibc-based images,
+        whose allocator already uses per-thread arenas, were not tested.
+      </p>
+
+      <div class="note-links">
+        <span>Manuscript in preparation</span>
+      </div>
+    </article>
+
 
     <p class="notes-foot"><a href="index.html#research">← Back to research</a></p>
 

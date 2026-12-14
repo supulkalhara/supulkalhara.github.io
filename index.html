@@ -616,6 +616,42 @@
           </div>
         </div>
 
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">10</span><h3>Choosing default-on guardrails</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Which guardrails can run on every LLM request without blocking valid work? Across 25 configurations, one keyword category caught as many injections as four and blocked 1 legitimate request in 403 instead of 9. The same test sets later proved unable to certify a default.</p>
+            <ul class="stack-tags"><li class="is-key">Industry</li><li>2026</li><li>Base rates</li><li>Prompt injection</li></ul>
+            <a class="note-link" href="research.html#default-on-guardrails">Read the note →</a>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">11</span><h3>Guardrails on replayed agent traffic</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Replaying two months of production agent traffic through keyword and pattern guardrails, against a mocked model: 3.1% of requests would have been rejected, all but one wrongly, mostly by matches inside tool output and the agent's own reasoning.</p>
+            <ul class="stack-tags"><li class="is-key">Industry</li><li>2026</li><li>Replay evaluation</li><li>False positives</li></ul>
+            <a class="note-link" href="research.html#guardrail-replay">Read the note →</a>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">12</span><h3>A classifier in place of keyword guardrails</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">A hosted decision-scoring model caught 91% of direct jailbreaks against 19%, with 3 false flags in 5,000 production messages against 47. What stopped enforcement was not the classifier: the agent's own approval notice reads as an indirect attack.</p>
+            <ul class="stack-tags"><li class="is-key">Industry</li><li>2026</li><li>Prompt injection</li><li>Latency</li></ul>
+            <a class="note-link" href="research.html#decision-classifier">Read the note →</a>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">13</span><h3>Allocator contention in an LLM gateway</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Why does a Python gateway saturate long before its models? Tracing took 41% of CPU, and a musl allocator lock made four concurrent token counts cost 393 ms each against 49 ms alone. Preloading jemalloc and a compiled trace encoder cut CPU per request by 57 to 61%.</p>
+            <ul class="stack-tags"><li class="is-key">Industry</li><li>2026</li><li>jemalloc</li><li>py-spy</li></ul>
+            <a class="note-link" href="research.html#gateway-allocator">Read the note →</a>
+          </div>
+        </div>
+
       </div>
 
     </div>
