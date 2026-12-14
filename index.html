@@ -5,15 +5,15 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Supul Pushpakumara, AI Platform Engineer</title>
-  <meta content="AI platform engineer building production LLM infrastructure: AI gateways, intelligent routing, self-hosted GPU serving, sovereign deployment, KServe model serving and LLM observability on OpenTelemetry and Langfuse." name="description">
-  <meta content="AI Platform Engineer, LLMOps, MLOps, AI Gateway, LiteLLM, vLLM, KServe, Sovereign AI, GPU serving, OpenTelemetry, Langfuse, Kubernetes, AKS" name="keywords">
+  <title>Supul Pushpakumara, ML Systems Research and AI Platforms</title>
+  <meta content="Supul Pushpakumara researches and builds ML systems for LLM serving: routing and scheduling inference across APIs and self-hosted GPUs, sovereign deployment, agent security, and document AI for low-resource languages. Senior Data Scientist at IFS R&amp;D." name="description">
+  <meta content="ML systems research, LLM inference routing, LLM serving, AI Platform Engineer, LLMOps, MLOps, AI Gateway, LiteLLM, vLLM, KServe, Sovereign AI, GPU serving, OpenTelemetry, Langfuse, Kubernetes, AKS" name="keywords">
   <meta name="author" content="Supul Pushpakumara">
   <meta name="theme-color" content="#050508">
 
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Supul Pushpakumara, AI Platform Engineer">
-  <meta property="og:description" content="Building the AI gateway, GPU serving and observability layer behind production LLM services.">
+  <meta property="og:title" content="Supul Pushpakumara, ML Systems Research and AI Platforms">
+  <meta property="og:description" content="Research and engineering on LLM serving: routing, GPU scheduling, sovereign AI, agent security and Sinhala document AI.">
   <meta property="og:url" content="https://supulkalhara.github.io/">
 
   <!-- Favicons -->
@@ -69,12 +69,12 @@
 
           <h1><a href="index.html">Supul Pushpakumara</a></h1>
 
-          <h2>AI Platform Engineer<span>LLMOps</span>Sovereign AI</h2>
+          <h2>ML Systems<span>LLM Serving</span>Sovereign AI</h2>
 
           <p class="hero-statement">
-            I own the gateway and serving layer behind production LLM services: multi-provider
-            routing, self-hosted models on GPU, air-gapped deployment, and the
-            <em>observability</em> that makes all of it operable.
+            I research and build the layer between models and products: routing, GPU serving and
+            observability for production LLM services. My open question is how to route and schedule
+            inference across APIs and <em>self-hosted GPUs</em> when capacity is fixed and demand is not.
           </p>
 
           <ul class="hero-impact">
@@ -97,8 +97,11 @@
           <div class="hero-actions">
             <a href="#contact" class="btn btn-primary nav-link">
               <span>Get in touch</span> <svg class="ic ic-arrow-right" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </a>
-            <a href="https://github.com/supulkalhara/cv/raw/main/Supul%20Pushpakumara%20-%20CV%202026.pdf" class="btn btn-ghost">
+          </a>
+          <a href="#research" class="btn btn-ghost nav-link">
+            <span>Research</span> <svg class="ic ic-arrow-down" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+          </a>
+            <a href="assets/cv/Supul-Pushpakumara-CV.pdf" class="btn btn-ghost">
               <svg class="ic ic-download" aria-hidden="true"><use href="#i-download"></use></svg> <span>Download CV</span>
             </a>
           </div>
@@ -208,9 +211,9 @@
         <ul>
           <li><a class="nav-link active" href="#header" aria-current="page">Home</a></li>
           <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#research">Research</a></li>
           <li><a class="nav-link" href="#experience">Experience</a></li>
           <li><a class="nav-link" href="#skills">Stack</a></li>
-          <li><a class="nav-link" href="#research">Research</a></li>
           <li><a class="nav-link" href="#projects">Projects</a></li>
           <li><a class="nav-link" href="#background">Background</a></li>
           <li><a class="nav-link" href="#contact">Contact</a></li>
@@ -251,8 +254,8 @@
             <div><dt>Company</dt><dd>IFS R&amp;D International</dd></div>
             <div><dt>Since</dt><dd>June 2024</dd></div>
             <div><dt>Base</dt><dd>Sri Lanka, open to relocation</dd></div>
-            <div><dt>Focus</dt><dd>AI gateway · Sovereign AI · LLMOps</dd></div>
-            <div><dt>Education</dt><dd>BSc Eng (Hons), University of Moratuwa</dd></div>
+            <div><dt>Research</dt><dd>LLM serving &amp; routing · Sovereign AI</dd></div>
+            <div><dt>Education</dt><dd>BScEng (Hons) CSE, First Class, University of Moratuwa</dd></div>
           </dl>
         </aside>
 
@@ -274,8 +277,10 @@
 
           <p>
             I came to it from the research side, working on document understanding for a
-            low-resource language, and moved toward the part of the problem that decides whether
-            any of it reaches users.
+            low-resource language, and moved toward the part of the problem that decides whether any of it reaches users.
+              I still work like a researcher: every change starts as a question and a benchmark
+              against the alternatives, and the result gets written down, including when the first
+              idea was wrong.
           </p>
 
           <blockquote class="pull-quote">
@@ -390,12 +395,208 @@
     </div>
   </section><!-- End About -->
 
+  <!-- ======= Research ======= -->
+  <section id="research" class="research" aria-label="Research">
+    <div class="container">
+
+      <div class="section-title">
+        <h2><span class="section-index">02</span> Research</h2>
+        <p>Questions from production, tested like research</p>
+      </div>
+
+      <p class="section-lede">
+        My research sits where models meet limited infrastructure. The questions come from running
+        production LLM systems, and the method is the same each time: state the question, benchmark
+        the alternatives against a baseline, and write down what held up and what did not.
+      </p>
+
+      <h3 class="writing-title">Research interests</h3>
+      <div class="stack research-block">
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">01</span><h3>LLM inference routing &amp; scheduling</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">How should LLM requests be routed and scheduled across commercial APIs and self-hosted GPUs when capacity is fixed and demand is not?</p>
+            <ul class="stack-tags"><li class="is-key">Throughput-aware routing</li><li class="is-key">Queueing under fixed capacity</li><li>Semantic routing</li><li>Latency-aware routing</li><li>vLLM</li></ul>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">02</span><h3>Efficient &amp; sovereign AI</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">What does it take to run modern models in-tenant, on limited local GPUs, for data that is not allowed to leave its jurisdiction?</p>
+            <ul class="stack-tags"><li class="is-key">Self-hosted open weights</li><li class="is-key">GPU utilisation</li><li>Air-gapped topologies</li><li>Cost per token</li><li>On-device inference</li></ul>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">03</span><h3>Security &amp; observability of agent systems</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Which attacks actually matter when agents call tools and other agents, and what has to be on the trace to reconstruct why a decision was made?</p>
+            <ul class="stack-tags"><li class="is-key">Tool poisoning</li><li class="is-key">Confused deputy</li><li>Topology attacks</li><li>OpenTelemetry GenAI conventions</li><li>Human-in-the-loop approval</li></ul>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">04</span><h3>Document AI for low-resource languages</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">How far can language-independent document understanding go for a language with almost no public benchmarks?</p>
+            <ul class="stack-tags"><li class="is-key">Sinhala OCR</li><li class="is-key">Form understanding</li><li>LiLT + XLM-R</li><li>TrOCR-style models</li><li>Benchmarks</li></ul>
+          </div>
+        </div>
+
+      </div>
+
+      <h3 class="writing-title research-gap">Publication</h3>
+      <div class="paper">
+
+        <div class="paper-lead">
+          <p class="paper-kicker">Preprint · Research Square · under review</p>
+          <h3>SinFUND &amp; SinOCR</h3>
+          <p class="paper-sub">
+            Benchmarks for Sinhala handwritten OCR and template-free form understanding
+          </p>
+            <p class="paper-authors">
+              K. Gunathilaka, D. Hewagama, <strong>S. Pushpakumara</strong>, T. D. Ambegoda
+              <span>University of Moratuwa · DOI 10.21203/rs.3.rs-6976719/v1</span>
+            </p>
+
+          <p class="paper-body">
+            Sinhala is spoken by more than 20 million people and had effectively no public
+            benchmarks for document understanding. Without data there is no evaluation, and
+            without evaluation there is no progress, so the contribution here is the dataset
+            itself, together with baselines for OCR and for form understanding built on multilingual
+              language models. My part was the system architecture, the proof-of-concept models for the
+              OCR and form-understanding stages, integrating them into one automated pipeline, and the
+              apps the team used to evaluate it on real forms.
+          </p>
+
+          <div class="paper-facts">
+            <div>
+              <span class="fact-value">100</span>
+              <span class="fact-label">annotated forms<i>SinFUND: bounding boxes, transcriptions, semantic labels</i></span>
+            </div>
+            <div>
+              <span class="fact-value">100k</span>
+                <span class="fact-label">printed-text images<i>SinOCR: 200 fonts, plus 1,135 handwritten</i></span>
+            </div>
+            <div>
+              <span class="fact-value">0.53</span>
+                <span class="fact-label">handwritten CER<i>against 0.75 for Google Cloud Vision</i></span>
+            </div>
+          </div>
+
+          <ul class="paper-tags">
+            <li>OCR</li><li>Token classification</li><li>Relation extraction</li>
+            <li>LiLT + XLM-R</li><li>TrOCR-style OCR</li><li>PyTorch</li>
+          </ul>
+
+          <div class="paper-meta">
+            <span><svg class="ic ic-badge" aria-hidden="true"><use href="#i-badge"></use></svg> Supervisor: Dr. Thanuja Ambegoda</span>
+            <span><svg class="ic ic-calendar" aria-hidden="true"><use href="#i-calendar"></use></svg> July 2023 to January 2024</span>
+              <span>Final-year Research and Development Project, A+</span>
+          </div>
+
+          <a href="https://www.researchsquare.com/article/rs-6976719/v1" class="btn btn-primary" target="_blank" rel="noopener">
+            <span>Read the paper</span> <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
+        </div>
+
+        <div class="paper-visuals">
+          <figure class="plate plate-doc">
+            <img src="assets/img/opt/sinfund-annotation.png" width="371" height="542" loading="lazy" decoding="async"
+                 alt="A Sinhala form from the SinFUND dataset with coloured bounding boxes drawn around each field and its transcription">
+            <figcaption><span>01</span> Annotated form, entity boxes and transcriptions</figcaption>
+          </figure>
+
+          <div class="plate-note">
+            <h4>What is in the data</h4>
+            <p>
+              Every field is boxed, transcribed and given a semantic label, so a model can be
+              evaluated on document <em>structure</em> as well as on text recognition.
+            </p>
+            <p>
+              Both datasets were annotated end to end, including the tooling and the box-merging
+              workflow used to produce them.
+            </p>
+          </div>
+
+          <figure class="plate plate-tool">
+            <img src="assets/img/opt/sinfund-tool.jpg" width="1000" height="476" loading="lazy" decoding="async"
+                 alt="The annotation tool used to label the dataset, showing a scanned form beside a list of content-text entries with type and named-entity-label controls">
+            <figcaption><span>02</span> Annotation pipeline, labelling and box merging</figcaption>
+          </figure>
+        </div>
+
+      </div>
+
+      <h3 class="writing-title research-gap">Studies and evaluations</h3>
+      <p class="section-lede">
+        I follow new models, serving engines and agent tooling closely, and test the promising ones
+        against a baseline before anything reaches production. Each entry is a question, a method
+        and what I found.
+      </p>
+      <div class="stack research-block">
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">01</span><h3>Throughput-aware workload routing</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">When should a repeated request type move from a commercial API to self-hosted GPUs? My first design promoted request types once their output was good enough. It did not hold up: with fixed GPU capacity, queue depth decided both cost and latency. I redesigned the routing signal around throughput and benchmarked it against embedding-based semantic routing and latency-aware routing.</p>
+            <ul class="stack-tags"><li class="is-key">Prototype</li><li>IFS · 2026</li><li>vLLM semantic router</li><li>LiteLLM auto-router</li></ul>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">02</span><h3>AI gateway benchmark</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Four AI gateways, LiteLLM, Bifrost, APISIX and Azure APIM, compared on performance, cost, observability and operability. LiteLLM now routes production traffic across eight or more providers, and I sent an upstream patch adding Elastic Common Schema logging.</p>
+            <ul class="stack-tags"><li class="is-key">In production</li><li>IFS · 2025</li><li>LiteLLM PR #29689</li></ul>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">03</span><h3>Serving engines and inference platforms</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Piloting vLLM, with continuous batching and PagedAttention, on GPU node pools against the current serving setup, and comparing managed inference platforms with in-cluster GPUs on cost per token, cold-start latency and data residency.</p>
+            <ul class="stack-tags"><li class="is-key">In progress</li><li>IFS · 2026</li><li>vLLM</li><li>Qwen3</li><li>gpt-oss</li></ul>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">04</span><h3>Threat models for agent-to-tool traffic</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Which attacks matter when agents call tools and other agents? I mapped three, tool poisoning, the multi-agent confused deputy and topology attacks, onto the stages of a governance gateway, built it as AgentOps and wrote up the analysis.</p>
+            <ul class="stack-tags"><li class="is-key">Open source</li><li>2026</li><li>AgentOps</li><li>Medium essay</li></ul>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">05</span><h3>Privacy-preserving LLM extraction</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">Can a cloud LLM read bank statements without seeing personal data? LidLens.ai anonymises every prompt and response with LLM Guard before Groq sees it, and falls back to a local Ollama model when the API fails.</p>
+            <ul class="stack-tags"><li class="is-key">Open source</li><li>2025 to 2026</li><li>LidLens.ai</li><li>LLM Guard</li></ul>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-key"><span class="stack-num">06</span><h3>On-device speech pipeline profiling</h3></div>
+          <div class="stack-val">
+            <p class="stack-note">How cheap can always-on speech capture be on a laptop? Profiling a Go recorder running Silero VAD and whisper.cpp cut steady-state CPU from 24.8% to 2.5% on a MacBook Pro M4.</p>
+            <ul class="stack-tags"><li class="is-key">Personal</li><li>2026</li><li>whisper.cpp</li><li>Silero VAD</li></ul>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section><!-- End Research -->
+
   <!-- ======= Experience ======= -->
   <section id="experience" class="experience" aria-label="Experience">
     <div class="container">
 
       <div class="section-title">
-        <h2><span class="section-index">02</span> Experience</h2>
+        <h2><span class="section-index">03</span> Experience</h2>
         <p>What I've actually built</p>
       </div>
 
@@ -621,7 +822,7 @@
     <div class="container">
 
       <div class="section-title">
-        <h2><span class="section-index">03</span> Stack</h2>
+        <h2><span class="section-index">04</span> Stack</h2>
         <p>What I reach for, and why</p>
       </div>
 
@@ -743,92 +944,6 @@
     </div>
   </section><!-- End Stack -->
 
-  <!-- ======= Research ======= -->
-  <section id="research" class="research" aria-label="Research">
-    <div class="container">
-
-      <div class="section-title">
-        <h2><span class="section-index">04</span> Research</h2>
-        <p>AI for a language the field skipped</p>
-      </div>
-
-      <div class="paper">
-
-        <div class="paper-lead">
-          <p class="paper-kicker">Published research · Research Square</p>
-          <h3>SinFUND &amp; SinOCR</h3>
-          <p class="paper-sub">
-            Benchmarks for Sinhala handwritten OCR and template-free form understanding
-          </p>
-
-          <p class="paper-body">
-            Sinhala is spoken by more than 20 million people and had effectively no public
-            benchmarks for document understanding. Without data there is no evaluation, and
-            without evaluation there is no progress, so the contribution here is the dataset
-            itself, together with state-of-the-art results from language-independent document
-            understanding using multilingual language models.
-          </p>
-
-          <div class="paper-facts">
-            <div>
-              <span class="fact-value">100</span>
-              <span class="fact-label">annotated forms<i>SinFUND: bounding boxes, transcriptions, semantic labels</i></span>
-            </div>
-            <div>
-              <span class="fact-value">100k</span>
-              <span class="fact-label">handwriting images<i>SinOCR: recognition training set</i></span>
-            </div>
-            <div>
-              <span class="fact-value">200</span>
-              <span class="fact-label">Sinhala fonts<i>typographic coverage across the corpus</i></span>
-            </div>
-          </div>
-
-          <ul class="paper-tags">
-            <li>OCR</li><li>Token classification</li><li>Relation extraction</li>
-            <li>Multilingual LMs</li><li>PyTorch</li><li>Transformers</li>
-          </ul>
-
-          <div class="paper-meta">
-            <span><svg class="ic ic-badge" aria-hidden="true"><use href="#i-badge"></use></svg> Supervisor: Dr. Thanuja Ambegoda</span>
-            <span><svg class="ic ic-calendar" aria-hidden="true"><use href="#i-calendar"></use></svg> July 2023 to January 2024</span>
-          </div>
-
-          <a href="https://www.researchsquare.com/article/rs-6976719/v1" class="btn btn-primary" target="_blank" rel="noopener">
-            <span>Read the paper</span> <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
-          </a>
-        </div>
-
-        <div class="paper-visuals">
-          <figure class="plate plate-doc">
-            <img src="assets/img/opt/sinfund-annotation.png" width="371" height="542" loading="lazy" decoding="async"
-                 alt="A Sinhala form from the SinFUND dataset with coloured bounding boxes drawn around each field and its transcription">
-            <figcaption><span>01</span> Annotated form, entity boxes and transcriptions</figcaption>
-          </figure>
-
-          <div class="plate-note">
-            <h4>What is in the data</h4>
-            <p>
-              Every field is boxed, transcribed and given a semantic label, so a model can be
-              evaluated on document <em>structure</em> as well as on text recognition.
-            </p>
-            <p>
-              Both datasets were annotated end to end, including the tooling and the box-merging
-              workflow used to produce them.
-            </p>
-          </div>
-
-          <figure class="plate plate-tool">
-            <img src="assets/img/opt/sinfund-tool.jpg" width="1000" height="476" loading="lazy" decoding="async"
-                 alt="The annotation tool used to label the dataset, showing a scanned form beside a list of content-text entries with type and named-entity-label controls">
-            <figcaption><span>02</span> Annotation pipeline, labelling and box merging</figcaption>
-          </figure>
-        </div>
-
-      </div>
-
-    </div>
-  </section><!-- End Research -->
 
   <!-- ======= Projects ======= -->
   <section id="projects" class="projects" aria-label="Projects and writing">
@@ -875,9 +990,8 @@
               <h4>I Built a Privacy-First AI Finance Dashboard That Reads My Bank Statements So I Don't Have To</h4>
               <p class="post-desc">
                 Every personal finance app wants your bank credentials, and none of them support
-                Sri Lankan banks anyway. How Ollama, Groq, ChromaDB, Prefect and Next.js came
-                together into a dashboard where not a single byte of raw financial data leaves the
-                machine.
+                Sri Lankan banks anyway. How Groq, LLM Guard, Ollama, ChromaDB, Prefect and Next.js came together into a dashboard
+                that anonymises personal data before any text reaches a cloud model.
               </p>
               <p class="post-link">Read on Medium <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></p>
             </div>
@@ -907,16 +1021,16 @@
         <article class="case case-feature">
           <div class="case-head">
             <p class="case-kicker">Agentic AI · Security</p>
-            <h3>AetherWall</h3>
-            <p class="case-sub">A security gateway for agent-to-agent and agent-to-MCP traffic</p>
+            <h3>AgentOps</h3>
+            <p class="case-sub">A governance gateway for agent-to-agent and agent-to-tool traffic, formerly AetherWall</p>
             <ul class="case-stack">
-              <li>FastAPI</li><li>LangGraph</li><li>LiteLLM</li><li>LLM Guard</li>
-              <li>Qdrant</li><li>APISIX</li><li>MCP</li><li>OpenTelemetry</li>
+              <li>FastAPI</li><li>LangGraph</li><li>LLM Guard</li><li>Human approvals</li>
+              <li>Qdrant</li><li>APISIX</li><li>pytest</li><li>mypy</li>
             </ul>
             <p class="case-links">
-              <a href="https://github.com/supulkalhara/aether" target="_blank" rel="noopener">
+              <a href="https://github.com/supulkalhara/agent-ops" target="_blank" rel="noopener">
                 <svg class="ic ic-github" aria-hidden="true"><use href="#i-github"></use></svg>
-                supulkalhara/aether
+                supulkalhara/agent-ops
                 <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
               </a>
             </p>
@@ -945,11 +1059,12 @@
               <div>
                 <dt>Approach</dt>
                 <dd>
-                  A four-stage pipeline in front of every call: policy pre-check against declarative
-                  allow-lists in <code>aether.yaml</code>, stateless verification through LLM Guard
-                  for PII, toxicity and prompt injection, a LangGraph validation council that
-                  structurally separates reviewers from the primary agent, and policy-based routing
-                  out through APISIX and LiteLLM with a Qdrant audit memory.
+                  A five-phase pipeline in front of every call: a governance gate (token auth, kill switch,
+                destination and tool allow-lists, rate limits, spend caps), verification through LLM Guard
+                for PII, toxicity and prompt injection, a LangGraph council that keeps reviewers
+                structurally separate from the primary agent (rule-based risk, context and arbiter nodes
+                today, LLM reviewers planned), a human-approval queue for escalations, and routing out
+                through APISIX. Every decision lands in a Qdrant audit trail.
                 </dd>
               </div>
               <div>
@@ -957,8 +1072,8 @@
                 <dd>
                   Ports and adapters: the domain layer holds the gateway orchestrator and its
                   Pydantic models with no framework imports, while routing, validation and
-                  verification are interfaces the infrastructure implements. OpenTelemetry emits a
-                  span per decision, so a refusal can be reconstructed after the fact.
+                  verification are interfaces the infrastructure implements. Every decision is written to the audit trail, so a refusal can be reconstructed after the
+                fact. 124 tests, with ruff, mypy and pytest in CI.
                 </dd>
               </div>
             </dl>
@@ -970,11 +1085,11 @@
               <span class="dgm-cap-meta">policy · verify · validate · route</span>
             </figcaption>
             <svg class="dgm" viewBox="0 0 900 340" role="img" aria-labelledby="awT awD" preserveAspectRatio="xMidYMid meet">
-              <title id="awT">AetherWall request path</title>
-              <desc id="awD">An external agent calls through the APISIX edge router into the AetherWall gateway, which runs a policy pre-check, an LLM Guard verification pass, a LangGraph validation council and LiteLLM routing before reaching internal services and MCP servers. A Qdrant store holds audit memory.</desc>
+              <title id="awT">AgentOps request path</title>
+              <desc id="awD">An external agent calls through the APISIX edge router into the AgentOps gateway, which runs a governance gate, an LLM Guard verification pass, a LangGraph council and a human-approval queue, then routes through APISIX to internal services and tools. A Qdrant store holds the audit trail.</desc>
 
               <rect class="dgm-boundary" x="368" y="16" width="308" height="308" rx="10" />
-              <text class="dgm-micro dgm-start" x="382" y="8">AETHERWALL GATEWAY</text>
+              <text class="dgm-micro dgm-start" x="382" y="8">AGENTOPS GATEWAY</text>
 
               <g class="dgm-edges" fill="none">
                 <path class="dgm-edge" d="M148 169H188" />
@@ -1010,7 +1125,7 @@
               <g class="dgm-node dgm-node-primary">
                 <rect x="388" y="48" width="268" height="52" rx="6" />
                 <text class="dgm-label" x="522" y="70">01 · POLICY</text>
-                <text class="dgm-micro" x="522" y="87">ALLOW-LIST · MANIFEST HASH</text>
+                <text class="dgm-micro" x="522" y="87">AUTH · ALLOW-LISTS · BUDGETS</text>
               </g>
               <g class="dgm-node dgm-node-primary">
                 <rect x="388" y="116" width="268" height="52" rx="6" />
@@ -1025,7 +1140,7 @@
               <g class="dgm-node dgm-node-primary">
                 <rect x="388" y="252" width="268" height="52" rx="6" />
                 <text class="dgm-label" x="522" y="274">04 · ROUTE</text>
-                <text class="dgm-micro" x="522" y="291">APISIX + LITELLM</text>
+                <text class="dgm-micro" x="522" y="291">APISIX · APPROVALS</text>
               </g>
 
               <g class="dgm-node dgm-node-plane">
@@ -1047,7 +1162,7 @@
           <div class="case-head">
             <p class="case-kicker">AI pipeline · Privacy engineering</p>
             <h3>LidLens.ai</h3>
-            <p class="case-sub">Reading your bank statements without sending them anywhere</p>
+            <p class="case-sub">Reading bank statements without handing personal data to the cloud model</p>
             <ul class="case-stack">
               <li>Prefect</li><li>Ollama</li><li>Groq</li><li>LLM Guard</li>
               <li>ChromaDB</li><li>Next.js</li><li>Kubernetes</li><li>Crossplane</li>
@@ -1075,10 +1190,10 @@
               <div>
                 <dt>Approach</dt>
                 <dd>
-                  A five-stage Prefect flow triggered by a directory watcher: decrypt the PDF,
-                  extract locally with Ollama at temperature zero for determinism, anonymise
-                  through LLM Guard, refine and categorise on Groq, then index into ChromaDB so
-                  past categorisations teach new ones by few-shot retrieval.
+                  A five-stage Prefect flow triggered by a directory watcher: unlock the PDF, extract
+                transactions on Groq with LLM Guard anonymising every prompt and response (a local Ollama
+                model takes over if the API fails), validate, convert, then index into ChromaDB for
+                retrieval.
                 </dd>
               </div>
               <div>
@@ -1086,15 +1201,15 @@
                 <dd>
                   A Next.js dashboard with per-category budgets, spend trends and a financial
                   health score, backed by a pipeline where every run is a Prefect flow with
-                  per-task duration, logs and error traces. No raw financial data leaves the
-                  device.
+                  per-task duration, logs and error traces. Personal data is anonymised before any text
+                reaches the cloud model.
                 </dd>
               </div>
               <div>
                 <dt>Deployment</dt>
                 <dd>
                   Two targets from one codebase: an all-in-one supervisord container for a laptop,
-                  and a Kubernetes sidecar deployment with zero-trust NetworkPolicy and
+                  and a Kubernetes sidecar deployment with an ingress-restricting NetworkPolicy and
                   Crossplane-managed infrastructure.
                 </dd>
               </div>
@@ -1108,7 +1223,7 @@
             </figcaption>
             <svg class="dgm" viewBox="0 0 900 380" role="img" aria-labelledby="llT llD" preserveAspectRatio="xMidYMid meet">
               <title id="llT">LidLens extraction pipeline and privacy boundary</title>
-              <desc id="llD">A locked PDF is picked up from a watch directory and processed inside a local privacy boundary: decrypted with pikepdf, extracted by a local Ollama model, then anonymised by LLM Guard. Only sanitised text leaves the boundary, to be refined on Groq, indexed into ChromaDB and surfaced in a Next.js dashboard. The whole flow is orchestrated by Prefect.</desc>
+              <desc id="llD">A locked PDF is picked up from a watch directory and processed inside a local privacy boundary: decrypted with pikepdf, split into page chunks and anonymised by LLM Guard. Only sanitised text leaves the boundary, to be extracted on Groq with a local Ollama fallback, indexed into ChromaDB and surfaced in a Next.js dashboard. The whole flow is orchestrated by Prefect.</desc>
 
               <rect class="dgm-boundary dgm-boundary-accent" x="168" y="20" width="376" height="316" rx="10" />
               <text class="dgm-micro dgm-start dgm-accent" x="182" y="12">PRIVACY BOUNDARY · LOCAL ONLY</text>
@@ -1146,25 +1261,25 @@
               </g>
               <g class="dgm-node dgm-node-primary">
                 <rect x="188" y="132" width="336" height="56" rx="6" />
-                <text class="dgm-label" x="356" y="156">02 · EXTRACT</text>
-                <text class="dgm-micro" x="356" y="173">OLLAMA · LOCAL · TEMP 0</text>
+                <text class="dgm-label" x="356" y="156">02 · CHUNK</text>
+                <text class="dgm-micro" x="356" y="173">PAGE TEXT · MICRO-CHUNKS</text>
               </g>
               <g class="dgm-node dgm-node-primary">
                 <rect x="188" y="212" width="336" height="56" rx="6" />
                 <text class="dgm-label" x="356" y="236">03 · ANONYMISE</text>
-                <text class="dgm-micro" x="356" y="253">LLM GUARD</text>
+                <text class="dgm-micro" x="356" y="253">LLM GUARD · PII</text>
               </g>
-              <text class="dgm-micro" x="356" y="312">RAW STATEMENTS NEVER LEAVE THIS BOX</text>
+              <text class="dgm-micro" x="356" y="312">RAW PII NEVER LEAVES THIS BOX</text>
 
               <g class="dgm-node">
                 <rect x="596" y="52" width="296" height="56" rx="5" />
-                <text class="dgm-label" x="744" y="76">04 · REFINE</text>
-                <text class="dgm-micro" x="744" y="93">GROQ · CATEGORISATION</text>
+                <text class="dgm-label" x="744" y="76">04 · EXTRACT</text>
+                <text class="dgm-micro" x="744" y="93">GROQ · OLLAMA FALLBACK</text>
               </g>
               <g class="dgm-node">
                 <rect x="596" y="132" width="296" height="56" rx="5" />
                 <text class="dgm-label" x="744" y="156">05 · INDEX</text>
-                <text class="dgm-micro" x="744" y="173">CHROMADB · FEW-SHOT RAG</text>
+                <text class="dgm-micro" x="744" y="173">CHROMADB · RAG INDEX</text>
               </g>
               <g class="dgm-node dgm-node-plane">
                 <rect x="596" y="212" width="296" height="56" rx="5" />
@@ -1338,15 +1453,19 @@
             <article class="edu-item">
               <div class="edu-when">2020 to 2024</div>
               <div class="edu-what">
-                <h4>BSc Engineering (Hons), Computer Science</h4>
+                <h4>BSc Engineering (Hons), Computer Science and Engineering</h4>
                 <p class="edu-org">University of Moratuwa</p>
                 <p class="edu-note">
-                  First Class Honours, Data Science and ML Engineering stream, Department of
-                  Computer Science and Engineering. Where the SinFUND research started.
+                  First Class Honours, Data Science and Engineering stream. Dean's List in four of eight
+                semesters, and an A+ for the final-year Research and Development Project, where the
+                SinFUND research started. A+ in Data Structures and Algorithms and in Operating Systems;
+                A in Advanced Machine Learning, Natural Language Processing, Computer Vision and
+                Concurrent Programming.
                 </p>
                 <ul class="edu-facts">
                   <li><span>CGPA</span> 3.85 / 4.2</li>
                   <li><span>Class</span> First Class Honours</li>
+                <li><span>Dean's List</span> 4 of 8 semesters</li>
                 </ul>
               </div>
             </article>
@@ -1372,7 +1491,7 @@
             <li>
               <div class="comm-head"><span class="comm-org">Technical writing &amp; open source</span><span class="comm-year">2025 to Present</span></div>
               <p class="comm-role">Author and maintainer</p>
-              <p>Writing on agentic AI security and LLM gateway architecture. Maintainer of AetherWall and LidLens.ai.</p>
+              <p>Writing on agentic AI security and LLM gateway architecture. Maintainer of AgentOps (formerly AetherWall) and LidLens.ai.</p>
             </li>
             <li>
               <div class="comm-head"><span class="comm-org">Rotaract Club, University of Moratuwa</span><span class="comm-year">2020 to 2022</span></div>
@@ -1396,7 +1515,7 @@
 
           <h3 class="bg-heading">Open source</h3>
           <ul class="certs">
-            <li><a href="https://github.com/supulkalhara/aether" target="_blank" rel="noopener"><span class="cert-name">AetherWall</span><span class="cert-org">Maintainer</span></a></li>
+            <li><a href="https://github.com/supulkalhara/agent-ops" target="_blank" rel="noopener"><span class="cert-name">AgentOps (AetherWall)</span><span class="cert-org">Maintainer</span></a></li>
             <li><a href="https://github.com/supulkalhara/lidlens.ai" target="_blank" rel="noopener"><span class="cert-name">LidLens.ai</span><span class="cert-org">Maintainer</span></a></li>
             <li><a href="https://github.com/BerriAI/litellm/pull/29689" target="_blank" rel="noopener"><span class="cert-name">LiteLLM, ECS logging</span><span class="cert-org">Contributor</span></a></li>
           </ul>
@@ -1443,7 +1562,7 @@
             <span class="cta-val">medium.com/@supul9229kalhara</span>
             <svg class="ic ic-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
           </a>
-          <a class="cta-link" href="https://github.com/supulkalhara/cv/raw/main/Supul%20Pushpakumara%20-%20CV%202026.pdf">
+          <a class="cta-link" href="assets/cv/Supul-Pushpakumara-CV.pdf">
             <span class="cta-key">CV</span>
             <span class="cta-val">PDF, 2026</span>
             <svg class="ic ic-arrow-down" aria-hidden="true"><use href="#i-arrow-down"></use></svg>

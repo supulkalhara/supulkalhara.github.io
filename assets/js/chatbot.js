@@ -12,7 +12,7 @@
 
   var kb = {
     name: 'Supul Pushpakumara',
-    positioning: 'AI platform engineer working across LLMOps, sovereign AI and Kubernetes',
+    positioning: 'ML systems researcher and AI platform engineer working on LLM serving, sovereign AI and Kubernetes',
     company: 'IFS R&D International',
     role: 'Senior Data Scientist',
     since: 'June 2024',
@@ -22,9 +22,9 @@
     linkedin: 'https://www.linkedin.com/in/supul-pushpakumara',
     github: 'https://github.com/supulkalhara',
     medium: 'https://medium.com/@supul9229kalhara',
-    cv: 'https://github.com/supulkalhara/cv/raw/main/Supul%20Pushpakumara%20-%20CV%202026.pdf',
+    cv: 'assets/cv/Supul-Pushpakumara-CV.pdf',
     paper: 'https://www.researchsquare.com/article/rs-6976719/v1',
-    aether: 'https://github.com/supulkalhara/aether',
+    aether: 'https://github.com/supulkalhara/agent-ops',
     lidlens: 'https://github.com/supulkalhara/lidlens.ai',
     litellmPr: 'https://github.com/BerriAI/litellm/pull/29689',
     postAgent: 'https://medium.com/@supul9229kalhara/i-built-an-agent-security-gateway-here-are-the-three-threat-models-its-actually-for-39fb6d6c52a6',
@@ -132,17 +132,18 @@
       id: 'agentic',
       re: [/agent|langgraph|\bmcp\b|multi.?agent|aether|tool poison|confused deputy|guardrail|llm guard/],
       answer: function () {
-        return '**AetherWall** is his open-source security gateway for agent-to-agent and ' +
-          'agent-to-MCP traffic. Agents calling other agents is an unguarded east-west network: no ' +
+        return '**AgentOps** (formerly AetherWall) is his open-source governance gateway for ' +
+          'agent-to-agent and agent-to-tool traffic. Agents calling other agents is an unguarded east-west network: no ' +
           'identity, no payload inspection, no policy.\n\n' +
           'It is built against three specific threat models rather than general anxiety: **tool ' +
           'poisoning**, where instructions hide in an MCP tool description the model reads and the ' +
           'reviewer does not; the **confused deputy** in its multi-agent form; and **topology ' +
           'itself**, where agents coordinate covertly through channels no per-agent guardrail sees.\n\n' +
-          'Four stages: policy pre-check on declarative allow-lists, stateless verification through ' +
-          'LLM Guard, a LangGraph validation council that structurally separates reviewers from the ' +
-          'primary agent, then policy-based routing through APISIX and LiteLLM with a Qdrant audit ' +
-          'memory and an OpenTelemetry span per decision.\n\n' +
+          'Five phases: a governance gate (auth, kill switch, allow-lists, rate limits, spend caps), ' +
+          'verification through LLM Guard, a LangGraph council that keeps reviewers separate from the ' +
+          'primary agent (rule-based nodes today, LLM reviewers planned), a human-approval queue, and ' +
+          'routing through APISIX. Every decision lands in a Qdrant audit trail, and the code has 124 ' +
+          'tests in CI.\n\n' +
           '[Repository](' + kb.aether + ') · [Write-up on Medium](' + kb.postAgent + ')';
       }
     },
@@ -156,8 +157,8 @@
           'For.](' + kb.postAgent + ')**\nMay 2026. Tool poisoning, the multi-agent confused deputy, ' +
           'and topology as the attack surface, each mapped to a stage of the AetherWall pipeline.\n\n' +
           '**[I Built a Privacy-First AI Finance Dashboard That Reads My Bank Statements So I Don\'t ' +
-          'Have To](' + kb.postFinance + ')**\nMarch 2026. How Ollama, Groq, ChromaDB, Prefect and ' +
-          'Next.js came together without a byte of raw financial data leaving the machine.\n\n' +
+          'Have To](' + kb.postFinance + ')**\nMarch 2026. How Groq, LLM Guard, Ollama, ChromaDB, Prefect ' +
+          'and Next.js came together so personal data is anonymised before any text reaches a cloud model.\n\n' +
           'He also has an open pull request adding ECS structured logging to LiteLLM: ' +
           '[PR #29689](' + kb.litellmPr + ').';
       }
@@ -170,12 +171,11 @@
         return '**LidLens.ai** is a privacy-first AI finance platform. Every personal finance app ' +
           'wants your bank login, and none of them support Sri Lankan banks anyway, where statements ' +
           'arrive as password-protected PDFs with a different password scheme per card.\n\n' +
-          'It is a five-stage Prefect flow triggered by a directory watcher: decrypt the PDF, extract ' +
-          'locally with Ollama at temperature zero for determinism, anonymise through LLM Guard, ' +
-          'refine and categorise on Groq, then index into ChromaDB so past categorisations teach new ' +
-          'ones by few-shot retrieval. No raw financial data leaves the device.\n\n' +
+          'It is a five-stage Prefect flow triggered by a directory watcher: unlock the PDF, extract ' +
+          'transactions on Groq with LLM Guard anonymising every prompt and response (a local Ollama ' +
+          'model takes over if the API fails), validate, convert, then index into ChromaDB.\n\n' +
           'It ships two ways from one codebase: an all-in-one container for a laptop, and a ' +
-          'Kubernetes sidecar deployment with zero-trust NetworkPolicy and Crossplane-managed ' +
+          'Kubernetes sidecar deployment with an ingress-restricting NetworkPolicy and Crossplane-managed ' +
           'infrastructure.\n\n' +
           '[Repository](' + kb.lidlens + ') · [Write-up on Medium](' + kb.postFinance + ')';
       }
@@ -190,10 +190,12 @@
           'Sinhala is spoken by over 20 million people and had effectively no public benchmarks for ' +
           'document understanding, so the contribution is the data itself:\n\n' +
           '• **SinFUND**, 100 annotated Sinhala forms with bounding boxes, transcriptions and semantic labels\n' +
-          '• **SinOCR**, 100,000 handwriting images spanning 200 Sinhala fonts\n\n' +
-          'State-of-the-art results came from language-independent document understanding with ' +
-          'multilingual language models, covering OCR, token classification and relation extraction ' +
-          'in PyTorch and Transformers.\n\n[Read the paper](' + kb.paper + ')';
+          '• **SinOCR**, 100,000 printed-text images in 200 Sinhala fonts, plus 1,135 handwritten images\n\n' +
+          'Baselines cover OCR, where a TrOCR-style model reached a handwritten character error rate of ' +
+          '0.53 against 0.75 for Google Cloud Vision, and form understanding with LiLT and XLM-R.\n\n' +
+          'Supul designed the system architecture, built the proof-of-concept models for both stages and ' +
+          'integrated them into one pipeline. The paper is a preprint under review, with Supul as third ' +
+          'of four authors.\n\n[Read the paper](' + kb.paper + ')';
       }
     },
 
@@ -218,10 +220,10 @@
       re: [/project|built|build|side.?project|case stud|portfolio|open source|github|repo/],
       answer: function () {
         return 'What Supul has built outside the day job:\n\n' +
-          '**AetherWall**, an open-source security gateway for agent-to-agent and agent-to-MCP ' +
-          'traffic. FastAPI, LangGraph, LiteLLM, LLM Guard, Qdrant, APISIX and MCP.\n\n' +
+          '**AgentOps** (formerly AetherWall), an open-source governance gateway for agent traffic. ' +
+          'FastAPI, LangGraph, LLM Guard, Qdrant and APISIX, with 124 tests in CI.\n\n' +
           '**LidLens.ai**, a privacy-first AI finance platform. Five-stage Prefect pipeline with ' +
-          'local Ollama extraction, LLM Guard anonymisation, Groq refinement and ChromaDB RAG.\n\n' +
+          'LLM Guard anonymisation, Groq extraction with a local Ollama fallback, and a ChromaDB index.\n\n' +
           '**PACMAN**, a personal AI operating system with zero runtime dependencies where Markdown ' +
           'is the source of truth.\n\n' +
           '**Trading Intelligence**, multi-agent signal research that grades its own past calls and ' +
@@ -253,9 +255,10 @@
       id: 'education',
       re: [/education|universit|degree|stud(y|ied)|school|academic|cgpa|\bgpa\b|moratuwa|graduat|royal college/],
       answer: function () {
-        return '**BSc Engineering (Hons), Computer Science**\n' +
+        return '**BSc Engineering (Hons), Computer Science and Engineering**\n' +
           'University of Moratuwa, 2020 to 2024\n' +
-          'CGPA 3.85 / 4.2, First Class Honours, Data Science and ML Engineering stream.\n\n' +
+          'CGPA 3.85 / 4.2, First Class Honours, Data Science and Engineering stream. Dean\'s List in ' +
+          'four of eight semesters, and an A+ for the final-year research project.\n\n' +
           '**GCE Advanced Level, Physical Science**\n' +
           'Royal College, Colombo 07. Z-score 2.03 in Mathematics, Physics and Chemistry, and the ' +
           '2018 Class Prize.';
@@ -312,8 +315,8 @@
       re: [/\bwhy\b|hire|recruit|interview/, /strength|unique|different|stand out|best|good fit|should we|worth/],
       answer: function () {
         return 'What separates him from a pure MLOps engineer, or a pure researcher:\n\n' +
-          '**1.** He has shipped both ends: published research on low-resource language document ' +
-          'understanding, and the production infrastructure that serves models.\n\n' +
+          '**1.** He has shipped both ends: research on low-resource language document ' +
+          'understanding (a preprint under review), and the production infrastructure that serves models.\n\n' +
           '**2.** He works on the expensive problems. Self-hosted GPU serving, sovereign deployment ' +
           'and routing economics are where AI platform costs are actually decided.\n\n' +
           '**3.** He builds the observability before it is asked for, which is why mean time to ' +
@@ -355,7 +358,7 @@
           'He owns the AI gateway and MLOps layer behind more than ten AI services on AKS: ' +
           'multi-provider LLM routing, sovereign and air-gapped deployment, self-hosted GPU serving, ' +
           'and LLM observability on OpenTelemetry and Langfuse.\n\n' +
-          'He created AetherWall and LidLens.ai, co-authored the SinFUND and SinOCR Sinhala ' +
+          'He created AgentOps (formerly AetherWall) and LidLens.ai, co-authored the SinFUND and SinOCR Sinhala ' +
           'benchmarks, and graduated with First Class Honours from the University of Moratuwa.';
       }
     }

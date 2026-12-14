@@ -3015,3 +3015,21 @@ code {
   .dgm-label { font-size: 13px; }
   .dgm-micro { font-size: 10px; }
 }
+
+/* Research section: sub-blocks and author line */
+.research .research-gap { margin-top: 64px; }
+.research .research-block { margin-bottom: 8px; }
+.paper-authors {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 6px 0 22px;
+}
+.paper-authors strong { color: var(--color-text-primary); font-weight: 600; }
+.paper-authors span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--color-text-faint);
+}
