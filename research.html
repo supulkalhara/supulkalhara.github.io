@@ -148,25 +148,34 @@
 
       <h3>What I found</h3>
       <ul>
-        <li>The anonymisation layer is <strong>off in the shipped configuration</strong> (<code>pii_guard.enabled: false</code>).</li>
-        <li>It <strong>fails open</strong>. If LLM Guard is not installed, the pipeline logs a warning and carries on; if a scan throws an error, the original text is sent.</li>
+        <li>The anonymisation layer <strong>shipped switched off</strong> (<code>pii_guard.enabled: false</code>).</li>
+        <li>It <strong>failed open</strong>. If LLM Guard was not installed, the pipeline logged a warning and carried on; if a scan threw an error, the original text was sent.</li>
+        <li>The upload path for ad hoc documents called Groq directly, with <strong>no guard at all</strong>.</li>
         <li>Unlocked PDFs are written to a local folder, so decrypted statements sit on disk.</li>
         <li>Extracted transactions are indexed into ChromaDB for category learning, but extraction does not read that index back yet.</li>
       </ul>
       <p>
-        So the accurate answer today is that the design keeps personal data away from the cloud model only
-        when the guard is switched on and stays healthy. A privacy control that fails open is a convenience,
-        not a guarantee.
+        So the design kept personal data away from the cloud model only when someone switched the guard on
+        and it stayed healthy. A privacy control that fails open is a convenience, not a guarantee.
       </p>
 
-      <h3>Next</h3>
+      <h3>What I changed</h3>
+      <ul>
+        <li>The guard is now <strong>on by default and fails closed</strong>: a missing library, a dependency that fails to load, or a scan error stops the call instead of sending raw text. Fixing it turned up one more case: LLM Guard's spaCy dependency does not load on Python 3.14, which the old code would not have caught.</li>
+        <li>The upload path now anonymises the text and the file name before calling Groq.</li>
+        <li>Opting out is explicit, and tests cover each fail-closed path.</li>
+      </ul>
+
+      <h3>Still open</h3>
       <p>
-        Make the guard fail closed and on by default, decrypt in memory only, and add a test that inspects
-        every outbound request for unmasked card numbers and names.
+        Anonymisation is detection-based, so an identifier the detector does not recognise is still sent.
+        Next: decrypt in memory only, and add a test that inspects every outbound request for unmasked card
+        numbers and names.
       </p>
 
       <div class="note-links">
         <a href="https://github.com/supulkalhara/lidlens.ai" target="_blank" rel="noopener">Code ↗</a>
+        <a href="https://github.com/supulkalhara/lidlens.ai/commit/6238ca3" target="_blank" rel="noopener">The fix ↗</a>
         <a href="https://medium.com/@supul9229kalhara/i-built-a-privacy-first-ai-finance-dashboard-that-reads-my-bank-statements-so-i-dont-have-to-2441eb987833" target="_blank" rel="noopener">Design essay, March 2026 ↗</a>
       </div>
     </article>

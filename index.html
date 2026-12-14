@@ -574,7 +574,7 @@
         <div class="stack-row">
           <div class="stack-key"><span class="stack-num">05</span><h3>Auditing an LLM privacy layer</h3></div>
           <div class="stack-val">
-            <p class="stack-note">Can a cloud LLM read bank statements without seeing personal data? LidLens.ai sends page chunks to Groq through an LLM Guard anonymisation layer, with a local Ollama fallback. Auditing my own code showed the layer is off by default and fails open, so the guarantee holds only when it is switched on.</p>
+            <p class="stack-note">Can a cloud LLM read bank statements without seeing personal data? LidLens.ai sends page chunks to Groq through an LLM Guard anonymisation layer. Auditing my own code showed the layer shipped switched off, failed open and missed one upload path entirely. It is now on by default and fails closed.</p>
             <ul class="stack-tags"><li class="is-key">Open source</li><li>2025 to 2026</li><li>LidLens.ai</li><li>LLM Guard</li></ul>
             <a class="note-link" href="research.html#privacy-llm-extraction">Read the note →</a>
           </div>
@@ -1299,7 +1299,7 @@
                 <text class="dgm-label" x="356" y="236">03 · ANONYMISE</text>
                 <text class="dgm-micro" x="356" y="253">LLM GUARD · PII</text>
               </g>
-              <text class="dgm-micro" x="356" y="312">RAW PII NEVER LEAVES THIS BOX</text>
+              <text class="dgm-micro" x="356" y="312">ONLY MASKED TEXT LEAVES THIS BOX</text>
 
               <g class="dgm-node">
                 <rect x="596" y="52" width="296" height="56" rx="5" />
