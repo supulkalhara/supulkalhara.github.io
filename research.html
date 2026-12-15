@@ -51,7 +51,7 @@
         The numbers come from each project's own benchmarks, logs and tests.
       </p>
       <p>
-        Notes 07 to 10 come from my industry work. They report the methods and the rates; the source of the
+        Notes 07 to 12 come from my industry work. They report the methods and the rates; the source of the
         data and the systems it came from are left out.
       </p>
       <p class="notes-paper">
@@ -71,6 +71,8 @@
       <li><a href="#guardrail-replay"><span>08</span>Guardrails on replayed production agent traffic</a></li>
       <li><a href="#decision-classifier"><span>09</span>A classifier in place of keyword guardrails</a></li>
       <li><a href="#gateway-allocator"><span>10</span>Where an LLM gateway's CPU goes</a></li>
+      <li><a href="#llm-tracing"><span>11</span>Tracing an LLM application without a vendor SDK</a></li>
+      <li><a href="#gpu-serving"><span>12</span>Self-hosted LLM inference: two GPUs, and the limits before the hardware</a></li>
     </ol>
 
     <!-- 01 -->
@@ -612,6 +614,107 @@
 
       <div class="note-links">
         <a href="https://medium.com/@supul9229kalhara/half-of-an-llm-gateways-cpu-went-to-tracing-the-fix-was-in-the-base-image-5c7a3225c8a2" target="_blank" rel="noopener">Article on Medium, with figures ↗</a>
+        <span>Manuscript in preparation</span>
+      </div>
+    </article>
+
+
+    <article class="note" id="llm-tracing">
+      <p class="note-kicker">11 · Industry · 2026 · Observability</p>
+      <h2>Tracing an LLM application without a vendor SDK</h2>
+      <p class="note-question">Can one set of OpenTelemetry spans serve both an operations APM and LLM-native tools, or does each backend need its own instrumentation?</p>
+
+      <h3>Why it matters</h3>
+      <p>
+        One request to an LLM application crosses several services, and an agent calls the model, a retriever
+        and its tools many times on the way. Operations wants every trace in the APM platform it already runs;
+        engineers want a tool that shows each prompt, completion and cost. Adopting one LLM observability
+        vendor's SDK serves the second group and ties the instrumentation to that vendor.
+      </p>
+
+      <h3>What we did</h3>
+      <ul>
+        <li>Instrumented a typical chain of four services, an entry service, a model server running an agent loop, a routing proxy and an open-source LLM gateway, with the <strong>OpenTelemetry SDKs and standard semantic conventions only</strong>: no vendor library in any service. Requests were test prompts in a development cluster.</li>
+        <li>Exported the same spans, in turn, to a generic open-source trace viewer, two self-hosted LLM-native backends, and a general-purpose APM behind an OpenTelemetry Collector.</li>
+        <li>Catalogued every failure mode met or found in review, with its symptom, cause and fix.</li>
+      </ul>
+
+      <h3>What we found</h3>
+      <ul>
+        <li><strong>Changing the backend was a configuration change every time</strong>: an endpoint and, where needed, an authentication header. No service was rebuilt.</li>
+        <li><strong>Model servers do not always pass transport headers to application code.</strong> Writing the same W3C traceparent into the request body as well, and resolving the parent header first, then body, then a new root, kept the agent loop attached to its trace.</li>
+        <li><strong>Before upstream services were instrumented</strong>, deriving the trace id from the SHA-256 of an existing request id grouped every model call of one request into one trace, weeks early. The price: no single root, and trace identity set by whatever id the caller sends.</li>
+        <li><strong>Two entry-point defaults lose traces silently.</strong> A parent-based sampler lets any caller switch off tracing for everything downstream, and an allow-list filter passes its unrecorded state to every service a new route calls.</li>
+        <li>In the traces examined, the routing proxy's internal spans took milliseconds or less, the gateway's authentication 3 to 8 ms, and the provider round trip nearly all the rest, which shows at a glance whether a slow request is the platform's fault or the model's.</li>
+        <li><strong>Ten of fourteen failure modes were configuration faults</strong>, and several looked like broken propagation. A gRPC endpoint given to an HTTP exporter, for one, sent nothing and raised no error.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Backend kind</th><th>A model call appears as</th><th>What it took to run</th></tr></thead>
+          <tbody>
+            <tr><td>Generic trace viewer</td><td>A bar and a list of tags</td><td>One deployment</td></tr>
+            <tr><td>Lighter LLM-native backend</td><td>Message panels</td><td>One process with an embedded database; check the licence</td></tr>
+            <tr><td>Heavier LLM-native backend</td><td>Prompt and completion side by side, tokens, cost, sessions</td><td>Six components; its analytical database was killed for memory after about eight days at 1.5 GiB, against guidance of at least 8 GiB</td></tr>
+            <tr><td>Platform APM via a Collector</td><td>A span with searchable attributes, beside logs, alerts and SLOs</td><td>Nothing new; the Collector held the credentials</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Lesson and limits</h3>
+      <p>
+        There was no winner. An APM answers which service is slow; an LLM-native backend answers what a prompt
+        cost and which agent step failed. With standard OTLP and standard attributes they are two destinations
+        for one stream, and a Collector is where routing, filtering, tail sampling and prompt redaction belong.
+        This is an experience report from one chain in one development cluster: the comparison is qualitative,
+        with no load measurements, and the generative-AI conventions are still marked as in development.
+      </p>
+
+      <div class="note-links">
+        <span>Manuscript in preparation</span>
+      </div>
+    </article>
+
+
+    <article class="note" id="gpu-serving">
+      <p class="note-kicker">12 · Industry · 2026 · LLM inference</p>
+      <h2>Self-hosted LLM inference: two GPUs, and the limits before the hardware</h2>
+      <p class="note-question">What does a larger GPU buy for self-hosted LLM inference, and is the GPU really what limits throughput?</p>
+
+      <h3>What we did</h3>
+      <ul>
+        <li>Load-tested open-weight models on one open-source inference engine with continuous batching and a paged key-value cache. A <strong>closed-loop</strong> generator held a fixed number of callers, each streaming a chat completion capped at 64 output tokens, 120 seconds per level: more than 15,000 requests and no failures.</li>
+        <li>Ran the same dense 2.6-billion-parameter model on one T4 and on one H100, a sparse 24-billion-parameter mixture-of-experts model (about 2 billion active) on the H100, and a 27-billion-parameter model from an 8-bit floating-point checkpoint.</li>
+        <li>Measured directly against the model servers and through the gateway, and converted throughput to cost per million output tokens from hourly list prices (USD 0.526 for a T4 node, 6.98 for an H100 node).</li>
+      </ul>
+
+      <h3>What we found</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Configuration</th><th class="num">Peak output tokens/s</th><th class="num">USD per million output tokens at peak</th></tr></thead>
+          <tbody>
+            <tr><td>2.6B dense, one T4 (saturated at 32 callers)</td><td class="num">610</td><td class="num">0.24</td></tr>
+            <tr><td>2.6B dense, one H100 (still rising at 64)</td><td class="num">3,591</td><td class="num">0.54</td></tr>
+            <tr><td>24B sparse, about 2B active, one H100 (32 callers)</td><td class="num">1,568</td><td class="num">1.24</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>The H100 bought latency, not cheaper tokens.</strong> It gave 5.9 times the T4's throughput and held a median answer of 0.96 to 1.13 s from 1 to 64 callers, while the T4's doubled from 3.3 to 6.6 s between 32 and 64. At 13.3 times the hourly price, each token cost 2.25 times more.</li>
+        <li><strong>The sparse model cost about what its active parameters suggest</strong>: 97% of the dense 2.6B model's single-caller speed and 80% of its throughput, with about nine times the parameters.</li>
+        <li><strong>The first ceiling was a setting.</strong> One replica of the 27B model plateaued at about 1,200 requests a minute, exactly at 32 callers, because the engine admitted at most 32 sequences while its cache had room for about 853,000 tokens. Raising the limit to 128 removed the plateau. Set too high, the same limit causes preemption, which shows as latency and never as errors.</li>
+        <li><strong>The second ceiling was in front of the model.</strong> Direct requests sustained about 2.7 times the rate that got through the gateway, whose single replica saturated first. An earlier apparent GPU limit on the T4 tier was a rate limit we had set ourselves.</li>
+        <li><strong>Every cost per token assumes a busy GPU.</strong> At a quarter of peak, USD 0.24 and 0.54 become 0.96 and 2.16, so self-hosting pays only with sustained volume or a requirement that data stay on operated infrastructure.</li>
+      </ul>
+
+      <h3>Lesson and limits</h3>
+      <p>
+        Measure capacity on both paths, directly and through the gateway, and the lower one is the capacity of
+        the service; state the utilisation behind every cost per token. The tests were closed-loop with short
+        runs, test shapes differ between models, only one engine was run, the H100 was never saturated, and
+        answer quality was not measured for any model.
+      </p>
+
+      <div class="note-links">
         <span>Manuscript in preparation</span>
       </div>
     </article>
