@@ -51,6 +51,7 @@
       item.style.setProperty('--i', Math.min(index++, 6));
     });
   });
+  });
 
   /* A rAF-throttled rect check rather than IntersectionObserver: only one
    * section is on screen at a time, so the cost is negligible, and it behaves
